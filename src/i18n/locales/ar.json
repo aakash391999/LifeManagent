@@ -1,0 +1,572 @@
+{
+    "common": {
+        "loading": "جارٍ التحميل...",
+        "save": "حفظ",
+        "cancel": "إلغاء",
+        "delete": "حذف",
+        "edit": "تعديل",
+        "back": "رجوع",
+        "error": "خطأ",
+        "success": "نجاح",
+        "warning": "تحذير",
+        "greetings": {
+            "morning": "Good Morning",
+            "afternoon": "Good Afternoon",
+            "evening": "Good Evening"
+        }
+    },
+    "auth": {
+        "welcome": "مرحبًا بك في Life Manager",
+        "subtitle": "مساعدك الشخصي بدون إنترنت",
+        "getStarted": "ابدأ الآن",
+        "unlock": "فتح القفل",
+        "welcomeTitle": "مدير الحياة بدون إنترنت",
+        "welcomeSubtitle": "مساحة عملك الشخصية والآمنة وغير المتصلة بالإنترنت",
+        "feature1": "خصوصية تامة",
+        "feature2": "أمان من الدرجة العسكرية",
+        "feature3": "يعمل بدون إنترنت",
+        "privacyNote": "لا يلزم وجود حساب • تظل البيانات على جهازك",
+        "onboarding": {
+            "skip": "تخطي",
+            "next": "التالي",
+            "slide1Title": "بدون إنترنت أولاً",
+            "slide1Desc": "بياناتك لا تغادر هذا الجهاز أبدًا. لا خوادم، لا تتبع، خصوصية كاملة.",
+            "slide2Title": "الكل في واحد",
+            "slide2Desc": "أدر المهام والعادات والمصاريف والسجلات الصحية في خزانة واحدة آمنة.",
+            "slide3Title": "آمن ومغلق",
+            "slide3Desc": "احمِ معلوماتك الشخصية بتشفير عسكري وقفل بيومتري."
+        },
+        "pin": {
+            "invalid": "رمز PIN غير صالح",
+            "tooShort": "يجب أن يتكون رمز PIN من 4 أرقام على الأقل",
+            "mismatch": "رمز PIN غير متطابق",
+            "mismatchError": "رموز PIN التي أدخلتها غير متطابقة. يرجى المحاولة مرة أخرى.",
+            "success": "نجاح",
+            "successMessage": "تم تغيير رمز PIN بنجاح",
+            "strength": {
+                "enter": "أدخل رمز PIN",
+                "short": "قصير جدًا",
+                "good": "جيد",
+                "strong": "قوي"
+            },
+            "title": {
+                "change": "تغيير رمز PIN",
+                "setup": "تأمين بياناتك"
+            },
+            "subtitle": {
+                "change": "أدخل رمز PIN جديد لتحديث أمانك",
+                "setup": "عيّن رمز PIN آمن لتشفير وحماية معلوماتك الشخصية"
+            },
+            "createLabel": "إنشاء رمز PIN",
+            "confirmLabel": "تأكيد رمز PIN",
+            "match": "رموز PIN متطابقة",
+            "noMatch": "أعد الإدخال",
+            "securityTips": "نصائح الأمان",
+            "tip1": "استخدم 4 أرقام على الأقل",
+            "tip2": "تجنب التسلسلات البسيطة (1234، 0000)",
+            "tip3": "لا تستخدم تاريخ ميلادك",
+            "save": "حفظ ومتابعة",
+            "privacy": "رمز PIN الخاص بك مشفر ومخزن محليًا على جهازك",
+            "placeholder": "أدخل رمز PIN",
+            "placeholderConfirm": "تأكيد رمز PIN"
+        },
+        "biometric": {
+            "use": "هل تريد استخدام {{type}}؟",
+            "unlockWith": "افتح التطبيق بسرعة وأمان باستخدام {{type}}.",
+            "enable": "تفعيل {{type}}",
+            "skip": "تخطي",
+            "failed": "فشلت المصادقة",
+            "failedMsg": "تعذر التحقق من الهوية",
+            "notSupported": "البيومترية غير مدعومة على هذا الجهاز",
+            "continue": "متابعة"
+        },
+        "unlockScreen": {
+            "prompt": "فتح قفل Life Manager",
+            "fallback": "أدخل رمز PIN",
+            "incomplete": "رمز PIN غير مكتمل",
+            "incompleteMsg": "يرجى إدخال 4 أرقام على الأقل",
+            "denied": "تم رفض الوصول",
+            "deniedMsg": "رمز PIN غير صحيح. يرجى المحاولة مرة أخرى.",
+            "welcome": "مرحبًا بعودتك",
+            "subtitle": "أدخل رمز PIN لفتح لوحة المعلومات",
+            "label": "أدخل رمز PIN",
+            "button": "فتح القفل",
+            "verifying": "جارٍ التحقق...",
+            "use": "استخدم {{type}}",
+            "forgot": "هل نسيت رمز PIN؟",
+            "resetTitle": "إعادة تعيين رمز PIN",
+            "resetMsg": "يرجى الاتصال بالدعم لإعادة تعيين رمز PIN الخاص بك."
+        }
+    },
+    "settings": {
+        "title": "الإعدادات",
+        "subtitle": "إدارة تفضيلات التطبيق",
+        "sections": {
+            "appearance": "المظهر",
+            "security": "الأمان",
+            "data": "البيانات",
+            "language": "اللغة"
+        },
+        "items": {
+            "darkMode": "الوضع الداكن",
+            "biometricUnlock": "القفل البيومتري",
+            "changePin": "تغيير رمز PIN",
+            "lockApp": "قفل التطبيق الآن",
+            "exportBackup": "تصدير نسخة احتياطية (JSON)",
+            "clearData": "مسح جميع البيانات",
+            "appLanguage": "لغة التطبيق"
+        },
+        "languageSelector": {
+            "title": "اختر اللغة",
+            "en": "الإنجليزية",
+            "hi": "الهندية",
+            "es": "الإسبانية",
+            "fr": "الفرنسية",
+            "ur": "الأردية",
+            "ta": "التاميلية",
+            "pa": "البنجابية",
+            "ar": "العربية",
+            "zh": "الصينية"
+        }
+    },
+    "navigation": {
+        "home": "الرئيسية",
+        "tasks": "المهام",
+        "habits": "العادات",
+        "expenses": "المصاريف",
+        "settings": "الإعدادات"
+    },
+    "dashboard": {
+        "welcomeBack": "مرحبًا بعودتك",
+        "title": "لوحة المعلومات",
+        "todaysOverview": "نظرة عامة على اليوم",
+        "stats": {
+            "tasks": "المهام",
+            "habits": "العادات",
+            "spent": "المصروف"
+        },
+        "modules": {
+            "title": "وحداتك",
+            "viewAll": "عرض الكل",
+            "comingSoon": "المزيد من الوحدات قريبًا!",
+            "health": {
+                "title": "Health & Medicine",
+                "desc": "Track meds, vitals & emergency info"
+            },
+            "goals": {
+                "title": "Goals & Milestones",
+                "desc": "Long-term planning"
+            },
+            "planner": {
+                "title": "Daily Planner",
+                "desc": "Schedule your day"
+            },
+            "notes": {
+                "title": "Notes",
+                "desc": "Manage your notes"
+            },
+            "files": {
+                "title": "Files",
+                "desc": "Manage your documents"
+            },
+            "features": "Features"
+        },
+        "quickActions": {
+            "title": "إجراءات سريعة",
+            "subtitle": "انقر لإضافة جديد",
+            "task": "مهمة",
+            "expense": "مصروف",
+            "habit": "عادة",
+            "note": "ملاحظة",
+            "addNew": "إضافة جديد"
+        },
+        "welcome_back": "Welcome back",
+        "actions": {
+            "add_task": "New Task",
+            "log_expense": "Log Expense",
+            "new_goal": "New Goal",
+            "scan": "Scan Doc"
+        },
+        "sections": {
+            "quick_actions": "Quick Actions",
+            "modules": "Your Modules",
+            "features": "More Features"
+        },
+        "subtitle": {
+            "quick_access": "Fast access to common tasks",
+            "all_features": "Manage your student life",
+            "more_tools": "Additional tools & utilities"
+        }
+    },
+    "tasks": {
+        "title": "المهام",
+        "headerTitle": "مهامي",
+        "tabs": {
+            "today": "اليوم",
+            "upcoming": "القادمة"
+        },
+        "stats": {
+            "overview": "نظرة عامة على المهام",
+            "total": "الإجمالي",
+            "completed": "مكتملة",
+            "pending": "قيد الانتظار"
+        },
+        "empty": {
+            "title": "لم يتم العثور على مهام",
+            "today": "أنت جاهز لليوم!",
+            "upcoming": "لا توجد مهام قادمة",
+            "action": "إضافة مهمة جديدة"
+        },
+        "listHeader": {
+            "task": "مهمة",
+            "tasks": "مهام",
+            "today": "لليوم",
+            "upcoming": "القادمة"
+        }
+    },
+    "expenses": {
+        "title": "المصاريف",
+        "headerTitle": "مصاريفي",
+        "total": {
+            "month": "إجمالي هذا الشهر",
+            "all": "الإجمالي الكلي"
+        },
+        "stats": {
+            "transactions": "المعاملات",
+            "average": "المتوسط"
+        },
+        "categories": {
+            "all": "الكل",
+            "food": "طعام",
+            "shopping": "تسوق",
+            "transport": "نقل",
+            "entertainment": "ترفيه",
+            "bills": "فواتير"
+        },
+        "empty": {
+            "title": "لم يتم العثور على مصاريف",
+            "month": "لا توجد مصاريف مسجلة هذا الشهر",
+            "all": "لم يتم تسجيل أي مصاريف حتى الآن",
+            "action": "إضافة مصروف"
+        },
+        "recent": "المصاريف الأخيرة"
+    },
+    "habits": {
+        "newHabit": "عادة جديدة",
+        "save": "حفظ",
+        "nameLabel": "اسم العادة",
+        "placeholder": "مثال: شرب 8 أكواب من الماء",
+        "frequency": "التكرار",
+        "colorTheme": "نسق الألوان",
+        "frequencies": {
+            "daily": "يوميًا",
+            "weekly": "أسبوعيًا",
+            "monthly": "شهريًا"
+        },
+        "colors": {
+            "green": "أخضر",
+            "blue": "أزرق",
+            "orange": "برتقالي",
+            "red": "أحمر",
+            "purple": "أرجواني",
+            "cyan": "سماوي"
+        },
+        "info": {
+            "tracker": "ستظهر العادات في متتبعك يوميًا",
+            "consistency": "حافظ على التتابع لبناء الاستمرارية"
+        },
+        "selectFrequency": "اختر التكرار",
+        "validation": {
+            "nameRequired": "الاسم مطلوب"
+        }
+    },
+    "addExpense": {
+        "title": "إضافة مصروف",
+        "save": "حفظ",
+        "amount": "المبلغ",
+        "category": "الفئة",
+        "paymentMode": "طريقة الدفع",
+        "note": "ملاحظة",
+        "optional": "(اختياري)",
+        "notePlaceholder": "ماذا كان هذا المصروف؟",
+        "date": "التاريخ",
+        "selectCategory": "اختر فئة",
+        "validation": {
+            "required": "المبلغ والفئة مطلوبان",
+            "invalidAmount": "مبلغ غير صالح"
+        },
+        "paymentModes": {
+            "cash": "نقدي",
+            "card": "بطاقة",
+            "online": "أونلاين"
+        }
+    },
+    "addTask": {
+        "title": "مهمة جديدة",
+        "save": "حفظ",
+        "taskTitle": "عنوان المهمة",
+        "placeholder": "ما الذي يجب القيام به؟",
+        "description": "الوصف",
+        "descPlaceholder": "أضف تفاصيل أو ملاحظات...",
+        "optional": "(اختياري)",
+        "category": "الفئة",
+        "selectCategory": "اختر فئة",
+        "priority": "الأولوية",
+        "selectPriority": "اختر الأولوية",
+        "dueDate": "تاريخ الاستحقاق",
+        "setDueDate": "تعيين تاريخ الاستحقاق",
+        "priorityGuide": {
+            "title": "دليل الأولوية",
+            "low": "منخفض - يمكن الانتظار",
+            "medium": "متوسط - يجب القيام به قريبًا",
+            "high": "عالي - افعله الآن"
+        },
+        "validation": {
+            "titleRequired": "العنوان مطلوب",
+            "error": "فشل حفظ المهمة."
+        }
+    },
+    "taskDetails": {
+        "title": "تفاصيل المهمة",
+        "deleteAlert": {
+            "title": "حذف المهمة",
+            "message": "هل أنت متأكد أنك تريد حذف هذه المهمة؟",
+            "cancel": "إلغاء",
+            "delete": "حذف"
+        },
+        "status": {
+            "completed": "مكتملة",
+            "pending": "قيد الانتظار"
+        },
+        "priority": "الأولوية",
+        "description": "الوصف",
+        "noDescription": "لا يوجد وصف لهذه المهمة.",
+        "sectionTitle": "تفاصيل المهمة",
+        "dueDate": "تاريخ الاستحقاق",
+        "noDate": "بلا تاريخ",
+        "created": "تم الإنشاء",
+        "estimatedTime": "الوقت المقدر",
+        "edit": "تعديل المهمة",
+        "delete": "حذف المهمة"
+    },
+    "habitList": {
+        "title": "العادات",
+        "subtitle": "العادات اليومية",
+        "progress": "تقدم اليوم",
+        "completion": "الاكتمال",
+        "totalStreaks": "إجمالي التتابعات",
+        "allHabits": "جميع العادات",
+        "morning": "صباحًا",
+        "evening": "مساءً",
+        "health": "صحة",
+        "empty": {
+            "title": "لا توجد عادات بعد",
+            "subtitle": "ابدأ روتينك اليومي بإضافة عادة جديدة",
+            "action": "إنشاء عادة"
+        },
+        "yourHabits": "عاداتك اليومية"
+    },
+    "habitDetails": {
+        "title": "تفاصيل العادة",
+        "stats": "إحصائيات العادة",
+        "currentStreak": "التتابع الحالي",
+        "bestStreak": "أفضل تتابع",
+        "completion": "الاكتمال",
+        "info": "معلومات العادة",
+        "startedOn": "بدأت في",
+        "notSpecified": "غير محدد",
+        "category": "الفئة",
+        "reminder": "تذكير",
+        "notes": "ملاحظات",
+        "comingSoon": {
+            "title": "التحليلات قريبًا",
+            "message": "ستتوفر تحليلات مفصلة وعرض التقويم في التحديث القادم"
+        }
+    },
+    "goals": {
+        "title": "أهداف طويلة المدى",
+        "newGoal": "هدف جديد",
+        "save": "حفظ",
+        "cancel": "إلغاء",
+        "back": "رجوع",
+        "empty": "لا توجد أهداف بعد. احلم كبيرًا!",
+        "goalTitle": "عنوان الهدف",
+        "titlePlaceholder": "الجري في ماراثون",
+        "description": "الوصف",
+        "descPlaceholder": "خطة تدريب لمسافة 42 كم",
+        "deadline": "الموعد النهائي",
+        "deadlinePlaceholder": "سنة-شهر-يوم",
+        "milestones": "المراحل",
+        "milestonePlaceholder": "أضف خطوة (مثال: جري 5 كم)",
+        "detailsTitle": "تفاصيل الهدف",
+        "delete": "حذف",
+        "progress": "التقدم",
+        "deleteAlert": {
+            "title": "حذف الهدف",
+            "message": "هل أنت متأكد؟",
+            "cancel": "إلغاء",
+            "confirm": "حذف"
+        },
+        "validation": {
+            "titleRequired": "العنوان مطلوب"
+        }
+    },
+    "planner": {
+        "title": "المخطط اليومي",
+        "back": "رجوع",
+        "today": "اليوم",
+        "empty": "لا شيء مجدول لليوم. استرخِ!",
+        "allDay": "طوال اليوم"
+    },
+    "notes": {
+        "title": "الملاحظات",
+        "back": "رجوع",
+        "empty": "لا توجد ملاحظات بعد",
+        "editTitle": "تعديل الملاحظة",
+        "newTitle": "ملاحظة جديدة",
+        "save": "حفظ",
+        "cancel": "إلغاء",
+        "titlePlaceholder": "العنوان",
+        "contentPlaceholder": "ابدأ الكتابة...",
+        "pinned": "Pinned",
+        "searchPlaceholder": "Search notes...",
+        "linkedMentions": "Linked Mentions",
+        "words": "words",
+        "chars": "chars",
+        "createFirst": "Create your first note",
+        "emptyTitle": "No notes found",
+        "tryDifferentSearch": "Try a different search term",
+        "allNotes": "All Notes",
+        "untitled": "Untitled",
+        "noResults": "No results found"
+    },
+    "documents": {
+        "title": "المستندات",
+        "back": "رجوع",
+        "empty": "لم يتم تحميل أي مستندات",
+        "importError": "فشل استيراد المستند",
+        "shareError": "المشاركة غير متاحة"
+    },
+    "health": {
+        "title": "الصحة والدواء",
+        "back": "رجوع",
+        "medicines": "الآدوية",
+        "medicinesDesc": "تتبع الوصفات الطبية",
+        "notes": "ملاحظات صحية",
+        "notesDesc": "الأعراض والسجلات",
+        "emergency": "معلومات الطوارئ",
+        "emergencyDesc": "فصيلة الدم، جهات الاتصال"
+    },
+    "search": {
+        "placeholder": "بحث...",
+        "searching": "جارٍ البحث...",
+        "noResults": "لا توجد نتائج."
+    },
+    "study": {
+        "title": "Study & Subjects",
+        "subtitle": "Manage courses and academic work",
+        "subjects": "Subjects",
+        "assignments": "Assignments",
+        "exams": "Exams",
+        "schedule": "Schedule",
+        "focusTimer": "Focus Timer",
+        "subjectsList": {
+            "title": "My Subjects",
+            "empty": "No subjects yet",
+            "emptyDesc": "Add your courses to get started!",
+            "addSubject": "Add Subject"
+        },
+        "addSubject": {
+            "title": "Add New Subject",
+            "name": "Subject Name",
+            "namePlaceholder": "e.g. Mathematics",
+            "code": "Subject Code",
+            "codePlaceholder": "e.g. MATH101",
+            "professor": "Professor",
+            "room": "Room",
+            "pickColor": "Pick a Color",
+            "pickIcon": "Pick an Icon",
+            "save": "Save",
+            "cancel": "Cancel"
+        },
+        "subjectDetail": {
+            "title": "Subject Details",
+            "assignments": "Assignments",
+            "exams": "Exams",
+            "timetable": "Schedule",
+            "addAssignment": "Add Assignment",
+            "addExam": "Add Exam",
+            "delete": "Delete Subject",
+            "deleteConfirm": "Are you sure? This will delete all assignments and exams.",
+            "noAssignments": "No assignments yet",
+            "noExams": "No exams scheduled",
+            "noSchedule": "No schedule entries"
+        },
+        "assignment": {
+            "title": "Assignment",
+            "add": "Add Assignment",
+            "edit": "Edit Assignment",
+            "name": "Assignment Title",
+            "description": "Description",
+            "dueDate": "Due Date",
+            "priority": "Priority",
+            "status": "Status",
+            "grade": "Grade",
+            "pending": "Pending",
+            "completed": "Completed",
+            "delete": "Delete Assignment"
+        },
+        "exam": {
+            "title": "Exam",
+            "add": "Add Exam",
+            "edit": "Edit Exam",
+            "name": "Exam Title",
+            "date": "Date",
+            "time": "Time",
+            "location": "Location",
+            "syllabus": "Syllabus",
+            "studyStatus": "Study Status",
+            "notStarted": "Not Started",
+            "studying": "Studying",
+            "ready": "Ready",
+            "delete": "Delete Exam"
+        },
+        "timetable": {
+            "title": "Class Schedule",
+            "add": "Add Schedule",
+            "dayOfWeek": "Day",
+            "startTime": "Start Time",
+            "endTime": "End Time",
+            "type": "Type",
+            "lecture": "Lecture",
+            "lab": "Lab",
+            "tutorial": "Tutorial",
+            "room": "Room",
+            "monday": "Monday",
+            "tuesday": "Tuesday",
+            "wednesday": "Wednesday",
+            "thursday": "Thursday",
+            "friday": "Friday",
+            "saturday": "Saturday",
+            "sunday": "Sunday"
+        },
+        "focus": {
+            "title": "Focus Timer",
+            "subtitle": "Pomodoro Study Sessions",
+            "start": "Start Session",
+            "pause": "Pause",
+            "resume": "Resume",
+            "stop": "Stop",
+            "selectSubject": "Select Subject",
+            "duration": "Session Duration",
+            "break": "Break Time",
+            "workTime": "Work",
+            "breakTime": "Break",
+            "sessions": "Sessions",
+            "totalTime": "Total Study Time",
+            "today": "Today",
+            "thisWeek": "This Week",
+            "stats": "Study Statistics"
+        }
+    }
+}

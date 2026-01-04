@@ -1,0 +1,787 @@
+{
+    "common": {
+        "loading": "Loading...",
+        "save": "Save",
+        "cancel": "Cancel",
+        "delete": "Delete",
+        "edit": "Edit",
+        "back": "Back",
+        "error": "Error",
+        "success": "Success",
+        "warning": "Warning",
+        "greetings": {
+            "morning": "Good Morning",
+            "afternoon": "Good Afternoon",
+            "evening": "Good Evening"
+        },
+        "explorer": "Explorer"
+    },
+    "auth": {
+        "welcome": "Welcome to Student Life Manager",
+        "subtitle": "Your offline student companion",
+        "getStarted": "Get Started",
+        "unlock": "Unlock",
+        "welcomeTitle": "Offline Student Companion",
+        "welcomeSubtitle": "Manage studies, time, and life — completely offline",
+        "feature1": "Study Planner & Exams",
+        "feature2": "Student Budget & Habits",
+        "feature3": "100% Offline & Private",
+        "privacyNote": "No account required • Data stays on your device",
+        "onboarding": {
+            "skip": "Skip",
+            "next": "Next",
+            "slide1Title": "Structure Your Studies",
+            "slide1Desc": "Manage courses, track assignments, and never miss an exam deadline.",
+            "slide2Title": "Balance Your Life",
+            "slide2Desc": "Keep track of your student budget, daily habits, and personal wellness.",
+            "slide3Title": "Focus & Privacy",
+            "slide3Desc": "Distraction-free focus timer + military-grade encryption for your data."
+        },
+        "pin": {
+            "invalid": "Invalid PIN",
+            "tooShort": "PIN must be at least 4 digits",
+            "mismatch": "PIN Mismatch",
+            "mismatchError": "The PINs you entered do not match. Please try again.",
+            "success": "Success",
+            "successMessage": "PIN changed successfully",
+            "strength": {
+                "enter": "Enter a PIN",
+                "short": "Too short",
+                "good": "Good",
+                "strong": "Strong"
+            },
+            "title": {
+                "change": "Change PIN",
+                "setup": "Secure Your Data"
+            },
+            "subtitle": {
+                "change": "Enter a new PIN to update your security",
+                "setup": "Set a secure PIN to encrypt and protect your personal information"
+            },
+            "createLabel": "Create PIN",
+            "confirmLabel": "Confirm PIN",
+            "match": "PINs match",
+            "noMatch": "Enter again",
+            "securityTips": "SECURITY TIPS",
+            "tip1": "Use at least 4 digits",
+            "tip2": "Avoid simple sequences (1234, 0000)",
+            "tip3": "Don't use your birth date",
+            "save": "Save & Continue",
+            "privacy": "Your PIN is encrypted and stored locally on your device",
+            "placeholder": "Enter PIN",
+            "placeholderConfirm": "Confirm PIN"
+        },
+        "biometric": {
+            "use": "Use {{type}}?",
+            "unlockWith": "Unlock the app quickly and securely with {{type}}.",
+            "enable": "Enable {{type}}",
+            "skip": "Skip",
+            "failed": "Authentication failed",
+            "failedMsg": "Could not verify identity",
+            "notSupported": "Biometrics not supported on this device",
+            "continue": "Continue",
+            "types": {
+                "faceId": "Face ID",
+                "touchId": "Touch ID",
+                "biometrics": "Biometrics"
+            }
+        },
+        "unlockScreen": {
+            "prompt": "Unlock Life Manager",
+            "fallback": "Enter PIN",
+            "incomplete": "Incomplete PIN",
+            "incompleteMsg": "Please enter at least 4 digits",
+            "denied": "Access Denied",
+            "deniedMsg": "Incorrect PIN. Please try again.",
+            "welcome": "Welcome Back",
+            "subtitle": "Enter PIN to unlock dashboard",
+            "label": "ENTER PIN",
+            "button": "Unlock",
+            "verifying": "Verifying...",
+            "use": "Use {{type}}",
+            "forgot": "Forgot PIN?",
+            "resetTitle": "Reset PIN",
+            "resetMsg": "Please contact support to reset your PIN."
+        },
+        "profile": {
+            "title": "Tell us your name",
+            "subtitle": "Help us personalize your experience",
+            "nameLabel": "YOUR NAME",
+            "namePlaceholder": "Enter your name",
+            "continue": "Get Started",
+            "validation": {
+                "nameRequired": "Please enter your name"
+            }
+        }
+    },
+    "settings": {
+        "title": "Settings",
+        "subtitle": "Manage your app preferences",
+        "sections": {
+            "appearance": "APPEARANCE",
+            "security": "SECURITY",
+            "data": "DATA",
+            "language": "LANGUAGE"
+        },
+        "items": {
+            "darkMode": "Dark Mode",
+            "biometricUnlock": "Biometric Unlock",
+            "changePin": "Change PIN",
+            "lockApp": "Lock App Now",
+            "exportBackup": "Export Backup (JSON)",
+            "clearData": "Clear All Data",
+            "appLanguage": "App Language"
+        },
+        "languageSelector": {
+            "title": "Select Language",
+            "en": "English",
+            "hi": "Hindi",
+            "es": "Spanish",
+            "fr": "French",
+            "ur": "Urdu",
+            "ta": "Tamil",
+            "pa": "Punjabi",
+            "ar": "Arabic",
+            "zh": "Chinese"
+        }
+    },
+    "navigation": {
+        "home": "Home",
+        "tasks": "Tasks",
+        "habits": "Habits",
+        "expenses": "Expenses",
+        "settings": "Settings"
+    },
+    "dashboard": {
+        "welcomeBack": "Welcome back",
+        "welcome_back": "Welcome back",
+        "title": "Dashboard",
+        "todaysOverview": "Today's Overview",
+        "stats": {
+            "tasks": "Tasks",
+            "habits": "Habits",
+            "spent": "Spent"
+        },
+        "actions": {
+            "add_task": "New Task",
+            "log_expense": "Log Expense",
+            "new_goal": "New Goal",
+            "scan": "Scan Doc"
+        },
+        "sections": {
+            "quick_actions": "Quick Actions",
+            "modules": "Your Modules",
+            "features": "More Features"
+        },
+        "subtitle": {
+            "quick_access": "Fast access to common tasks",
+            "all_features": "Manage your student life",
+            "more_tools": "Additional tools & utilities"
+        },
+        "modules": {
+            "title": "Your Modules",
+            "viewAll": "View All",
+            "comingSoon": "More modules coming soon!",
+            "health": {
+                "title": "Health & Medicine",
+                "desc": "Track meds, vitals & emergency info"
+            },
+            "goals": {
+                "title": "Goals & Milestones",
+                "desc": "Long-term planning"
+            },
+            "planner": {
+                "title": "Daily Planner",
+                "desc": "Schedule your day"
+            },
+            "notes": {
+                "title": "Notes",
+                "desc": "Manage your notes"
+            },
+            "files": {
+                "title": "Files",
+                "desc": "Manage your documents"
+            },
+            "features": "Features"
+        },
+        "quickActions": {
+            "title": "Quick Actions",
+            "subtitle": "Tap to add new",
+            "task": "Task",
+            "expense": "Expense",
+            "habit": "Habit",
+            "note": "Note",
+            "addNew": "Add new"
+        }
+    },
+    "calendar": {
+        "title": "Calendar",
+        "taskCount": "{{count}} tasks",
+        "taskSingular": "{{count}} task",
+        "noTasks": "No tasks scheduled",
+        "empty": "You don't have any tasks scheduled for this day. Tap the + button to add one!",
+        "days": {
+            "sun": "Sun",
+            "mon": "Mon",
+            "tue": "Tue",
+            "wed": "Wed",
+            "thu": "Thu",
+            "fri": "Fri",
+            "sat": "Sat"
+        }
+    },
+    "tasks": {
+        "title": "Tasks",
+        "headerTitle": "My Tasks",
+        "tabs": {
+            "today": "Today",
+            "upcoming": "Upcoming",
+            "all": "All"
+        },
+        "stats": {
+            "overview": "Task Overview",
+            "total": "Total",
+            "completed": "Completed",
+            "pending": "Pending",
+            "done": "Done",
+            "completion": "COMPLETION"
+        },
+        "empty": {
+            "title": "No tasks found",
+            "subtitle": "Tap the button below to add your first task and stay organized.",
+            "today": "You're all caught up for today!",
+            "upcoming": "No upcoming tasks scheduled",
+            "action": "Add New Task"
+        },
+        "priority": {
+            "high": "High",
+            "medium": "Medium",
+            "low": "Low"
+        },
+        "placeholders": {
+            "title": "Task Title",
+            "description": "Task Description (optional)",
+            "category": "Select Category"
+        }
+    },
+    "expenses": {
+        "title": "Expenses",
+        "headerTitle": "My Expenses",
+        "total": {
+            "month": "This Month Total",
+            "all": "All Time Total"
+        },
+        "stats": {
+            "transactions": "TRANSACTIONS",
+            "average": "AVERAGE"
+        },
+        "categories": {
+            "all": "All",
+            "food": "Food",
+            "shopping": "Shopping",
+            "transport": "Transport",
+            "entertainment": "Fun",
+            "bills": "Bills",
+            "health": "Health"
+        },
+        "empty": {
+            "title": "No expenses found",
+            "subtitle": "Track your spending by adding your first expense.",
+            "month": "No expenses recorded this month",
+            "all": "No expenses recorded yet",
+            "action": "Add Expense"
+        },
+        "recent": "Recent Expenses",
+        "newExpense": "New Expense",
+        "expense": "Expense",
+        "expenseCount": "{{count}} expenses",
+        "details": "Details",
+        "deleteTitle": "Delete Expense",
+        "deleteConfirm": "Are you sure you want to delete this expense?",
+        "date": "Date",
+        "time": "Time",
+        "paymentMode": "Payment Mode",
+        "note": "Note"
+    },
+    "habits": {
+        "newHabit": "New Habit",
+        "save": "Save",
+        "nameLabel": "Habit Name",
+        "placeholder": "e.g. Drink 8 glasses of water",
+        "frequency": "Frequency",
+        "colorTheme": "Color Theme",
+        "frequencies": {
+            "daily": "Daily",
+            "weekly": "Weekly",
+            "monthly": "Monthly"
+        },
+        "colors": {
+            "green": "Green",
+            "blue": "Blue",
+            "orange": "Orange",
+            "red": "Red",
+            "purple": "Purple",
+            "cyan": "Cyan"
+        },
+        "info": {
+            "tracker": "Habits will appear daily in your tracker",
+            "consistency": "Maintain streaks to build consistency"
+        },
+        "selectFrequency": "Select Frequency",
+        "validation": {
+            "nameRequired": "Name is required"
+        }
+    },
+    "addExpense": {
+        "title": "Add Expense",
+        "save": "Save",
+        "amount": "AMOUNT",
+        "category": "Category",
+        "paymentMode": "Payment Mode",
+        "note": "Note",
+        "optional": "(Optional)",
+        "notePlaceholder": "What was this expense for?",
+        "date": "Date",
+        "selectCategory": "Select Category",
+        "transactionDate": "Transaction Date",
+        "validation": {
+            "required": "Amount and Category are required",
+            "selectCategory": "Please select a category.",
+            "invalidAmount": "Invalid Amount",
+            "errorTitle": "Required"
+        },
+        "paymentModes": {
+            "cash": "Cash",
+            "card": "Card",
+            "online": "Online"
+        }
+    },
+    "addTask": {
+        "title": "New Task",
+        "save": "Save",
+        "taskTitle": "Task Title",
+        "placeholder": "What needs to be done?",
+        "description": "Description",
+        "descPlaceholder": "Add details, notes, or context...",
+        "optional": "(Optional)",
+        "category": "Category",
+        "selectCategory": "Select Category",
+        "priority": "Priority",
+        "selectPriority": "Select Priority",
+        "dueDate": "Due Date",
+        "setDueDate": "Set Due Date",
+        "priorityGuide": {
+            "title": "PRIORITY GUIDE",
+            "low": "Low - Can wait",
+            "medium": "Medium - Should do soon",
+            "high": "High - Do it now"
+        },
+        "validation": {
+            "titleRequired": "Title is required",
+            "error": "Failed to save task. Please check logs."
+        }
+    },
+    "taskDetails": {
+        "title": "Task Details",
+        "description": "Description",
+        "noDescription": "No description provided",
+        "dueDate": "Due Date",
+        "estimatedTime": "Estimated Time",
+        "sectionTitle": "Details",
+        "edit": "Edit Task",
+        "delete": "Delete",
+        "deleteAlert": {
+            "title": "Delete Task",
+            "message": "Are you sure you want to delete this task?",
+            "cancel": "Cancel",
+            "delete": "Delete"
+        },
+        "status": {
+            "completed": "Completed",
+            "pending": "Pending"
+        },
+        "noDate": "No date set"
+    },
+    "habitList": {
+        "title": "Habits",
+        "subtitle": "Daily Habits",
+        "progress": "Today's Progress",
+        "completion": "Completion",
+        "totalStreaks": "Total Streaks",
+        "allHabits": "All Habits",
+        "morning": "Morning",
+        "evening": "Evening",
+        "health": "Health",
+        "work": "Work",
+        "days": "days",
+        "completed": "COMPLETED",
+        "streaks": "STREAKS",
+        "newHabit": "New Habit",
+        "yourHabits": "Your Daily Habits",
+        "habitCount": "{{count}} habits",
+        "empty": {
+            "title": "No habits yet",
+            "subtitle": "Start building your daily routine by adding a new habit",
+            "action": "Create Habit"
+        }
+    },
+    "habitDetails": {
+        "title": "Habit Details",
+        "stats": "HABIT STATISTICS",
+        "currentStreak": "Current Streak",
+        "bestStreak": "Best Streak",
+        "completion": "Completion",
+        "info": "HABIT INFORMATION",
+        "startedOn": "Started On",
+        "notSpecified": "Not specified",
+        "category": "Category",
+        "reminder": "Reminder",
+        "notes": "Notes",
+        "comingSoon": {
+            "title": "Analytics Coming Soon",
+            "message": "Detailed analytics and calendar view will be available in the next update"
+        }
+    },
+    "goals": {
+        "title": "Long-term Goals",
+        "newGoal": "New Goal",
+        "save": "Save",
+        "cancel": "Cancel",
+        "back": "Back",
+        "empty": "No goals set yet. Dream big!",
+        "goalTitle": "Goal Title",
+        "titlePlaceholder": "Run a Marathon",
+        "description": "Description",
+        "descPlaceholder": "Training plan for 42km",
+        "deadline": "Deadline",
+        "deadlinePlaceholder": "YYYY-MM-DD",
+        "milestones": "Milestones",
+        "milestonePlaceholder": "Add a step (e.g. Run 5k)",
+        "detailsTitle": "Goal Details",
+        "delete": "Delete",
+        "progress": "Progress",
+        "completed": "Completed",
+        "inProgress": "In Progress",
+        "milestonesCompleted": "Milestones Completed",
+        "noMilestones": "No milestones added for this goal yet",
+        "optional": "Optional",
+        "createFirst": "Create your first goal",
+        "loading": "Loading goal details...",
+        "deleteAlert": {
+            "title": "Delete Goal",
+            "message": "Are you sure you want to delete this goal? This action cannot be undone.",
+            "cancel": "Cancel",
+            "confirm": "Delete"
+        },
+        "validation": {
+            "titleRequired": "Goal title is required"
+        },
+        "success": {
+            "created": "Goal created successfully!",
+            "deleted": "Goal deleted successfully!",
+            "completed": "Congratulations! You've achieved your goal!"
+        }
+    },
+    "planner": {
+        "title": "Daily Planner",
+        "empty": "Nothing scheduled for today!",
+        "addTask": "Add a Task",
+        "back": "Back",
+        "today": "Today",
+        "allDay": "All Day"
+    },
+    "notes": {
+        "title": "Notes",
+        "back": "Back",
+        "empty": "No notes yet",
+        "editTitle": "Edit Note",
+        "newTitle": "New Note",
+        "save": "Save",
+        "cancel": "Cancel",
+        "titlePlaceholder": "Title",
+        "contentPlaceholder": "Start typing...",
+        "pinned": "Pinned",
+        "searchPlaceholder": "Search notes...",
+        "linkedMentions": "Linked Mentions",
+        "words": "words",
+        "chars": "chars",
+        "createFirst": "Create your first note",
+        "emptyTitle": "No notes found",
+        "tryDifferentSearch": "Try a different search term",
+        "allNotes": "All Notes",
+        "untitled": "Untitled",
+        "noResults": "No results found",
+        "deleteNote": "Delete Note",
+        "deleteConfirm": "Are you sure you want to delete this note?",
+        "voiceMemo": "Voice Memo",
+        "playingVoice": "Playing Voice Memo...",
+        "playVoice": "Play Voice Memo",
+        "recordingVoice": "Recording..."
+    },
+    "documents": {
+        "title": "Documents",
+        "back": "Back",
+        "empty": "No documents uploaded",
+        "importError": "Failed to import document",
+        "shareError": "Sharing not available on this platform",
+        "storage": "Storage Overview",
+        "files": "Files",
+        "totalSize": "Total Size",
+        "emptyTitle": "Your Document Vault",
+        "importFirst": "Import your first document",
+        "import": "Import",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "daysAgo": "days ago",
+        "openError": {
+            "title": "Error Opening",
+            "message": "Could not open the selected document"
+        },
+        "importSuccess": {
+            "title": "Success",
+            "message": "Document imported successfully"
+        }
+    },
+    "health": {
+        "title": "Health & Medicine",
+        "back": "Back",
+        "medicines": "Medicines",
+        "medicinesDesc": "Track Prescriptions",
+        "notes": "Health Notes",
+        "notesDesc": "Symptoms & Logs",
+        "emergency": "Emergency Info",
+        "emergencyDesc": "Blood Type, Contacts",
+        "vitals": "Vitals Tracker",
+        "vitalsDesc": "Track blood pressure, glucose, weight",
+        "healthCenter": "Health Center",
+        "healthWellness": "Your Health & Wellness",
+        "healthSubtitle": "Track, manage, and monitor your health in one secure place",
+        "stats": {
+            "medications": "Medications",
+            "healthNotes": "Health Notes",
+            "vitalRecords": "Vital Records",
+            "summary": "Health Summary",
+            "total": "total",
+            "daily": "Daily",
+            "weekly": "Weekly",
+            "monthly": "Monthly"
+        },
+        "features": "Health Features",
+        "tipTitle": "💡 HEALTH TIP",
+        "tipText": "Regular health tracking helps identify patterns and supports early intervention when needed.",
+        "privacyNote": "Your data is encrypted and stored locally on your device",
+        "medicationList": {
+            "title": "Your Medications",
+            "empty": "No medicines yet",
+            "emptyDesc": "Track your medications by adding them here",
+            "add": "Add Medicine",
+            "summary": "Medication Summary",
+            "nextDose": "Next dose"
+        },
+        "addMedication": {
+            "title": "Add Medicine",
+            "save": "Save",
+            "name": "Medicine Name",
+            "namePlaceholder": "e.g. Vitamin C, Aspirin",
+            "dosage": "Dosage",
+            "dosagePlaceholder": "e.g. 1 pill, 500mg",
+            "frequency": "Frequency",
+            "frequencyPlaceholder": "Select Frequency",
+            "frequencyGuide": "FREQUENCY GUIDE",
+            "daily": "Daily - Take every day",
+            "weekly": "Weekly - Take once a week",
+            "monthly": "Monthly - Take once a month",
+            "asNeeded": "As Needed - Take when required",
+            "errorName": "Name is required",
+            "optional": "(Optional)"
+        },
+        "healthNotes": {
+            "title": "Health Notes",
+            "placeholder": "Track symptoms, medications, appointments, or general health notes...",
+            "add": "Add Note",
+            "empty": "No health notes yet",
+            "emptyDesc": "Track your health journey by adding notes about symptoms, medications, or appointments",
+            "summary": "Health Notes Summary",
+            "today": "Today",
+            "thisWeek": "This Week",
+            "thisMonth": "This Month",
+            "characters": "characters"
+        },
+        "emergencyInfo": {
+            "title": "Emergency Info",
+            "save": "Save",
+            "warning": "This information could be vital in an emergency. Please keep it accurate and up to date.",
+            "bloodGroup": "Blood Group",
+            "bloodGroupPlaceholder": "Enter your blood type (e.g., O+, AB-, A+)",
+            "bloodGroupHint": "This is critical information for medical emergencies",
+            "allergies": "Allergies",
+            "allergiesPlaceholder": "List any allergies (medications, food, environmental)",
+            "allergiesHint": "Include severity if known (e.g., Peanuts - Severe)",
+            "contacts": "Emergency Contacts",
+            "contactsPlaceholder": "Name: Phone Number\n(e.g., John Doe: 555-1234)",
+            "contactsHint": "Include relationship and phone number for each contact",
+            "privacyNotice": "This information is stored locally on your device and is not shared with anyone.",
+            "privacyHint": "In case of emergency, share this information with medical professionals.",
+            "saveButton": "Save Emergency Information",
+            "success": "Emergency Info Saved"
+        },
+        "vitalsTracker": {
+            "title": "Vitals Tracker",
+            "add": "Add Vital",
+            "empty": "No vital records yet",
+            "emptyDesc": "Start tracking your vitals like Blood Pressure, Glucose, and Weight.",
+            "lastReadings": "Last Readings",
+            "viewHistory": "View History",
+            "bloodPressure": "Blood Pressure",
+            "glucose": "Blood Glucose",
+            "weight": "Weight",
+            "heartRate": "Heart Rate",
+            "temperature": "Temperature",
+            "oxygenLevel": "Oxygen Level"
+        },
+        "addVital": {
+            "title": "Add New Reading",
+            "save": "Save",
+            "type": "Vital Type",
+            "value": "Value",
+            "unit": "Unit",
+            "date": "Date & Time",
+            "notes": "Notes",
+            "success": "Vital record saved successfully",
+            "errorValue": "Please enter a valid value",
+            "errorType": "Please select a vital type"
+        }
+    },
+    "search": {
+        "title": "Search",
+        "placeholder": "Search anything...",
+        "searching": "Searching...",
+        "noResults": "No results found.",
+        "noResultsSubtitle": "We couldn't find anything matching your search.",
+        "types": {
+            "task": "Task",
+            "note": "Note",
+            "expense": "Expense",
+            "habit": "Habit",
+            "medicine": "Medicine",
+            "document": "Document",
+            "subject": "Subject"
+        }
+    },
+    "study": {
+        "title": "Study & Subjects",
+        "subtitle": "Manage courses and academic work",
+        "subjects": "Subjects",
+        "assignments": "Assignments",
+        "exams": "Exams",
+        "schedule": "Schedule",
+        "focusTimer": "Focus Timer",
+        "subjectsList": {
+            "title": "My Subjects",
+            "empty": "No subjects yet",
+            "emptyDesc": "Add your courses to get started!",
+            "addSubject": "Add Subject"
+        },
+        "addSubject": {
+            "title": "Add New Subject",
+            "name": "Subject Name",
+            "namePlaceholder": "e.g. Mathematics",
+            "code": "Subject Code",
+            "codePlaceholder": "e.g. MATH101",
+            "professor": "Professor",
+            "room": "Room",
+            "pickColor": "Pick a Color",
+            "pickIcon": "Pick an Icon",
+            "save": "Save",
+            "cancel": "Cancel"
+        },
+        "subjectDetail": {
+            "title": "Subject Details",
+            "assignments": "Assignments",
+            "exams": "Exams",
+            "timetable": "Schedule",
+            "addAssignment": "Add Assignment",
+            "addExam": "Add Exam",
+            "delete": "Delete Subject",
+            "deleteConfirm": "Are you sure? This will delete all assignments and exams.",
+            "noAssignments": "No assignments yet",
+            "noExams": "No exams scheduled",
+            "noSchedule": "No schedule entries"
+        },
+        "assignment": {
+            "title": "Assignment",
+            "add": "Add Assignment",
+            "edit": "Edit Assignment",
+            "name": "Assignment Title",
+            "description": "Description",
+            "dueDate": "Due Date",
+            "priority": "Priority",
+            "status": "Status",
+            "grade": "Grade",
+            "pending": "Pending",
+            "completed": "Completed",
+            "delete": "Delete Assignment"
+        },
+        "exam": {
+            "title": "Exam",
+            "add": "Add Exam",
+            "edit": "Edit Exam",
+            "name": "Exam Title",
+            "date": "Date",
+            "time": "Time",
+            "location": "Location",
+            "syllabus": "Syllabus",
+            "studyStatus": "Study Status",
+            "notStarted": "Not Started",
+            "studying": "Studying",
+            "ready": "Ready",
+            "delete": "Delete Exam"
+        },
+        "timetable": {
+            "title": "Class Schedule",
+            "add": "Add Schedule",
+            "dayOfWeek": "Day",
+            "startTime": "Start Time",
+            "endTime": "End Time",
+            "type": "Type",
+            "lecture": "Lecture",
+            "lab": "Lab",
+            "tutorial": "Tutorial",
+            "room": "Room",
+            "monday": "Monday",
+            "tuesday": "Tuesday",
+            "wednesday": "Wednesday",
+            "thursday": "Thursday",
+            "friday": "Friday",
+            "saturday": "Saturday",
+            "sunday": "Sunday"
+        },
+        "focus": {
+            "title": "Focus Timer",
+            "subtitle": "Pomodoro Study Sessions",
+            "start": "Start Session",
+            "pause": "Pause",
+            "resume": "Resume",
+            "stop": "Stop",
+            "selectSubject": "Select Subject",
+            "duration": "Session Duration",
+            "break": "Break Time",
+            "workTime": "Work",
+            "breakTime": "Break",
+            "sessions": "Sessions",
+            "totalTime": "Total Study Time",
+            "today": "Today",
+            "thisWeek": "This Week",
+            "stats": "Study Statistics"
+        }
+    },
+    "taskCategories": {
+        "title": "Categories",
+        "total": "Total Categories",
+        "newName": "CATEGORY NAME",
+        "placeholder": "Work, Personal, etc.",
+        "selectColor": "SELECT COLOR",
+        "empty": "No categories yet",
+        "taskCount": "Category"
+    }
+}

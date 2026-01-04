@@ -1,0 +1,572 @@
+{
+    "common": {
+        "loading": "لوڈ ہو رہا ہے...",
+        "save": "محفوظ کریں",
+        "cancel": "منسوخ کریں",
+        "delete": "حذف کریں",
+        "edit": "ترمیم کریں",
+        "back": "پیچھے",
+        "error": "غلطی",
+        "success": "کامیابی",
+        "warning": "انتباہ",
+        "greetings": {
+            "morning": "Good Morning",
+            "afternoon": "Good Afternoon",
+            "evening": "Good Evening"
+        }
+    },
+    "auth": {
+        "welcome": "Life Manager میں خوش آمدید",
+        "subtitle": "آپ کا آف لائن ذاتی اسسٹنٹ",
+        "getStarted": "شروع کریں",
+        "unlock": "ان لاک کریں",
+        "welcomeTitle": "آف لائن لائف مینیجر",
+        "welcomeSubtitle": "آپ کا نجی، محفوظ اور آف لائن ذاتی ورک اسپیس",
+        "feature1": "مکمل رازداری",
+        "feature2": "ملٹری گریڈ سیکیورٹی",
+        "feature3": "آف لائن کام کرتا ہے",
+        "privacyNote": "کسی اکاؤنٹ کی ضرورت نہیں • ڈیٹا آپ کے آلہ پر رہتا ہے",
+        "onboarding": {
+            "skip": "چھوڑ دیں",
+            "next": "اگلا",
+            "slide1Title": "سب سے پہلے آف لائن",
+            "slide1Desc": "آپ کا ڈیٹا کبھی بھی اس آلہ کو نہیں چھوڑتا۔ نہ سرور، نہ ٹریکنگ، مکمل رازداری۔",
+            "slide2Title": "سب ایک میں",
+            "slide2Desc": "ٹاسکس، عادات، اخراجات اور صحت کے ریکارڈز کو ایک ہی محفوظ والٹ میں منظم کریں۔",
+            "slide3Title": "محفوظ اور لاک",
+            "slide3Desc": "اپنی ذاتی معلومات کو ملٹری گریڈ انکرپشن اور بائیو میٹرک لاک کے ساتھ محفوظ بنائیں۔"
+        },
+        "pin": {
+            "invalid": "غلط پن",
+            "tooShort": "پن کم از کم 4 ہندسوں کا ہونا چاہیے",
+            "mismatch": "پن مماثل نہیں ہے",
+            "mismatchError": "آپ کے درج کردہ پن مماثل نہیں ہیں۔ براہ کرم دوبارہ کوشش کریں۔",
+            "success": "کامیابی",
+            "successMessage": "پن کامیابی سے تبدیل ہو گیا",
+            "strength": {
+                "enter": "پن درج کریں",
+                "short": "بہت چھوٹا",
+                "good": "اچھا",
+                "strong": "مضبوط"
+            },
+            "title": {
+                "change": "پن تبدیل کریں",
+                "setup": "اپنے ڈیٹا کو محفوظ بنائیں"
+            },
+            "subtitle": {
+                "change": "اپنی سیکیورٹی کو اپ ڈیٹ کرنے کے لیے نیا پن درج کریں",
+                "setup": "اپنی ذاتی معلومات کو انکرپٹ اور محفوظ کرنے کے لیے ایک محفوظ پن سیٹ کریں"
+            },
+            "createLabel": "پن بنائیں",
+            "confirmLabel": "پن کی تصدیق کریں",
+            "match": "پن مل گئے",
+            "noMatch": "دوبارہ درج کریں",
+            "securityTips": "سیکیورٹی ٹپس",
+            "tip1": "کم از کم 4 ہندسے استعمال کریں",
+            "tip2": "سادہ ترتیبوں سے پرہیز کریں (1234، 0000)",
+            "tip3": "اپنی تاریخ پیدائش استعمال نہ کریں",
+            "save": "محفوظ کریں اور جاری رکھیں",
+            "privacy": "آپ کا پن انکرپٹڈ ہے اور آپ کے آلہ پر مقامی طور پر محفوظ ہے",
+            "placeholder": "پن درج کریں",
+            "placeholderConfirm": "پن کی تصدیق کریں"
+        },
+        "biometric": {
+            "use": "{{type}} استعمال کریں؟",
+            "unlockWith": "ایپ کو {{type}} کے ساتھ جلدی اور محفوظ طریقے سے ان لاک کریں۔",
+            "enable": "{{type}} کو فعال کریں",
+            "skip": "چھوڑ دیں",
+            "failed": "تصدیق ناکام",
+            "failedMsg": "شناخت کی تصدیق نہیں ہو سکی",
+            "notSupported": "اس آلہ پر بائیو میٹرکس سپورٹ نہیں ہے",
+            "continue": "جاری رکھیں"
+        },
+        "unlockScreen": {
+            "prompt": "لائف مینیجر ان لاک کریں",
+            "fallback": "پن درج کریں",
+            "incomplete": "نامکمل پن",
+            "incompleteMsg": "براہ کرم کم از کم 4 ہندسے درج کریں",
+            "denied": "رسائی مسترد",
+            "deniedMsg": "غلط پن۔ براہ کرم دوبارہ کوشش کریں۔",
+            "welcome": "خوش آمدید",
+            "subtitle": "ڈیش بورڈ ان لاک کرنے کے لیے پن درج کریں",
+            "label": "پن درج کریں",
+            "button": "ان لاک",
+            "verifying": "تصدیق ہو رہی ہے...",
+            "use": "{{type}} استعمال کریں",
+            "forgot": "پن بھول گئے؟",
+            "resetTitle": "پن ری سیٹ کریں",
+            "resetMsg": "براہ کرم اپنا پن ری سیٹ کرنے کے لیے سپورٹ سے رابطہ کریں۔"
+        }
+    },
+    "settings": {
+        "title": "ترتیبات",
+        "subtitle": "اپنی ایپ کی ترجیحات کا نظم کریں",
+        "sections": {
+            "appearance": "ظاہری شکل",
+            "security": "سیکیورٹی",
+            "data": "ڈیٹا",
+            "language": "زبان"
+        },
+        "items": {
+            "darkMode": "ڈارک موڈ",
+            "biometricUnlock": "بائیو میٹرک ان لاک",
+            "changePin": "پن تبدیل کریں",
+            "lockApp": "ابھی ایپ لاک کریں",
+            "exportBackup": "بیک اپ ایکسپورٹ کریں (JSON)",
+            "clearData": "تمام ڈیٹا صاف کریں",
+            "appLanguage": "ایپ کی زبان"
+        },
+        "languageSelector": {
+            "title": "زبان منتخب کریں",
+            "en": "انگریزی",
+            "hi": "ہندی",
+            "es": "ہسپانوی",
+            "fr": "فرانسیسی",
+            "ur": "اردو",
+            "ta": "تامل",
+            "pa": "پنجابی",
+            "ar": "Arabic",
+            "zh": "Chinese"
+        }
+    },
+    "navigation": {
+        "home": "ہوم",
+        "tasks": "ٹاسکس",
+        "habits": "عادات",
+        "expenses": "اخراجات",
+        "settings": "ترتیبات"
+    },
+    "dashboard": {
+        "welcomeBack": "خوش آمدید",
+        "title": "ڈیش بورڈ",
+        "todaysOverview": "آج کا جائزہ",
+        "stats": {
+            "tasks": "ٹاسکس",
+            "habits": "عادات",
+            "spent": "خرچ ہوا"
+        },
+        "modules": {
+            "title": "آپ کے ماڈیولز",
+            "viewAll": "سب دیکھیں",
+            "comingSoon": "مزید ماڈیولز جلد آرہے ہیں!",
+            "health": {
+                "title": "Health & Medicine",
+                "desc": "Track meds, vitals & emergency info"
+            },
+            "goals": {
+                "title": "Goals & Milestones",
+                "desc": "Long-term planning"
+            },
+            "planner": {
+                "title": "Daily Planner",
+                "desc": "Schedule your day"
+            },
+            "notes": {
+                "title": "Notes",
+                "desc": "Manage your notes"
+            },
+            "files": {
+                "title": "Files",
+                "desc": "Manage your documents"
+            },
+            "features": "Features"
+        },
+        "quickActions": {
+            "title": "فوری ایکشنز",
+            "subtitle": "نیا شامل کرنے کے لیے تھپتھپائیں",
+            "task": "ٹاسک",
+            "expense": "خرچ",
+            "habit": "عادت",
+            "note": "نوٹ",
+            "addNew": "نیا شامل کریں"
+        },
+        "welcome_back": "Welcome back",
+        "actions": {
+            "add_task": "New Task",
+            "log_expense": "Log Expense",
+            "new_goal": "New Goal",
+            "scan": "Scan Doc"
+        },
+        "sections": {
+            "quick_actions": "Quick Actions",
+            "modules": "Your Modules",
+            "features": "More Features"
+        },
+        "subtitle": {
+            "quick_access": "Fast access to common tasks",
+            "all_features": "Manage your student life",
+            "more_tools": "Additional tools & utilities"
+        }
+    },
+    "tasks": {
+        "title": "ٹاسکس",
+        "headerTitle": "میرے ٹاسکس",
+        "tabs": {
+            "today": "آج",
+            "upcoming": "آنے والے"
+        },
+        "stats": {
+            "overview": "ٹاسک کا جائزہ",
+            "total": "کل",
+            "completed": "مکمل",
+            "pending": "زیر التواء"
+        },
+        "empty": {
+            "title": "کوئی ٹاسک نہیں ملا",
+            "today": "آپ آج کے لیے تیار ہیں!",
+            "upcoming": "کوئی آنے والا ٹاسک نہیں",
+            "action": "نیا ٹاسک شامل کریں"
+        },
+        "listHeader": {
+            "task": "ٹاسک",
+            "tasks": "ٹاسکس",
+            "today": "آج کے لیے",
+            "upcoming": "آنے والا"
+        }
+    },
+    "expenses": {
+        "title": "اخراجات",
+        "headerTitle": "میرے اخراجات",
+        "total": {
+            "month": "اس مہینے کا کل",
+            "all": "کل وقتی کل"
+        },
+        "stats": {
+            "transactions": "لین دین",
+            "average": "اوسط"
+        },
+        "categories": {
+            "all": "سب",
+            "food": "کھانا",
+            "shopping": "خریداری",
+            "transport": "نقل و حمل",
+            "entertainment": "تفریح",
+            "bills": "بل"
+        },
+        "empty": {
+            "title": "کوئی خرچ نہیں ملا",
+            "month": "اس مہینے کوئی خرچ ریکارڈ نہیں ہوا",
+            "all": "ابھی تک کوئی خرچ ریکارڈ نہیں ہوا",
+            "action": "خرچ شامل کریں"
+        },
+        "recent": "حالیہ اخراجات"
+    },
+    "habits": {
+        "newHabit": "نئی عادت",
+        "save": "محفوظ کریں",
+        "nameLabel": "عادت کا نام",
+        "placeholder": "مثال: 8 گلاس پانی پیئیں",
+        "frequency": "تعدد",
+        "colorTheme": "رنگین تھیم",
+        "frequencies": {
+            "daily": "روزانہ",
+            "weekly": "ہفتہ وار",
+            "monthly": "ماہانہ"
+        },
+        "colors": {
+            "green": "سبز",
+            "blue": "نیلا",
+            "orange": "نارنجی",
+            "red": "سرخ",
+            "purple": "جامنی",
+            "cyan": "سیان"
+        },
+        "info": {
+            "tracker": "عادات آپ کے ٹریکر میں روزانہ ظاہر ہوں گی",
+            "consistency": "تسلسل بنانے کے لیے اسٹریکس برقرار رکھیں"
+        },
+        "selectFrequency": "تعدد منتخب کریں",
+        "validation": {
+            "nameRequired": "نام ضروری ہے"
+        }
+    },
+    "addExpense": {
+        "title": "خرچ شامل کریں",
+        "save": "محفوظ کریں",
+        "amount": "رقم",
+        "category": "زمرہ",
+        "paymentMode": "ادائیگی کا طریقہ",
+        "note": "نوٹ",
+        "optional": "(اختیاری)",
+        "notePlaceholder": "یہ خرچ کس لیے تھا؟",
+        "date": "تاریخ",
+        "selectCategory": "زمرہ منتخب کریں",
+        "validation": {
+            "required": "رقم اور زمرہ ضروری ہیں",
+            "invalidAmount": "غلط رقم"
+        },
+        "paymentModes": {
+            "cash": "نقد",
+            "card": "کارڈ",
+            "online": "آن لائن"
+        }
+    },
+    "addTask": {
+        "title": "نیا ٹاسک",
+        "save": "محفوظ کریں",
+        "taskTitle": "ٹاسک کا عنوان",
+        "placeholder": "کیا کرنے کی ضرورت ہے؟",
+        "description": "تفصیل",
+        "descPlaceholder": "تفصیلات، نوٹس یا سیاق و سباق شامل کریں...",
+        "optional": "(اختیاری)",
+        "category": "زمرہ",
+        "selectCategory": "زمرہ منتخب کریں",
+        "priority": "ترجیح",
+        "selectPriority": "ترجیح منتخب کریں",
+        "dueDate": "آخری تاریخ",
+        "setDueDate": "آخری تاریخ طے کریں",
+        "priorityGuide": {
+            "title": "ترجیحی گائیڈ",
+            "low": "کم - انتظار کر سکتا ہے",
+            "medium": "درمیانہ - جلد کرنا چاہئے",
+            "high": "اعلیٰ - ابھی کریں"
+        },
+        "validation": {
+            "titleRequired": "عنوان ضروری ہے",
+            "error": "ٹاسک محفوظ کرنے میں ناکام۔ لاگز چیک کریں۔"
+        }
+    },
+    "taskDetails": {
+        "title": "ٹاسک کی تفصیلات",
+        "deleteAlert": {
+            "title": "ٹاسک حذف کریں",
+            "message": "کیا آپ واقعی اس ٹاسک کو حذف کرنا چاہتے ہیں؟",
+            "cancel": "منسوخ کریں",
+            "delete": "حذف کریں"
+        },
+        "status": {
+            "completed": "مکمل",
+            "pending": "زیر التواء"
+        },
+        "priority": "ترجیح",
+        "description": "تفصیل",
+        "noDescription": "اس ٹاسک کے لیے کوئی تفصیل فراہم نہیں کی گئی۔",
+        "sectionTitle": "ٹاسک کی تفصیلات",
+        "dueDate": "آخری تاریخ",
+        "noDate": "کوئی تاریخ نہیں",
+        "created": "بنایا گیا",
+        "estimatedTime": "تخمینی وقت",
+        "edit": "ٹاسک میں ترمیم کریں",
+        "delete": "ٹاسک حذف کریں"
+    },
+    "habitList": {
+        "title": "عادات",
+        "subtitle": "روزانہ کی عادات",
+        "progress": "آج کی پیشرفت",
+        "completion": "تکمیل",
+        "totalStreaks": "کل اسٹریکس",
+        "allHabits": "تمام عادات",
+        "morning": "صبح",
+        "evening": "شام",
+        "health": "صحت",
+        "empty": {
+            "title": "ابھی تک کوئی عادت نہیں",
+            "subtitle": "نئی عادت شامل کرکے اپنا روزانہ کا معمول شروع کریں",
+            "action": "عادت بنائیں"
+        },
+        "yourHabits": "آپ کی روزانہ کی عادات"
+    },
+    "habitDetails": {
+        "title": "عادت کی تفصیلات",
+        "stats": "عادت کے اعدادوشمار",
+        "currentStreak": "موجودہ اسٹریک",
+        "bestStreak": "بہترین اسٹریک",
+        "completion": "تکمیل",
+        "info": "عادت کی معلومات",
+        "startedOn": "شروع ہوا",
+        "notSpecified": "وضاحت نہیں کی گئی",
+        "category": "زمرہ",
+        "reminder": "یاد دہانی",
+        "notes": "نوٹس",
+        "comingSoon": {
+            "title": "تجزیات جلد آرہے ہیں",
+            "message": "تفصیلی تجزیات اور کیلنڈر ویو اگلی اپ ڈیٹ میں دستیاب ہوں گے"
+        }
+    },
+    "goals": {
+        "title": "طویل مدتی اہداف",
+        "newGoal": "نیا ہدف",
+        "save": "محفوظ کریں",
+        "cancel": "منسوخ کریں",
+        "back": "پیچھے",
+        "empty": "ابھی تک کوئی ہدف طے نہیں ہوا۔ بڑا خواب دیکھیں!",
+        "goalTitle": "ہدف کا عنوان",
+        "titlePlaceholder": "میراتھن دوڑیں",
+        "description": "تفصیل",
+        "descPlaceholder": "42 کلومیٹر کے لیے تربیتی منصوبہ",
+        "deadline": "آخری تاریخ",
+        "deadlinePlaceholder": "سال-مہینہ-دن",
+        "milestones": "سنگ میل",
+        "milestonePlaceholder": "ایک قدم شامل کریں (مثال: 5 کلومیٹر دوڑیں)",
+        "detailsTitle": "ہدف کی تفصیلات",
+        "delete": "حذف کریں",
+        "progress": "پیشرفت",
+        "deleteAlert": {
+            "title": "ہدف حذف کریں",
+            "message": "کیا آپ کو یقین ہے؟",
+            "cancel": "منسوخ کریں",
+            "confirm": "حذف کریں"
+        },
+        "validation": {
+            "titleRequired": "عنوان ضروری ہے"
+        }
+    },
+    "planner": {
+        "title": "روزانہ منصوبہ ساز",
+        "back": "پیچھے",
+        "today": "آج",
+        "empty": "آج کے لیے کچھ بھی طے نہیں ہے۔ آرام کریں!",
+        "allDay": "سارا دن"
+    },
+    "notes": {
+        "title": "نوٹس",
+        "back": "پیچھے",
+        "empty": "ابھی تک کوئی نوٹ نہیں",
+        "editTitle": "نوٹ میں ترمیم کریں",
+        "newTitle": "نیا نوٹ",
+        "save": "محفوظ کریں",
+        "cancel": "منسوخ کریں",
+        "titlePlaceholder": "عنوان",
+        "contentPlaceholder": "ٹائپ کرنا شروع کریں...",
+        "pinned": "Pinned",
+        "searchPlaceholder": "Search notes...",
+        "linkedMentions": "Linked Mentions",
+        "words": "words",
+        "chars": "chars",
+        "createFirst": "Create your first note",
+        "emptyTitle": "No notes found",
+        "tryDifferentSearch": "Try a different search term",
+        "allNotes": "All Notes",
+        "untitled": "Untitled",
+        "noResults": "No results found"
+    },
+    "documents": {
+        "title": "دستاویزات",
+        "back": "پیچھے",
+        "empty": "کوئی دستاویز اپ لوڈ نہیں کی گئی",
+        "importError": "دستاویز درآمد کرنے میں ناکام",
+        "shareError": "اس پلیٹ فارم پر شیئرنگ دستیاب نہیں ہے"
+    },
+    "health": {
+        "title": "صحت اور ادویات",
+        "back": "پیچھے",
+        "medicines": "ادویات",
+        "medicinesDesc": "نسخوں کا سراغ لگائیں",
+        "notes": "صحت کے نوٹس",
+        "notesDesc": "علامات اور لاگز",
+        "emergency": "ہنگامی معلومات",
+        "emergencyDesc": "خون کا گروپ، رابطے"
+    },
+    "search": {
+        "placeholder": "ٹاسکس، نوٹس تلاش کریں...",
+        "searching": "تلاش جاری ہے...",
+        "noResults": "کوئی نتیجہ نہیں ملا۔"
+    },
+    "study": {
+        "title": "Study & Subjects",
+        "subtitle": "Manage courses and academic work",
+        "subjects": "Subjects",
+        "assignments": "Assignments",
+        "exams": "Exams",
+        "schedule": "Schedule",
+        "focusTimer": "Focus Timer",
+        "subjectsList": {
+            "title": "My Subjects",
+            "empty": "No subjects yet",
+            "emptyDesc": "Add your courses to get started!",
+            "addSubject": "Add Subject"
+        },
+        "addSubject": {
+            "title": "Add New Subject",
+            "name": "Subject Name",
+            "namePlaceholder": "e.g. Mathematics",
+            "code": "Subject Code",
+            "codePlaceholder": "e.g. MATH101",
+            "professor": "Professor",
+            "room": "Room",
+            "pickColor": "Pick a Color",
+            "pickIcon": "Pick an Icon",
+            "save": "Save",
+            "cancel": "Cancel"
+        },
+        "subjectDetail": {
+            "title": "Subject Details",
+            "assignments": "Assignments",
+            "exams": "Exams",
+            "timetable": "Schedule",
+            "addAssignment": "Add Assignment",
+            "addExam": "Add Exam",
+            "delete": "Delete Subject",
+            "deleteConfirm": "Are you sure? This will delete all assignments and exams.",
+            "noAssignments": "No assignments yet",
+            "noExams": "No exams scheduled",
+            "noSchedule": "No schedule entries"
+        },
+        "assignment": {
+            "title": "Assignment",
+            "add": "Add Assignment",
+            "edit": "Edit Assignment",
+            "name": "Assignment Title",
+            "description": "Description",
+            "dueDate": "Due Date",
+            "priority": "Priority",
+            "status": "Status",
+            "grade": "Grade",
+            "pending": "Pending",
+            "completed": "Completed",
+            "delete": "Delete Assignment"
+        },
+        "exam": {
+            "title": "Exam",
+            "add": "Add Exam",
+            "edit": "Edit Exam",
+            "name": "Exam Title",
+            "date": "Date",
+            "time": "Time",
+            "location": "Location",
+            "syllabus": "Syllabus",
+            "studyStatus": "Study Status",
+            "notStarted": "Not Started",
+            "studying": "Studying",
+            "ready": "Ready",
+            "delete": "Delete Exam"
+        },
+        "timetable": {
+            "title": "Class Schedule",
+            "add": "Add Schedule",
+            "dayOfWeek": "Day",
+            "startTime": "Start Time",
+            "endTime": "End Time",
+            "type": "Type",
+            "lecture": "Lecture",
+            "lab": "Lab",
+            "tutorial": "Tutorial",
+            "room": "Room",
+            "monday": "Monday",
+            "tuesday": "Tuesday",
+            "wednesday": "Wednesday",
+            "thursday": "Thursday",
+            "friday": "Friday",
+            "saturday": "Saturday",
+            "sunday": "Sunday"
+        },
+        "focus": {
+            "title": "Focus Timer",
+            "subtitle": "Pomodoro Study Sessions",
+            "start": "Start Session",
+            "pause": "Pause",
+            "resume": "Resume",
+            "stop": "Stop",
+            "selectSubject": "Select Subject",
+            "duration": "Session Duration",
+            "break": "Break Time",
+            "workTime": "Work",
+            "breakTime": "Break",
+            "sessions": "Sessions",
+            "totalTime": "Total Study Time",
+            "today": "Today",
+            "thisWeek": "This Week",
+            "stats": "Study Statistics"
+        }
+    }
+}

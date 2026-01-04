@@ -1,0 +1,572 @@
+{
+    "common": {
+        "loading": "加载中...",
+        "save": "保存",
+        "cancel": "取消",
+        "delete": "删除",
+        "edit": "编辑",
+        "back": "返回",
+        "error": "错误",
+        "success": "成功",
+        "warning": "警告",
+        "greetings": {
+            "morning": "Good Morning",
+            "afternoon": "Good Afternoon",
+            "evening": "Good Evening"
+        }
+    },
+    "auth": {
+        "welcome": "欢迎使用 Life Manager",
+        "subtitle": "您的离线私人助理",
+        "getStarted": "开始使用",
+        "unlock": "解锁",
+        "welcomeTitle": "离线生活管家",
+        "welcomeSubtitle": "您的私密、安全且离线的个人工作区",
+        "feature1": "完全隐私",
+        "feature2": "军用级安全",
+        "feature3": "离线可用",
+        "privacyNote": "无需账户 • 数据保留在您的设备上",
+        "onboarding": {
+            "skip": "跳过",
+            "next": "下一步",
+            "slide1Title": "离线优先",
+            "slide1Desc": "您的数据永远不会离开此设备。无服务器，无追踪，完全隐私。",
+            "slide2Title": "一体化",
+            "slide2Desc": "在一个安全的保险库中管理任务、习惯、支出和健康记录。",
+            "slide3Title": "安全锁定",
+            "slide3Desc": "使用军用级加密和生物识别锁保护您的个人信息。"
+        },
+        "pin": {
+            "invalid": "PIN码无效",
+            "tooShort": "PIN码至少需要4位数字",
+            "mismatch": "PIN码不匹配",
+            "mismatchError": "您输入的PIN码不匹配。请重试。",
+            "success": "成功",
+            "successMessage": "PIN码修改成功",
+            "strength": {
+                "enter": "输入PIN码",
+                "short": "太短",
+                "good": "良好",
+                "strong": "强"
+            },
+            "title": {
+                "change": "更改PIN码",
+                "setup": "保护您的数据"
+            },
+            "subtitle": {
+                "change": "输入新PIN码以更新您的安全设置",
+                "setup": "设置安全PIN码以加密和保护您的个人信息"
+            },
+            "createLabel": "创建PIN码",
+            "confirmLabel": "确认PIN码",
+            "match": "PIN码匹配",
+            "noMatch": "重新输入",
+            "securityTips": "安全提示",
+            "tip1": "至少使用4位数字",
+            "tip2": "避免简单序列（1234，0000）",
+            "tip3": "不要使用您的出生日期",
+            "save": "保存并继续",
+            "privacy": "您的PIN码已加密并本地存储在您的设备上",
+            "placeholder": "输入PIN码",
+            "placeholderConfirm": "确认PIN码"
+        },
+        "biometric": {
+            "use": "使用{{type}}？",
+            "unlockWith": "使用{{type}}快速安全地解锁应用。",
+            "enable": "启用{{type}}",
+            "skip": "跳过",
+            "failed": "验证失败",
+            "failedMsg": "无法验证身份",
+            "notSupported": "此设备不支持生物识别",
+            "continue": "继续"
+        },
+        "unlockScreen": {
+            "prompt": "解锁 Life Manager",
+            "fallback": "输入PIN码",
+            "incomplete": "PIN码不完整",
+            "incompleteMsg": "请输入至少4位数字",
+            "denied": "访问被拒绝",
+            "deniedMsg": "PIN码错误。请重试。",
+            "welcome": "欢迎回来",
+            "subtitle": "输入PIN码以解锁仪表盘",
+            "label": "输入PIN码",
+            "button": "解锁",
+            "verifying": "正在验证...",
+            "use": "使用{{type}}",
+            "forgot": "忘记PIN码？",
+            "resetTitle": "重置PIN码",
+            "resetMsg": "请联系支持以重置您的PIN码。"
+        }
+    },
+    "settings": {
+        "title": "设置",
+        "subtitle": "管理您的应用偏好",
+        "sections": {
+            "appearance": "外观",
+            "security": "安全",
+            "data": "数据",
+            "language": "语言"
+        },
+        "items": {
+            "darkMode": "深色模式",
+            "biometricUnlock": "生物识别解锁",
+            "changePin": "更改PIN码",
+            "lockApp": "立即锁定应用",
+            "exportBackup": "导出备份 (JSON)",
+            "clearData": "清除所有数据",
+            "appLanguage": "应用语言"
+        },
+        "languageSelector": {
+            "title": "选择语言",
+            "en": "英语",
+            "hi": "印地语",
+            "es": "西班牙语",
+            "fr": "法语",
+            "ur": "乌尔都语",
+            "ta": "泰米尔语",
+            "pa": "旁遮普语",
+            "ar": "阿拉伯语",
+            "zh": "中文"
+        }
+    },
+    "navigation": {
+        "home": "首页",
+        "tasks": "任务",
+        "habits": "习惯",
+        "expenses": "支出",
+        "settings": "设置"
+    },
+    "dashboard": {
+        "welcomeBack": "欢迎回来",
+        "title": "仪表盘",
+        "todaysOverview": "今日概览",
+        "stats": {
+            "tasks": "任务",
+            "habits": "习惯",
+            "spent": "支出"
+        },
+        "modules": {
+            "title": "您的模块",
+            "viewAll": "查看全部",
+            "comingSoon": "更多模块即将推出！",
+            "health": {
+                "title": "Health & Medicine",
+                "desc": "Track meds, vitals & emergency info"
+            },
+            "goals": {
+                "title": "Goals & Milestones",
+                "desc": "Long-term planning"
+            },
+            "planner": {
+                "title": "Daily Planner",
+                "desc": "Schedule your day"
+            },
+            "notes": {
+                "title": "Notes",
+                "desc": "Manage your notes"
+            },
+            "files": {
+                "title": "Files",
+                "desc": "Manage your documents"
+            },
+            "features": "Features"
+        },
+        "quickActions": {
+            "title": "快速操作",
+            "subtitle": "点击添加新项",
+            "task": "任务",
+            "expense": "支出",
+            "habit": "习惯",
+            "note": "笔记",
+            "addNew": "添加新项"
+        },
+        "welcome_back": "Welcome back",
+        "actions": {
+            "add_task": "New Task",
+            "log_expense": "Log Expense",
+            "new_goal": "New Goal",
+            "scan": "Scan Doc"
+        },
+        "sections": {
+            "quick_actions": "Quick Actions",
+            "modules": "Your Modules",
+            "features": "More Features"
+        },
+        "subtitle": {
+            "quick_access": "Fast access to common tasks",
+            "all_features": "Manage your student life",
+            "more_tools": "Additional tools & utilities"
+        }
+    },
+    "tasks": {
+        "title": "任务",
+        "headerTitle": "我的任务",
+        "tabs": {
+            "today": "今天",
+            "upcoming": "即将到来"
+        },
+        "stats": {
+            "overview": "任务概览",
+            "total": "总计",
+            "completed": "已完成",
+            "pending": "待处理"
+        },
+        "empty": {
+            "title": "未找到任务",
+            "today": "您今天的任务已全部完成！",
+            "upcoming": "没有即将到来的任务",
+            "action": "添加新任务"
+        },
+        "listHeader": {
+            "task": "任务",
+            "tasks": "任务",
+            "today": "今天",
+            "upcoming": "即将到来"
+        }
+    },
+    "expenses": {
+        "title": "支出",
+        "headerTitle": "我的支出",
+        "total": {
+            "month": "本月总计",
+            "all": "历史总计"
+        },
+        "stats": {
+            "transactions": "交易",
+            "average": "平均"
+        },
+        "categories": {
+            "all": "全部",
+            "food": "餐饮",
+            "shopping": "购物",
+            "transport": "交通",
+            "entertainment": "娱乐",
+            "bills": "账单"
+        },
+        "empty": {
+            "title": "未找到支出",
+            "month": "本月没有支出记录",
+            "all": "尚未记录任何支出",
+            "action": "添加支出"
+        },
+        "recent": "最近支出"
+    },
+    "habits": {
+        "newHabit": "新习惯",
+        "save": "保存",
+        "nameLabel": "习惯名称",
+        "placeholder": "例如：喝8杯水",
+        "frequency": "频率",
+        "colorTheme": "颜色主题",
+        "frequencies": {
+            "daily": "每天",
+            "weekly": "每周",
+            "monthly": "每月"
+        },
+        "colors": {
+            "green": "绿色",
+            "blue": "蓝色",
+            "orange": "橙色",
+            "red": "红色",
+            "purple": "紫色",
+            "cyan": "青色"
+        },
+        "info": {
+            "tracker": "习惯将每天显示在您的追踪器中",
+            "consistency": "保持连续记录以建立连贯性"
+        },
+        "selectFrequency": "选择频率",
+        "validation": {
+            "nameRequired": "名称必填"
+        }
+    },
+    "addExpense": {
+        "title": "添加支出",
+        "save": "保存",
+        "amount": "金额",
+        "category": "类别",
+        "paymentMode": "支付方式",
+        "note": "备注",
+        "optional": "(可选)",
+        "notePlaceholder": "这是什么支出？",
+        "date": "日期",
+        "selectCategory": "选择类别",
+        "validation": {
+            "required": "金额和类别必填",
+            "invalidAmount": "金额无效"
+        },
+        "paymentModes": {
+            "cash": "现金",
+            "card": "银行卡",
+            "online": "在线"
+        }
+    },
+    "addTask": {
+        "title": "新任务",
+        "save": "保存",
+        "taskTitle": "任务标题",
+        "placeholder": "需要做什么？",
+        "description": "描述",
+        "descPlaceholder": "添加详情、笔记或上下文...",
+        "optional": "(可选)",
+        "category": "类别",
+        "selectCategory": "选择类别",
+        "priority": "优先级",
+        "selectPriority": "选择优先级",
+        "dueDate": "截止日期",
+        "setDueDate": "设置截止日期",
+        "priorityGuide": {
+            "title": "优先级指南",
+            "low": "低 - 可以等待",
+            "medium": "中 - 应该尽快完成",
+            "high": "高 - 立即行动"
+        },
+        "validation": {
+            "titleRequired": "标题必填",
+            "error": "保存任务失败。"
+        }
+    },
+    "taskDetails": {
+        "title": "任务详情",
+        "deleteAlert": {
+            "title": "删除任务",
+            "message": "您确定要删除此任务吗？",
+            "cancel": "取消",
+            "delete": "删除"
+        },
+        "status": {
+            "completed": "已完成",
+            "pending": "待处理"
+        },
+        "priority": "优先级",
+        "description": "描述",
+        "noDescription": "无描述。",
+        "sectionTitle": "详情",
+        "dueDate": "截止日期",
+        "noDate": "无日期",
+        "created": "创建于",
+        "estimatedTime": "预估时间",
+        "edit": "编辑任务",
+        "delete": "删除任务"
+    },
+    "habitList": {
+        "title": "习惯",
+        "subtitle": "日常习惯",
+        "progress": "今日进度",
+        "completion": "完成度",
+        "totalStreaks": "总连续天数",
+        "allHabits": "所有习惯",
+        "morning": "早上",
+        "evening": "晚上",
+        "health": "健康",
+        "empty": {
+            "title": "暂无习惯",
+            "subtitle": "添加新习惯以开始您的日常惯例",
+            "action": "创建习惯"
+        },
+        "yourHabits": "您的日常习惯"
+    },
+    "habitDetails": {
+        "title": "习惯详情",
+        "stats": "统计",
+        "currentStreak": "当前连续",
+        "bestStreak": "最佳连续",
+        "completion": "完成度",
+        "info": "信息",
+        "startedOn": "开始于",
+        "notSpecified": "未指定",
+        "category": "类别",
+        "reminder": "提醒",
+        "notes": "笔记",
+        "comingSoon": {
+            "title": "分析功能即将推出",
+            "message": "详细分析和日历视图将在下次更新中提供"
+        }
+    },
+    "goals": {
+        "title": "长期目标",
+        "newGoal": "新目标",
+        "save": "保存",
+        "cancel": "取消",
+        "back": "返回",
+        "empty": "暂无目标。敢于梦想！",
+        "goalTitle": "目标标题",
+        "titlePlaceholder": "跑马拉松",
+        "description": "描述",
+        "descPlaceholder": "42公里训练计划",
+        "deadline": "截止日期",
+        "deadlinePlaceholder": "年-月-日",
+        "milestones": "里程碑",
+        "milestonePlaceholder": "添加步骤（例如：跑5公里）",
+        "detailsTitle": "目标详情",
+        "delete": "删除",
+        "progress": "进度",
+        "deleteAlert": {
+            "title": "删除目标",
+            "message": "您确定吗？",
+            "cancel": "取消",
+            "confirm": "删除"
+        },
+        "validation": {
+            "titleRequired": "标题必填"
+        }
+    },
+    "planner": {
+        "title": "每日计划",
+        "back": "返回",
+        "today": "今天",
+        "empty": "今天没有安排。休息一下！",
+        "allDay": "全天"
+    },
+    "notes": {
+        "title": "笔记",
+        "back": "返回",
+        "empty": "暂无笔记",
+        "editTitle": "编辑笔记",
+        "newTitle": "新笔记",
+        "save": "保存",
+        "cancel": "取消",
+        "titlePlaceholder": "标题",
+        "contentPlaceholder": "开始输入...",
+        "pinned": "Pinned",
+        "searchPlaceholder": "Search notes...",
+        "linkedMentions": "Linked Mentions",
+        "words": "words",
+        "chars": "chars",
+        "createFirst": "Create your first note",
+        "emptyTitle": "No notes found",
+        "tryDifferentSearch": "Try a different search term",
+        "allNotes": "All Notes",
+        "untitled": "Untitled",
+        "noResults": "No results found"
+    },
+    "documents": {
+        "title": "文档",
+        "back": "返回",
+        "empty": "未上传文档",
+        "importError": "导入文档失败",
+        "shareError": "无法分享"
+    },
+    "health": {
+        "title": "健康与医药",
+        "back": "返回",
+        "medicines": "药物",
+        "medicinesDesc": "追踪处方",
+        "notes": "健康笔记",
+        "notesDesc": "症状和记录",
+        "emergency": "紧急信息",
+        "emergencyDesc": "血型，联系人"
+    },
+    "search": {
+        "placeholder": "搜索...",
+        "searching": "搜索中...",
+        "noResults": "未找到结果。"
+    },
+    "study": {
+        "title": "Study & Subjects",
+        "subtitle": "Manage courses and academic work",
+        "subjects": "Subjects",
+        "assignments": "Assignments",
+        "exams": "Exams",
+        "schedule": "Schedule",
+        "focusTimer": "Focus Timer",
+        "subjectsList": {
+            "title": "My Subjects",
+            "empty": "No subjects yet",
+            "emptyDesc": "Add your courses to get started!",
+            "addSubject": "Add Subject"
+        },
+        "addSubject": {
+            "title": "Add New Subject",
+            "name": "Subject Name",
+            "namePlaceholder": "e.g. Mathematics",
+            "code": "Subject Code",
+            "codePlaceholder": "e.g. MATH101",
+            "professor": "Professor",
+            "room": "Room",
+            "pickColor": "Pick a Color",
+            "pickIcon": "Pick an Icon",
+            "save": "Save",
+            "cancel": "Cancel"
+        },
+        "subjectDetail": {
+            "title": "Subject Details",
+            "assignments": "Assignments",
+            "exams": "Exams",
+            "timetable": "Schedule",
+            "addAssignment": "Add Assignment",
+            "addExam": "Add Exam",
+            "delete": "Delete Subject",
+            "deleteConfirm": "Are you sure? This will delete all assignments and exams.",
+            "noAssignments": "No assignments yet",
+            "noExams": "No exams scheduled",
+            "noSchedule": "No schedule entries"
+        },
+        "assignment": {
+            "title": "Assignment",
+            "add": "Add Assignment",
+            "edit": "Edit Assignment",
+            "name": "Assignment Title",
+            "description": "Description",
+            "dueDate": "Due Date",
+            "priority": "Priority",
+            "status": "Status",
+            "grade": "Grade",
+            "pending": "Pending",
+            "completed": "Completed",
+            "delete": "Delete Assignment"
+        },
+        "exam": {
+            "title": "Exam",
+            "add": "Add Exam",
+            "edit": "Edit Exam",
+            "name": "Exam Title",
+            "date": "Date",
+            "time": "Time",
+            "location": "Location",
+            "syllabus": "Syllabus",
+            "studyStatus": "Study Status",
+            "notStarted": "Not Started",
+            "studying": "Studying",
+            "ready": "Ready",
+            "delete": "Delete Exam"
+        },
+        "timetable": {
+            "title": "Class Schedule",
+            "add": "Add Schedule",
+            "dayOfWeek": "Day",
+            "startTime": "Start Time",
+            "endTime": "End Time",
+            "type": "Type",
+            "lecture": "Lecture",
+            "lab": "Lab",
+            "tutorial": "Tutorial",
+            "room": "Room",
+            "monday": "Monday",
+            "tuesday": "Tuesday",
+            "wednesday": "Wednesday",
+            "thursday": "Thursday",
+            "friday": "Friday",
+            "saturday": "Saturday",
+            "sunday": "Sunday"
+        },
+        "focus": {
+            "title": "Focus Timer",
+            "subtitle": "Pomodoro Study Sessions",
+            "start": "Start Session",
+            "pause": "Pause",
+            "resume": "Resume",
+            "stop": "Stop",
+            "selectSubject": "Select Subject",
+            "duration": "Session Duration",
+            "break": "Break Time",
+            "workTime": "Work",
+            "breakTime": "Break",
+            "sessions": "Sessions",
+            "totalTime": "Total Study Time",
+            "today": "Today",
+            "thisWeek": "This Week",
+            "stats": "Study Statistics"
+        }
+    }
+}

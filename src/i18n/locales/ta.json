@@ -1,0 +1,572 @@
+{
+    "common": {
+        "loading": "ஏற்றுகிறது...",
+        "save": "சேமி",
+        "cancel": "ரத்துசெய்",
+        "delete": "நீக்கு",
+        "edit": "திருத்து",
+        "back": "பின்னால்",
+        "error": "பிழை",
+        "success": "வெற்றி",
+        "warning": "எச்சரிக்கை",
+        "greetings": {
+            "morning": "Good Morning",
+            "afternoon": "Good Afternoon",
+            "evening": "Good Evening"
+        }
+    },
+    "auth": {
+        "welcome": "Life Manager-க்கு வரவேற்கிறோம்",
+        "subtitle": "உங்கள் ஆஃப்லைன் தனிப்பட்ட உதவியாளர்",
+        "getStarted": "தொடங்குங்கள்",
+        "unlock": "திறக்கவும்",
+        "welcomeTitle": "ஆஃப்லைன் லைஃப் மேனேஜர்",
+        "welcomeSubtitle": "தனிப்பட்ட, பாதுகாப்பான மற்றும் ஆஃப்லைன் பணியிடம்",
+        "feature1": "முழு தனியுரிமை",
+        "feature2": "இராணுவ தர பாதுகாப்பு",
+        "feature3": "ஆஃப்லைனில் வேலை செய்கிறது",
+        "privacyNote": "கணக்கு தேவையில்லை • தரவு சாதனத்திலேயே இருக்கும்",
+        "onboarding": {
+            "skip": "தவிர்",
+            "next": "அடுத்து",
+            "slide1Title": "முதலில் ஆஃப்லைன்",
+            "slide1Desc": "உங்கள் தரவு இந்த சாதனத்தை விட்டு வெளியேறாது. சேவையகங்கள் இல்லை, கண்காணிப்பு இல்லை.",
+            "slide2Title": "எல்லாம் ஒன்றில்",
+            "slide2Desc": "பணிகள், பழக்கவழக்கங்கள், செலவுகள் மற்றும் சுகாதார பதிவுகளை ஒரே பாதுகாப்பான இடத்தில் நிர்வகிக்கவும்.",
+            "slide3Title": "பாதுகாப்பான மற்றும் பூட்டப்பட்ட",
+            "slide3Desc": "இராணுவ தர குறியாக்கம் மற்றும் பயோமெட்ரிக் பூட்டு மூலம் உங்கள் தனிப்பட்ட தகவல்களைப் பாதுகாக்கவும்."
+        },
+        "pin": {
+            "invalid": "தவறான PIN",
+            "tooShort": "PIN குறைந்தது 4 இலக்கங்கள் இருக்க வேண்டும்",
+            "mismatch": "PIN பொருந்தவில்லை",
+            "mismatchError": "நீங்கள் உள்ளிட்ட PIN-கள் பொருந்தவில்லை. மீண்டும் முயற்சிக்கவும்.",
+            "success": "வெற்றி",
+            "successMessage": "PIN வெற்றிகரமாக மாற்றப்பட்டது",
+            "strength": {
+                "enter": "PIN-ஐ உள்ளிடவும்",
+                "short": "மிகவும் குறுகியது",
+                "good": "நன்று",
+                "strong": "வலுவானது"
+            },
+            "title": {
+                "change": "PIN-ஐ மாற்றவும்",
+                "setup": "தரவைப் பாதுகாக்கவும்"
+            },
+            "subtitle": {
+                "change": "பாதுகாப்பைப் புதுப்பிக்க புதிய PIN-ஐ உள்ளிடவும்",
+                "setup": "தகவல்களைப் பாதுகாக்க பாதுகாப்பான PIN-ஐ அமைக்கவும்"
+            },
+            "createLabel": "PIN-ஐ உருவாக்கவும்",
+            "confirmLabel": "PIN-ஐ உறுதிப்படுத்தவும்",
+            "match": "PIN-கள் பொருந்துகின்றன",
+            "noMatch": "மீண்டும் உள்ளிடவும்",
+            "securityTips": "பாதுகாப்பு குறிப்புகள்",
+            "tip1": "குறைந்தது 4 இலக்கங்களைப் பயன்படுத்தவும்",
+            "tip2": "எளிய வரிசைகளைத் தவிர்க்கவும் (1234, 0000)",
+            "tip3": "பிறந்த தேதியைப் பயன்படுத்த வேண்டாம்",
+            "save": "சேமித்து தொடரவும்",
+            "privacy": "உங்கள் PIN குறியாக்கம் செய்யப்பட்டு சாதனத்தில் சேமிக்கப்படுகிறது",
+            "placeholder": "PIN உள்ளிடவும்",
+            "placeholderConfirm": "PIN உறுதிப்படுத்தவும்"
+        },
+        "biometric": {
+            "use": "{{type}} பயன்படுத்தவா?",
+            "unlockWith": "பயன்பாட்டை விரைவாகவும் பாதுகாப்பாகவும் திறக்கவும்.",
+            "enable": "{{type}}-ஐ இயக்கு",
+            "skip": "தவிர்",
+            "failed": "அங்கீகாரம் தோல்வியடைந்தது",
+            "failedMsg": "அடையாளத்தை சரிபார்க்க முடியவில்லை",
+            "notSupported": "இந்த சாதனத்தில் பயோமெட்ரிக்ஸ் ஆதரிக்கப்படவில்லை",
+            "continue": "தொடரவும்"
+        },
+        "unlockScreen": {
+            "prompt": "Life Manager-ஐ திறக்கவும்",
+            "fallback": "PIN உள்ளிடவும்",
+            "incomplete": "முழுமையற்ற PIN",
+            "incompleteMsg": "குறைந்தது 4 இலக்கங்களை உள்ளிடவும்",
+            "denied": "அனுமதி மறுக்கப்பட்டது",
+            "deniedMsg": "தவறான PIN. மீண்டும் முயற்சிக்கவும்.",
+            "welcome": "மீண்டும் வருக",
+            "subtitle": "திறக்க PIN-ஐ உள்ளிடவும்",
+            "label": "PIN உள்ளிடவும்",
+            "button": "திறக்கவும்",
+            "verifying": "சரிபார்க்கிறது...",
+            "use": "{{type}} பயன்படுத்தவும்",
+            "forgot": "PIN மறந்துவிட்டதா?",
+            "resetTitle": "PIN மீட்டமை",
+            "resetMsg": "PIN-ஐ மீட்டமைக்க ஆதரவைத் தொடர்பு கொள்ளவும்."
+        }
+    },
+    "settings": {
+        "title": "அமைப்புகள்",
+        "subtitle": "விருப்பங்களை நிர்வகிக்கவும்",
+        "sections": {
+            "appearance": "தோற்றம்",
+            "security": "பாதுகாப்பு",
+            "data": "தரவு",
+            "language": "மொழி"
+        },
+        "items": {
+            "darkMode": "டார்க் மோட்",
+            "biometricUnlock": "பயோமெட்ரிக் அன்லாக்",
+            "changePin": "PIN-ஐ மாற்றவும்",
+            "lockApp": "பயன்பாட்டைப் பூட்டு",
+            "exportBackup": "காப்புப்பிரதியை ஏற்றுமதி செய் (JSON)",
+            "clearData": "எல்லா தரவையும் அழி",
+            "appLanguage": "பயன்பாட்டு மொழி"
+        },
+        "languageSelector": {
+            "title": "மொழியைத் தேர்ந்தெடுக்கவும்",
+            "en": "ஆங்கிலம்",
+            "hi": "இந்தி",
+            "es": "ஸ்பானிஷ்",
+            "fr": "பிரெஞ்சு",
+            "ur": "உருது",
+            "ta": "தமிழ்",
+            "pa": "பஞ்சாபி",
+            "ar": "Arabic",
+            "zh": "Chinese"
+        }
+    },
+    "navigation": {
+        "home": "முகப்பு",
+        "tasks": "பணிகள்",
+        "habits": "பழக்கங்கள்",
+        "expenses": "செலவுகள்",
+        "settings": "அமைப்புகள்"
+    },
+    "dashboard": {
+        "welcomeBack": "மீண்டும் வருக",
+        "title": "டாஷ்போர்டு",
+        "todaysOverview": "இன்றைய கண்ணோட்டம்",
+        "stats": {
+            "tasks": "பணிகள்",
+            "habits": "பழக்கங்கள்",
+            "spent": "செலவு"
+        },
+        "modules": {
+            "title": "உங்கள் தொகுதிகள்",
+            "viewAll": "அனைத்தையும் பார்",
+            "comingSoon": "மேலும் தொகுதிகள் விரைவில்!",
+            "health": {
+                "title": "Health & Medicine",
+                "desc": "Track meds, vitals & emergency info"
+            },
+            "goals": {
+                "title": "Goals & Milestones",
+                "desc": "Long-term planning"
+            },
+            "planner": {
+                "title": "Daily Planner",
+                "desc": "Schedule your day"
+            },
+            "notes": {
+                "title": "Notes",
+                "desc": "Manage your notes"
+            },
+            "files": {
+                "title": "Files",
+                "desc": "Manage your documents"
+            },
+            "features": "Features"
+        },
+        "quickActions": {
+            "title": "விரைவு செயல்கள்",
+            "subtitle": "புதியதைச் சேர்க்க தட்டவும்",
+            "task": "பணி",
+            "expense": "செலவு",
+            "habit": "பழக்கம்",
+            "note": "குறிப்பு",
+            "addNew": "புதியதைச் சேர்"
+        },
+        "welcome_back": "Welcome back",
+        "actions": {
+            "add_task": "New Task",
+            "log_expense": "Log Expense",
+            "new_goal": "New Goal",
+            "scan": "Scan Doc"
+        },
+        "sections": {
+            "quick_actions": "Quick Actions",
+            "modules": "Your Modules",
+            "features": "More Features"
+        },
+        "subtitle": {
+            "quick_access": "Fast access to common tasks",
+            "all_features": "Manage your student life",
+            "more_tools": "Additional tools & utilities"
+        }
+    },
+    "tasks": {
+        "title": "பணிகள்",
+        "headerTitle": "என் பணிகள்",
+        "tabs": {
+            "today": "இன்று",
+            "upcoming": "வரவிருக்கும்"
+        },
+        "stats": {
+            "overview": "பணி கண்ணோட்டம்",
+            "total": "மொத்தம்",
+            "completed": "முடிந்தது",
+            "pending": "நிலுவையில்"
+        },
+        "empty": {
+            "title": "பணிகள் எதுவும் இல்லை",
+            "today": "இன்று அனைத்தும் முடிந்தது!",
+            "upcoming": "வரவிருக்கும் பணிகள் எதுவும் இல்லை",
+            "action": "புதிய பணியைச் சேர்"
+        },
+        "listHeader": {
+            "task": "பணி",
+            "tasks": "பணிகள்",
+            "today": "இன்று",
+            "upcoming": "வரவிருக்கும்"
+        }
+    },
+    "expenses": {
+        "title": "செலவுகள்",
+        "headerTitle": "என் செலவுகள்",
+        "total": {
+            "month": "இந்த மாதம் மொத்தம்",
+            "all": "எல்லா நேரமும் மொத்தம்"
+        },
+        "stats": {
+            "transactions": "பரிவர்த்தனைகள்",
+            "average": "சராசரி"
+        },
+        "categories": {
+            "all": "அனைத்தும்",
+            "food": "உணவு",
+            "shopping": "ஷாப்பிங்",
+            "transport": "போக்குவரத்து",
+            "entertainment": "கேளிக்கை",
+            "bills": "பில்கள்"
+        },
+        "empty": {
+            "title": "செலவுகள் இல்லை",
+            "month": "இந்த மாதம் செலவுகள் இல்லை",
+            "all": "இதுவரை செலவுகள் பதிவு செய்யப்படவில்லை",
+            "action": "செலவைச் சேர்"
+        },
+        "recent": "சமீபத்திய செலவுகள்"
+    },
+    "habits": {
+        "newHabit": "புதிய பழக்கம்",
+        "save": "சேமி",
+        "nameLabel": "பழக்கத்தின் பெயர்",
+        "placeholder": "உதா. 8 டம்ளர் தண்ணீர் குடிக்கவும்",
+        "frequency": "அடிக்கடி",
+        "colorTheme": "வண்ண தீம்",
+        "frequencies": {
+            "daily": "தினசரி",
+            "weekly": "வாராந்திர",
+            "monthly": "மாதாந்திர"
+        },
+        "colors": {
+            "green": "பச்சை",
+            "blue": "நீலம்",
+            "orange": "ஆரஞ்சு",
+            "red": "சிவப்பு",
+            "purple": "ஊதா",
+            "cyan": "சியான்"
+        },
+        "info": {
+            "tracker": "பழக்கங்கள் தினமும் டிராக்கரில் தோன்றும்",
+            "consistency": "தொடர்ச்சியை உருவாக்க ஸ்ட்ரீக்குகளைப் பராமரிக்கவும்"
+        },
+        "selectFrequency": "அதிர்வெண்ணைத் தேர்ந்தெடுக்கவும்",
+        "validation": {
+            "nameRequired": "பெயர் அவசியம்"
+        }
+    },
+    "addExpense": {
+        "title": "செலவைச் சேர்",
+        "save": "சேமி",
+        "amount": "தொகை",
+        "category": "வகை",
+        "paymentMode": "கட்டண முறை",
+        "note": "குறிப்பு",
+        "optional": "(விருப்பம்)",
+        "notePlaceholder": "இந்த செலவு எதற்காக?",
+        "date": "தேதி",
+        "selectCategory": "வகை தேர்ந்தெடுக்கவும்",
+        "validation": {
+            "required": "தொகை மற்றும் வகை தேவை",
+            "invalidAmount": "தவறான தொகை"
+        },
+        "paymentModes": {
+            "cash": "ரொக்கம்",
+            "card": "அட்டை",
+            "online": "ஆன்லைன்"
+        }
+    },
+    "addTask": {
+        "title": "புதிய பணி",
+        "save": "சேமி",
+        "taskTitle": "பணி தலைப்பு",
+        "placeholder": "என்ன செய்ய வேண்டும்?",
+        "description": "விளக்கம்",
+        "descPlaceholder": "விவரங்கள், குறிப்புகளைச் சேர்க்கவும்...",
+        "optional": "(விருப்பம்)",
+        "category": "வகை",
+        "selectCategory": "வகை தேர்ந்தெடுக்கவும்",
+        "priority": "முன்னுரிமை",
+        "selectPriority": "முன்னுரிமையைத் தேர்ந்தெடுக்கவும்",
+        "dueDate": "கடைசி தேதி",
+        "setDueDate": "தேதியை அமைக்கவும்",
+        "priorityGuide": {
+            "title": "முன்னுரிமை வழிகாட்டி",
+            "low": "குறைந்த - காத்திருக்கலாம்",
+            "medium": "நடுத்தர - விரைவில் செய்ய வேண்டும்",
+            "high": "உயர் - இப்பொழுதே செய்"
+        },
+        "validation": {
+            "titleRequired": "தலைப்பு அவசியம்",
+            "error": "பணியைச் சேமிப்பதில் தோல்வி."
+        }
+    },
+    "taskDetails": {
+        "title": "பணி விவரங்கள்",
+        "deleteAlert": {
+            "title": "பணியை நீக்கு",
+            "message": "நிச்சயமாக இந்தப் பணியை நீக்க வேண்டுமா?",
+            "cancel": "ரத்துசெய்",
+            "delete": "நீக்கு"
+        },
+        "status": {
+            "completed": "முடிந்தது",
+            "pending": "நிலுவையில்"
+        },
+        "priority": "முன்னுரிமை",
+        "description": "விளக்கம்",
+        "noDescription": "விளக்கம் இல்லை.",
+        "sectionTitle": "விவரங்கள்",
+        "dueDate": "கடைசி தேதி",
+        "noDate": "தேதி இல்லை",
+        "created": "உருவாக்கப்பட்டது",
+        "estimatedTime": "மதிப்பிடப்பட்ட நேரம்",
+        "edit": "பணியைத் திருத்து",
+        "delete": "பணியை நீக்கு"
+    },
+    "habitList": {
+        "title": "பழக்கங்கள்",
+        "subtitle": "தினசரி பழக்கங்கள்",
+        "progress": "இன்றைய முன்னேற்றம்",
+        "completion": "நிறைவு",
+        "totalStreaks": "மொத்த ஸ்ட்ரீக்ஸ்",
+        "allHabits": "அனைத்து பழக்கங்களும்",
+        "morning": "காலை",
+        "evening": "மாலை",
+        "health": "சுகாதாரம்",
+        "empty": {
+            "title": "பழக்கங்கள் எதுவும் இல்லை",
+            "subtitle": "புதிய பழக்கத்தைச் சேர்ப்பதன் மூலம் தொடங்கவும்",
+            "action": "பழக்கம் உருவாக்கு"
+        },
+        "yourHabits": "உங்கள் தினசரி பழக்கங்கள்"
+    },
+    "habitDetails": {
+        "title": "பழக்க விவரங்கள்",
+        "stats": "புள்ளிவிவரங்கள்",
+        "currentStreak": "தற்போதைய ஸ்ட்ரீக்",
+        "bestStreak": "சிறந்த ஸ்ட்ரீக்",
+        "completion": "நிறைவு",
+        "info": "தகவல்",
+        "startedOn": "தொடங்கியது",
+        "notSpecified": "குறிப்பிடப்படவில்லை",
+        "category": "வகை",
+        "reminder": "நினைவூட்டல்",
+        "notes": "குறிப்புகள்",
+        "comingSoon": {
+            "title": "பகுப்பாய்வு விரைவில்",
+            "message": "விரிவான பகுப்பாய்வு அடுத்த புதுப்பிப்பில் கிடைக்கும்"
+        }
+    },
+    "goals": {
+        "title": "நீண்ட கால இலக்குகள்",
+        "newGoal": "புதிய இலக்கு",
+        "save": "சேமி",
+        "cancel": "ரத்துசெய்",
+        "back": "பின்னால்",
+        "empty": "இலக்குகள் எதுவும் இல்லை. பெரிதாக கனவு காணுங்கள்!",
+        "goalTitle": "இலக்கு தலைப்பு",
+        "titlePlaceholder": "மாரத்தான் ஓடவும்",
+        "description": "விளக்கம்",
+        "descPlaceholder": "42 கி.மீ பயிற்சி திட்டம்",
+        "deadline": "கடைசி தேதி",
+        "deadlinePlaceholder": "ஆண்டு-மாதம்-நாள்",
+        "milestones": "மைல்கற்கள்",
+        "milestonePlaceholder": "ஒரு படியைச் சேர்க்கவும்",
+        "detailsTitle": "இலக்கு விவரங்கள்",
+        "delete": "நீக்கு",
+        "progress": "முன்னேற்றம்",
+        "deleteAlert": {
+            "title": "இலக்கை நீக்கு",
+            "message": "நிச்சயமாக?",
+            "cancel": "ரத்துசெய்",
+            "confirm": "நீக்கு"
+        },
+        "validation": {
+            "titleRequired": "தலைப்பு அவசியம்"
+        }
+    },
+    "planner": {
+        "title": "தினசரி திட்டமிடுபவர்",
+        "back": "பின்னால்",
+        "today": "இன்று",
+        "empty": "இன்று எதுவும் திட்டமிடப்படவில்லை!",
+        "allDay": "நாள் முழுவதும்"
+    },
+    "notes": {
+        "title": "குறிப்புகள்",
+        "back": "பின்னால்",
+        "empty": "குறிப்புகள் இல்லை",
+        "editTitle": "குறிப்பைத் திருத்து",
+        "newTitle": "புதிய குறிப்பு",
+        "save": "சேமி",
+        "cancel": "ரத்துசெய்",
+        "titlePlaceholder": "தலைப்பு",
+        "contentPlaceholder": "தட்டச்சு செய்யத் தொடங்கவும்...",
+        "pinned": "Pinned",
+        "searchPlaceholder": "Search notes...",
+        "linkedMentions": "Linked Mentions",
+        "words": "words",
+        "chars": "chars",
+        "createFirst": "Create your first note",
+        "emptyTitle": "No notes found",
+        "tryDifferentSearch": "Try a different search term",
+        "allNotes": "All Notes",
+        "untitled": "Untitled",
+        "noResults": "No results found"
+    },
+    "documents": {
+        "title": "ஆவணங்கள்",
+        "back": "பின்னால்",
+        "empty": "ஆவணங்கள் எதுவும் பதிவேற்றப்படவில்லை",
+        "importError": "ஆவணத்தை இறக்குமதி செய்ய முடியவில்லை",
+        "shareError": "பகிர்வு கிடைக்கவில்லை"
+    },
+    "health": {
+        "title": "சுகாதாரம் மற்றும் மருத்துவம்",
+        "back": "பின்னால்",
+        "medicines": "மருந்துகள்",
+        "medicinesDesc": "மருந்துச் சீட்டுகளைக் கண்காணிக்கவும்",
+        "notes": "சுகாதார குறிப்புகள்",
+        "notesDesc": "அறிகுறிகள்",
+        "emergency": "அவசர தகவல்",
+        "emergencyDesc": "இரத்த வகை, தொடர்புகள்"
+    },
+    "search": {
+        "placeholder": "தேடு...",
+        "searching": "தேடுகிறது...",
+        "noResults": "முடிவுகள் இல்லை."
+    },
+    "study": {
+        "title": "Study & Subjects",
+        "subtitle": "Manage courses and academic work",
+        "subjects": "Subjects",
+        "assignments": "Assignments",
+        "exams": "Exams",
+        "schedule": "Schedule",
+        "focusTimer": "Focus Timer",
+        "subjectsList": {
+            "title": "My Subjects",
+            "empty": "No subjects yet",
+            "emptyDesc": "Add your courses to get started!",
+            "addSubject": "Add Subject"
+        },
+        "addSubject": {
+            "title": "Add New Subject",
+            "name": "Subject Name",
+            "namePlaceholder": "e.g. Mathematics",
+            "code": "Subject Code",
+            "codePlaceholder": "e.g. MATH101",
+            "professor": "Professor",
+            "room": "Room",
+            "pickColor": "Pick a Color",
+            "pickIcon": "Pick an Icon",
+            "save": "Save",
+            "cancel": "Cancel"
+        },
+        "subjectDetail": {
+            "title": "Subject Details",
+            "assignments": "Assignments",
+            "exams": "Exams",
+            "timetable": "Schedule",
+            "addAssignment": "Add Assignment",
+            "addExam": "Add Exam",
+            "delete": "Delete Subject",
+            "deleteConfirm": "Are you sure? This will delete all assignments and exams.",
+            "noAssignments": "No assignments yet",
+            "noExams": "No exams scheduled",
+            "noSchedule": "No schedule entries"
+        },
+        "assignment": {
+            "title": "Assignment",
+            "add": "Add Assignment",
+            "edit": "Edit Assignment",
+            "name": "Assignment Title",
+            "description": "Description",
+            "dueDate": "Due Date",
+            "priority": "Priority",
+            "status": "Status",
+            "grade": "Grade",
+            "pending": "Pending",
+            "completed": "Completed",
+            "delete": "Delete Assignment"
+        },
+        "exam": {
+            "title": "Exam",
+            "add": "Add Exam",
+            "edit": "Edit Exam",
+            "name": "Exam Title",
+            "date": "Date",
+            "time": "Time",
+            "location": "Location",
+            "syllabus": "Syllabus",
+            "studyStatus": "Study Status",
+            "notStarted": "Not Started",
+            "studying": "Studying",
+            "ready": "Ready",
+            "delete": "Delete Exam"
+        },
+        "timetable": {
+            "title": "Class Schedule",
+            "add": "Add Schedule",
+            "dayOfWeek": "Day",
+            "startTime": "Start Time",
+            "endTime": "End Time",
+            "type": "Type",
+            "lecture": "Lecture",
+            "lab": "Lab",
+            "tutorial": "Tutorial",
+            "room": "Room",
+            "monday": "Monday",
+            "tuesday": "Tuesday",
+            "wednesday": "Wednesday",
+            "thursday": "Thursday",
+            "friday": "Friday",
+            "saturday": "Saturday",
+            "sunday": "Sunday"
+        },
+        "focus": {
+            "title": "Focus Timer",
+            "subtitle": "Pomodoro Study Sessions",
+            "start": "Start Session",
+            "pause": "Pause",
+            "resume": "Resume",
+            "stop": "Stop",
+            "selectSubject": "Select Subject",
+            "duration": "Session Duration",
+            "break": "Break Time",
+            "workTime": "Work",
+            "breakTime": "Break",
+            "sessions": "Sessions",
+            "totalTime": "Total Study Time",
+            "today": "Today",
+            "thisWeek": "This Week",
+            "stats": "Study Statistics"
+        }
+    }
+}

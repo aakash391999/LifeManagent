@@ -1,0 +1,572 @@
+{
+    "common": {
+        "loading": "लोड हो रहा है...",
+        "save": "सहेजें",
+        "cancel": "रद्द करें",
+        "delete": "हटाएं",
+        "edit": "संपादित करें",
+        "back": "वापस",
+        "error": "त्रुटि",
+        "success": "सफल",
+        "warning": "चेतावनी",
+        "greetings": {
+            "morning": "शुभ प्रभात",
+            "afternoon": "शुभ दोपहर",
+            "evening": "शुभ संध्या"
+        }
+    },
+    "auth": {
+        "welcome": "लाइफ मैनेजर में आपका स्वागत है",
+        "subtitle": "आपका ऑफलाइन पर्सनल असिस्टेंट",
+        "getStarted": "शुरू करें",
+        "unlock": "खोलें",
+        "welcomeTitle": "ऑफलाइन लाइफ मैनेजर",
+        "welcomeSubtitle": "आपका निजी, सुरक्षित और ऑफलाइन वर्कस्पेस",
+        "feature1": "पूर्ण गोपनीयता",
+        "feature2": "सैन्य-स्तर की सुरक्षा",
+        "feature3": "ऑफलाइन काम करता है",
+        "privacyNote": "कोई खाता आवश्यक नहीं • डेटा आपके डिवाइस पर रहता है",
+        "onboarding": {
+            "skip": "छोड़ें",
+            "next": "अगला",
+            "slide1Title": "ऑफलाइन पहले",
+            "slide1Desc": "आपका डेटा कभी भी इस डिवाइस को नहीं छोड़ता। कोई सर्वर नहीं, कोई ट्रैकिंग नहीं, पूर्ण गोपनीयता।",
+            "slide2Title": "ऑल-इन-वन",
+            "slide2Desc": "एक ही सुरक्षित वॉल्ट में कार्य, आदतें, व्यय और स्वास्थ्य रिकॉर्ड प्रबंधित करें।",
+            "slide3Title": "सुरक्षित और लॉक्ड",
+            "slide3Desc": "सैन्य-ग्रेड एन्क्रिप्शन और बायोमेट्रिक लॉक के साथ अपनी व्यक्तिगत जानकारी सुरक्षित करें।"
+        },
+        "pin": {
+            "invalid": "अमान्य पिन",
+            "tooShort": "पिन कम से कम 4 अंकों का होना चाहिए",
+            "mismatch": "पिन मेल नहीं खाता",
+            "mismatchError": "आपके द्वारा दर्ज किए गए पिन मेल नहीं खाते। कृपया पुनः प्रयास करें।",
+            "success": "सफल",
+            "successMessage": "पिन सफलतापूर्वक बदला गया",
+            "strength": {
+                "enter": "पिन दर्ज करें",
+                "short": "बहुत छोटा",
+                "good": "अच्छा",
+                "strong": "मजबूत"
+            },
+            "title": {
+                "change": "पिन बदलें",
+                "setup": "अपना डेटा सुरक्षित करें"
+            },
+            "subtitle": {
+                "change": "अपनी सुरक्षा अपडेट करने के लिए नया पिन दर्ज करें",
+                "setup": "अपनी व्यक्तिगत जानकारी को एन्क्रिप्ट और सुरक्षित करने के लिए पिन सेट करें"
+            },
+            "createLabel": "पिन बनाएं",
+            "confirmLabel": "पिन की पुष्टि करें",
+            "match": "पिन मेल खाते हैं",
+            "noMatch": "पुनः दर्ज करें",
+            "securityTips": "सुरक्षा सुझाव",
+            "tip1": "कम से कम 4 अंकों का प्रयोग करें",
+            "tip2": "सरल अनुक्रमों से बचें (1234, 0000)",
+            "tip3": "अपनी जन्म तिथि का प्रयोग न करें",
+            "save": "सहेजें और जारी रखें",
+            "privacy": "आपका पिन एन्क्रिप्टेड है और आपके डिवाइस पर स्थानीय रूप से संग्रहीत है",
+            "placeholder": "पिन दर्ज करें",
+            "placeholderConfirm": "पिन की पुष्टि करें"
+        },
+        "biometric": {
+            "use": "{{type}} का उपयोग करें?",
+            "unlockWith": "{{type}} के साथ ऐप को जल्दी और सुरक्षित रूप से अनलॉक करें।",
+            "enable": "{{type}} सक्षम करें",
+            "skip": "छोड़ें",
+            "failed": "प्रमाणीकरण विफल",
+            "failedMsg": "पहचान सत्यापित नहीं की जा सकी",
+            "notSupported": "इस डिवाइस पर बायोमेट्रिक्स समर्थित नहीं है",
+            "continue": "जारी रखें"
+        },
+        "unlockScreen": {
+            "prompt": "लाइफ मैनेजर अनलॉक करें",
+            "fallback": "पिन दर्ज करें",
+            "incomplete": "अपूर्ण पिन",
+            "incompleteMsg": "कृपया कम से कम 4 अंक दर्ज करें",
+            "denied": "एक्सेस अस्वीकृत",
+            "deniedMsg": "गलत पिन। कृपया पुनः प्रयास करें।",
+            "welcome": "वापसी पर स्वागत है",
+            "subtitle": "डैशबोर्ड अनलॉक करने के लिए पिन दर्ज करें",
+            "label": "पिन दर्ज करें",
+            "button": "अनलॉक",
+            "verifying": "सत्यापित हो रहा है...",
+            "use": "{{type}} का उपयोग करें",
+            "forgot": "पिन भूल गए?",
+            "resetTitle": "पिन रीसेट करें",
+            "resetMsg": "अपना पिन रीसेट करने के लिए कृपया समर्थन से संपर्क करें।"
+        }
+    },
+    "settings": {
+        "title": "सेटिंग्स",
+        "subtitle": "अपनी ऐप प्राथमिकताएं प्रबंधित करें",
+        "sections": {
+            "appearance": "उपस्थिति",
+            "security": "सुरक्षा",
+            "data": "डेटा",
+            "language": "भाषा"
+        },
+        "items": {
+            "darkMode": "डार्क मोड",
+            "biometricUnlock": "बायोमेट्रिक अनलॉक",
+            "changePin": "पिन बदलें",
+            "lockApp": "ऐप अभी लॉक करें",
+            "exportBackup": "बैकअप निर्यात करें (JSON)",
+            "clearData": "सभी डेटा साफ़ करें",
+            "appLanguage": "ऐप भाषा"
+        },
+        "languageSelector": {
+            "title": "भाषा चुनें",
+            "en": "अंग्रेज़ी",
+            "hi": "हिंदी",
+            "es": "स्पेनिश",
+            "fr": "फ्रेंच",
+            "ur": "उर्दू",
+            "ta": "तमिल",
+            "pa": "पंजाबी",
+            "ar": "अरबी",
+            "zh": "चीनी"
+        }
+    },
+    "navigation": {
+        "home": "होम",
+        "tasks": "कार्य",
+        "habits": "आदतें",
+        "expenses": "खर्चे",
+        "settings": "सेटिंग्स"
+    },
+    "dashboard": {
+        "welcomeBack": "वापसी पर स्वागत है",
+        "title": "डैशबोर्ड",
+        "todaysOverview": "आज का अवलोकन",
+        "stats": {
+            "tasks": "कार्य",
+            "habits": "आदतें",
+            "spent": "खर्च"
+        },
+        "modules": {
+            "title": "आपके मॉड्यूल",
+            "viewAll": "सभी देखें",
+            "comingSoon": "अधिक मॉड्यूल जल्द आ रहे हैं!",
+            "health": {
+                "title": "स्वास्थ्य और चिकित्सा",
+                "desc": "दवाएं, विटल्स और आपातकालीन जानकारी ट्रैक करें"
+            },
+            "goals": {
+                "title": "लक्ष्य और माइलस्टोन",
+                "desc": "दीर्घकालिक योजना"
+            },
+            "planner": {
+                "title": "डेली प्लानर",
+                "desc": "अपना दिन शेड्यूल करें"
+            },
+            "notes": {
+                "title": "नोड्स",
+                "desc": "अपने नोट्स प्रबंधित करें"
+            },
+            "files": {
+                "title": "फ़ाइलें",
+                "desc": "अपने दस्तावेज़ प्रबंधित करें"
+            },
+            "features": "सुविधाएँ"
+        },
+        "quickActions": {
+            "title": "त्वरित कार्रवाई",
+            "subtitle": "नया जोड़ने के लिए टैप करें",
+            "task": "कार्य",
+            "expense": "खर्च",
+            "habit": "आदत",
+            "note": "नोट",
+            "addNew": "नया जोड़ें"
+        },
+        "welcome_back": "Welcome back",
+        "actions": {
+            "add_task": "New Task",
+            "log_expense": "Log Expense",
+            "new_goal": "New Goal",
+            "scan": "Scan Doc"
+        },
+        "sections": {
+            "quick_actions": "Quick Actions",
+            "modules": "Your Modules",
+            "features": "More Features"
+        },
+        "subtitle": {
+            "quick_access": "Fast access to common tasks",
+            "all_features": "Manage your student life",
+            "more_tools": "Additional tools & utilities"
+        }
+    },
+    "tasks": {
+        "title": "कार्य",
+        "headerTitle": "मेरे कार्य",
+        "tabs": {
+            "today": "आज",
+            "upcoming": "आगामी"
+        },
+        "stats": {
+            "overview": "कार्य अवलोकन",
+            "total": "कुल",
+            "completed": "पूर्ण",
+            "pending": "लंबित"
+        },
+        "empty": {
+            "title": "कोई कार्य नहीं मिला",
+            "today": "आज के लिए सब पूरा हो गया!",
+            "upcoming": "कोई आगामी कार्य निर्धारित नहीं है",
+            "action": "नया कार्य जोड़ें"
+        },
+        "listHeader": {
+            "task": "कार्य",
+            "tasks": "कार्य",
+            "today": "आज के लिए",
+            "upcoming": "आगामी"
+        }
+    },
+    "expenses": {
+        "title": "खर्चे",
+        "headerTitle": "मेरे खर्चे",
+        "total": {
+            "month": "इस महीने का कुल",
+            "all": "अब तक का कुल"
+        },
+        "stats": {
+            "transactions": "लेन-देन",
+            "average": "औसत"
+        },
+        "categories": {
+            "all": "सभी",
+            "food": "खाना",
+            "shopping": "खरीदारी",
+            "transport": "परिवहन",
+            "entertainment": "मनोरंजन",
+            "bills": "बिल"
+        },
+        "empty": {
+            "title": "कोई खर्च नहीं मिला",
+            "month": "इस महीने कोई खर्च दर्ज नहीं किया गया",
+            "all": "अभी तक कोई खर्च दर्ज नहीं किया गया",
+            "action": "खर्च जोड़ें"
+        },
+        "recent": "हालिया खर्चे"
+    },
+    "habits": {
+        "newHabit": "नई आदत",
+        "save": "सहेजें",
+        "nameLabel": "आदत का नाम",
+        "placeholder": "जैसे: 8 गिलास पानी पिएं",
+        "frequency": "आवृत्ति",
+        "colorTheme": "रंग थीम",
+        "frequencies": {
+            "daily": "दैनिक",
+            "weekly": "साप्ताहिक",
+            "monthly": "मासिक"
+        },
+        "colors": {
+            "green": "हरा",
+            "blue": "नीला",
+            "orange": "नारंगी",
+            "red": "लाल",
+            "purple": "बैंगनी",
+            "cyan": "सियान"
+        },
+        "info": {
+            "tracker": "आदतें आपके ट्रैकर में दैनिक दिखाई देंगी",
+            "consistency": "निरंतरता बनाए रखने के लिए स्ट्रीक्स बनाए रखें"
+        },
+        "selectFrequency": "आवृत्ति चुनें",
+        "validation": {
+            "nameRequired": "नाम आवश्यक है"
+        }
+    },
+    "addExpense": {
+        "title": "खर्च जोड़ें",
+        "save": "सहेजें",
+        "amount": "राशि",
+        "category": "श्रेणी",
+        "paymentMode": "भुगतान मोड",
+        "note": "नोट",
+        "optional": "(वैकल्पिक)",
+        "notePlaceholder": "यह खर्च किस लिए था?",
+        "date": "दिनांक",
+        "selectCategory": "श्रेणी चुनें",
+        "validation": {
+            "required": "राशि और श्रेणी आवश्यक है",
+            "invalidAmount": "अमान्य राशि"
+        },
+        "paymentModes": {
+            "cash": "नकद",
+            "card": "कार्ड",
+            "online": "ऑनलाइन"
+        }
+    },
+    "addTask": {
+        "title": "नया कार्य",
+        "save": "सहेजें",
+        "taskTitle": "कार्य शीर्षक",
+        "placeholder": "क्या किया जाना है?",
+        "description": "विवरण",
+        "descPlaceholder": "विवरण, नोट्स या संदर्भ जोड़ें...",
+        "optional": "(वैकल्पिक)",
+        "category": "श्रेणी",
+        "selectCategory": "श्रेणी चुनें",
+        "priority": "प्राथमिकता",
+        "selectPriority": "प्राथमिकता चुनें",
+        "dueDate": "नियत तारीख",
+        "setDueDate": "तारीख निर्धारित करें",
+        "priorityGuide": {
+            "title": "प्राथमिकता गाइड",
+            "low": "कम - इंतजार कर सकता है",
+            "medium": "मध्यम - जल्द ही करना चाहिए",
+            "high": "उच्च - अभी करें"
+        },
+        "validation": {
+            "titleRequired": "शीर्षक आवश्यक है",
+            "error": "कार्य सहेजने में विफल। कृपया लॉग जांचें।"
+        }
+    },
+    "taskDetails": {
+        "title": "कार्य विवरण",
+        "deleteAlert": {
+            "title": "कार्य हटाएं",
+            "message": "क्या आप वाकई इस कार्य को हटाना चाहते हैं?",
+            "cancel": "रद्द करें",
+            "delete": "हटाएं"
+        },
+        "status": {
+            "completed": "पूर्ण",
+            "pending": "लंबित"
+        },
+        "priority": "प्राथमिकता",
+        "description": "विवरण",
+        "noDescription": "इस कार्य के लिए कोई विवरण प्रदान नहीं किया गया।",
+        "sectionTitle": "कार्य विवरण",
+        "dueDate": "नियत तारीख",
+        "noDate": "कोई तारीख नहीं",
+        "created": "बनाया गया",
+        "estimatedTime": "अनुमानित समय",
+        "edit": "कार्य संपादित करें",
+        "delete": "कार्य हटाएं"
+    },
+    "habitList": {
+        "title": "आदतें",
+        "subtitle": "दैनिक आदतें",
+        "progress": "आज की प्रगति",
+        "completion": "पूर्णता",
+        "totalStreaks": "कुल स्ट्रीक्स",
+        "allHabits": "सभी आदतें",
+        "morning": "सुबह",
+        "evening": "शाम",
+        "health": "स्वास्थ्य",
+        "empty": {
+            "title": "अभी कोई आदत नहीं",
+            "subtitle": "नई आदत जोड़कर अपनी दिनचर्या बनाना शुरू करें",
+            "action": "आदत बनाएं"
+        },
+        "yourHabits": "आपकी दैनिक आदतें"
+    },
+    "habitDetails": {
+        "title": "आदत विवरण",
+        "stats": "आदत के आँकड़े",
+        "currentStreak": "वर्तमान स्ट्रीक",
+        "bestStreak": "सर्वश्रेष्ठ स्ट्रीक",
+        "completion": "पूर्णता",
+        "info": "आदत की जानकारी",
+        "startedOn": "शुरू हुआ",
+        "notSpecified": "निर्दिष्ट नहीं",
+        "category": "श्रेणी",
+        "reminder": "रिमाइंडर",
+        "notes": "नोट्स",
+        "comingSoon": {
+            "title": "Analytics जल्द आ रहा है",
+            "message": "विस्तृत एनालिटिक्स और कैलेंडर दृश्य अगले अपडेट में उपलब्ध होंगे"
+        }
+    },
+    "goals": {
+        "title": "दीर्घकालिक लक्ष्य",
+        "newGoal": "नया लक्ष्य",
+        "save": "सहेजें",
+        "cancel": "रद्द करें",
+        "back": "वापस",
+        "empty": "अभी कोई लक्ष्य निर्धारित नहीं है। बड़ा सोचो!",
+        "goalTitle": "लक्ष्य शीर्षक",
+        "titlePlaceholder": "मैराथन दौड़ें",
+        "description": "विवरण",
+        "descPlaceholder": "42 किमी के लिए प्रशिक्षण योजना",
+        "deadline": "समय सीमा",
+        "deadlinePlaceholder": "YYYY-MM-DD",
+        "milestones": "मील के पत्थर",
+        "milestonePlaceholder": "एक कदम जोड़ें (जैसे 5k रन)",
+        "detailsTitle": "लक्ष्य विवरण",
+        "delete": "हटाएं",
+        "progress": "प्रगति",
+        "deleteAlert": {
+            "title": "लक्ष्य हटाएं",
+            "message": "क्या पक्का है?",
+            "cancel": "रद्द करें",
+            "confirm": "हटाएं"
+        },
+        "validation": {
+            "titleRequired": "शीर्षक आवश्यक है"
+        }
+    },
+    "planner": {
+        "title": "दैनिक योजनाकार",
+        "back": "वापस",
+        "today": "आज",
+        "empty": "आज के लिए कुछ भी निर्धारित नहीं है। आराम करें!",
+        "allDay": "पूरे दिन"
+    },
+    "notes": {
+        "title": "टिप्पणियाँ",
+        "back": "वापस",
+        "empty": "अभी कोई टिप्पणी नहीं",
+        "editTitle": "टिप्पणी संपादित करें",
+        "newTitle": "नई टिप्पणी",
+        "save": "सहेजें",
+        "cancel": "रद्द करें",
+        "titlePlaceholder": "शीर्षक",
+        "contentPlaceholder": "टाइप करना शुरू करें...",
+        "pinned": "Pinned",
+        "searchPlaceholder": "Search notes...",
+        "linkedMentions": "Linked Mentions",
+        "words": "words",
+        "chars": "chars",
+        "createFirst": "Create your first note",
+        "emptyTitle": "No notes found",
+        "tryDifferentSearch": "Try a different search term",
+        "allNotes": "All Notes",
+        "untitled": "Untitled",
+        "noResults": "No results found"
+    },
+    "documents": {
+        "title": "दस्तावेज़",
+        "back": "वापस",
+        "empty": "कोई दस्तावेज़ अपलोड नहीं किया गया",
+        "importError": "दस्तावेज़ आयात करने में विफल",
+        "shareError": "साझा करना इस मंच पर उपलब्ध नहीं है"
+    },
+    "health": {
+        "title": "स्वास्थ्य और चिकित्सा",
+        "back": "वापस",
+        "medicines": "दवाइयां",
+        "medicinesDesc": "नुस्खे ट्रैक करें",
+        "notes": "स्वास्थ्य नोट्स",
+        "notesDesc": "लक्षण और लॉग",
+        "emergency": "आपातकालीन जानकारी",
+        "emergencyDesc": "रक्त प्रकार, संपर्क"
+    },
+    "search": {
+        "placeholder": "कार्य, नोट्स खोजें...",
+        "searching": "खोज रहा है...",
+        "noResults": "कोई परिणाम नहीं मिला।"
+    },
+    "study": {
+        "title": "अध्ययन और विषय",
+        "subtitle": "पाठ्यक्रम और शैक्षणिक कार्य प्रबंधित करें",
+        "subjects": "विषय",
+        "assignments": "असाइनमेंट",
+        "exams": "परीक्षा",
+        "schedule": "कार्यक्रम",
+        "focusTimer": "फोकस टाइमर",
+        "subjectsList": {
+            "title": "मेरे विषय",
+            "empty": "अभी कोई विषय नहीं",
+            "emptyDesc": "शुरू करने के लिए अपने पाठ्यक्रम जोड़ें!",
+            "addSubject": "विषय जोड़ें"
+        },
+        "addSubject": {
+            "title": "नया विषय जोड़ें",
+            "name": "विषय का नाम",
+            "namePlaceholder": "जैसे: गणित",
+            "code": "विषय कोड",
+            "codePlaceholder": "जैसे: MATH101",
+            "professor": "प्रोफेसर",
+            "room": "कक्ष",
+            "pickColor": "रंग चुनें",
+            "pickIcon": "आइकन चुनें",
+            "save": "सहेजें",
+            "cancel": "रद्द करें"
+        },
+        "subjectDetail": {
+            "title": "विषय विवरण",
+            "assignments": "असाइनमेंट",
+            "exams": "परीक्षा",
+            "timetable": "शेड्यूल",
+            "addAssignment": "असाइनमेंट जोड़ें",
+            "addExam": "परीक्षा जोड़ें",
+            "delete": "विषय हटाएं",
+            "deleteConfirm": "क्या पक्का है? इससे सभी असाइनमेंट और परीक्षा हट जाएंगे।",
+            "noAssignments": "अभी कोई असाइनमेंट नहीं",
+            "noExams": "कोई परीक्षा निर्धारित नहीं",
+            "noSchedule": "कोई शेड्यूल प्रविष्टि नहीं"
+        },
+        "assignment": {
+            "title": "असाइनमेंट",
+            "add": "असाइनमेंट जोड़ें",
+            "edit": "असाइनमेंट संपादित करें",
+            "name": "असाइनमेंट शीर्षक",
+            "description": "विवरण",
+            "dueDate": "नियत तारीख",
+            "priority": "प्राथमिकता",
+            "status": "स्थिति",
+            "grade": "ग्रेड",
+            "pending": "लंबित",
+            "completed": "पूर्ण",
+            "delete": "असाइनमेंट हटाएं"
+        },
+        "exam": {
+            "title": "परीक्षा",
+            "add": "परीक्षा जोड़ें",
+            "edit": "परीक्षा संपादित करें",
+            "name": "परीक्षा शीर्षक",
+            "date": "तारीख",
+            "time": "समय",
+            "location": "स्थान",
+            "syllabus": "पाठ्यक्रम",
+            "studyStatus": "अध्ययन स्थिति",
+            "notStarted": "शुरू नहीं हुआ",
+            "studying": "पढ़ाई में",
+            "ready": "तैयार",
+            "delete": "परीक्षा हटाएं"
+        },
+        "timetable": {
+            "title": "कक्षा कार्यक्रम",
+            "add": "कार्यक्रम जोड़ें",
+            "dayOfWeek": "दिन",
+            "startTime": "शुरू समय",
+            "endTime": "समाप्ति समय",
+            "type": "प्रकार",
+            "lecture": "व्याख्यान",
+            "lab": "प्रयोगशाला",
+            "tutorial": "ट्यूटोरियल",
+            "room": "कक्ष",
+            "monday": "सोमवार",
+            "tuesday": "मंगलवार",
+            "wednesday": "बुधवार",
+            "thursday": "गुरुवार",
+            "friday": "शुक्रवार",
+            "saturday": "शनिवार",
+            "sunday": "रविवार"
+        },
+        "focus": {
+            "title": "फोकस टाइमर",
+            "subtitle": "पोमोडोरो अध्ययन सत्र",
+            "start": "सत्र शुरू करें",
+            "pause": "रोकें",
+            "resume": "जारी रखें",
+            "stop": "बंद",
+            "selectSubject": "विषय चुनें",
+            "duration": "सत्र अवधि",
+            "break": "ब्रेक समय",
+            "workTime": "कार्य",
+            "breakTime": "ब्रेक",
+            "sessions": "सत्र",
+            "totalTime": "कुल अध्ययन समय",
+            "today": "आज",
+            "thisWeek": "इस सप्ताह",
+            "stats": "अध्ययन आँकड़े"
+        }
+    }
+}

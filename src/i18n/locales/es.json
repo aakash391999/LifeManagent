@@ -1,0 +1,572 @@
+{
+    "common": {
+        "loading": "Cargando...",
+        "save": "Guardar",
+        "cancel": "Cancelar",
+        "delete": "Eliminar",
+        "edit": "Editar",
+        "back": "Atrás",
+        "error": "Error",
+        "success": "Éxito",
+        "warning": "Advertencia",
+        "greetings": {
+            "morning": "Buenos Días",
+            "afternoon": "Buenas Tardes",
+            "evening": "Buenas Noches"
+        }
+    },
+    "auth": {
+        "welcome": "Bienvenido a Life Manager",
+        "subtitle": "Tu asistente personal sin conexión",
+        "getStarted": "Comenzar",
+        "unlock": "Desbloquear",
+        "welcomeTitle": "Offline Life Manager",
+        "welcomeSubtitle": "Tu espacio personal privado, seguro y sin conexión",
+        "feature1": "Privacidad total",
+        "feature2": "Seguridad de grado militar",
+        "feature3": "Funciona sin conexión",
+        "privacyNote": "No requiere cuenta • Los datos permanecen en tu dispositivo",
+        "onboarding": {
+            "skip": "Omitir",
+            "next": "Siguiente",
+            "slide1Title": "Primero sin conexión",
+            "slide1Desc": "Tus datos nunca salen de este dispositivo. Sin servidores, sin rastreo, privacidad total.",
+            "slide2Title": "Todo en uno",
+            "slide2Desc": "Gestiona Tareas, Hábitos, Gastos y Registros de Salud en una sola bóveda segura.",
+            "slide3Title": "Seguro y bloqueado",
+            "slide3Desc": "Protege tu información personal con encriptación militar y bloqueo biométrico."
+        },
+        "pin": {
+            "invalid": "PIN inválido",
+            "tooShort": "El PIN debe tener al menos 4 dígitos",
+            "mismatch": "El PIN no coincide",
+            "mismatchError": "Los PIN ingresados no coinciden. Inténtalo de nuevo.",
+            "success": "Éxito",
+            "successMessage": "PIN cambiado exitosamente",
+            "strength": {
+                "enter": "Ingresa un PIN",
+                "short": "Demasiado corto",
+                "good": "Bueno",
+                "strong": "Fuerte"
+            },
+            "title": {
+                "change": "Cambiar PIN",
+                "setup": "Asegura tus datos"
+            },
+            "subtitle": {
+                "change": "Ingresa un nuevo PIN para actualizar tu seguridad",
+                "setup": "Configura un PIN seguro para encriptar y proteger tu información personal"
+            },
+            "createLabel": "Crear PIN",
+            "confirmLabel": "Confirmar PIN",
+            "match": "Los PIN coinciden",
+            "noMatch": "Ingresa de nuevo",
+            "securityTips": "CONSEJOS DE SEGURIDAD",
+            "tip1": "Usa al menos 4 dígitos",
+            "tip2": "Evita secuencias simples (1234, 0000)",
+            "tip3": "No uses tu fecha de nacimiento",
+            "save": "Guardar y continuar",
+            "privacy": "Tu PIN está encriptado y almacenado localmente en tu dispositivo",
+            "placeholder": "Ingresa PIN",
+            "placeholderConfirm": "Confirmar PIN"
+        },
+        "biometric": {
+            "use": "¿Usar {{type}}?",
+            "unlockWith": "Desbloquea la app rápida y seguramente con {{type}}.",
+            "enable": "Habilitar {{type}}",
+            "skip": "Omitir",
+            "failed": "Autenticación fallida",
+            "failedMsg": "No se pudo verificar la identidad",
+            "notSupported": "Biometría no soportada en este dispositivo",
+            "continue": "Continuar"
+        },
+        "unlockScreen": {
+            "prompt": "Desbloquear Life Manager",
+            "fallback": "Ingresar PIN",
+            "incomplete": "PIN incompleto",
+            "incompleteMsg": "Por favor ingresa al menos 4 dígitos",
+            "denied": "Acceso denegado",
+            "deniedMsg": "PIN incorrecto. Inténtalo de nuevo.",
+            "welcome": "Bienvenido de nuevo",
+            "subtitle": "Ingresa PIN para desbloquear el panel",
+            "label": "INGRESA PIN",
+            "button": "Desbloquear",
+            "verifying": "Verificando...",
+            "use": "Usar {{type}}",
+            "forgot": "¿Olvidaste PIN?",
+            "resetTitle": "Restablecer PIN",
+            "resetMsg": "Por favor contacta soporte para restablecer tu PIN."
+        }
+    },
+    "settings": {
+        "title": "Configuración",
+        "subtitle": "Gestiona tus preferencias",
+        "sections": {
+            "appearance": "APARIENCIA",
+            "security": "SEGURIDAD",
+            "data": "DATOS",
+            "language": "IDIOMA"
+        },
+        "items": {
+            "darkMode": "Modo Oscuro",
+            "biometricUnlock": "Desbloqueo Biométrico",
+            "changePin": "Cambiar PIN",
+            "lockApp": "Bloquear App Ahora",
+            "exportBackup": "Exportar Copia (JSON)",
+            "clearData": "Borrar Todos los Datos",
+            "appLanguage": "Idioma de la App"
+        },
+        "languageSelector": {
+            "title": "Seleccionar Idioma",
+            "en": "Inglés",
+            "hi": "Hindi",
+            "es": "Español",
+            "fr": "Francés",
+            "ur": "Urdu",
+            "ta": "Tamil",
+            "pa": "Panyabí",
+            "ar": "Árabe",
+            "zh": "Chino"
+        }
+    },
+    "navigation": {
+        "home": "Inicio",
+        "tasks": "Tareas",
+        "habits": "Hábitos",
+        "expenses": "Gastos",
+        "settings": "Ajustes"
+    },
+    "dashboard": {
+        "welcomeBack": "Bienvenido",
+        "title": "Tablero",
+        "todaysOverview": "Resumen de hoy",
+        "stats": {
+            "tasks": "Tareas",
+            "habits": "Hábitos",
+            "spent": "Gastado"
+        },
+        "modules": {
+            "title": "Tus Módulos",
+            "viewAll": "Ver Todo",
+            "comingSoon": "¡Más módulos pronto!",
+            "health": {
+                "title": "Salud y Medicina",
+                "desc": "Rastrea medicinas e info de emergencia"
+            },
+            "goals": {
+                "title": "Metas y Hitos",
+                "desc": "Planificación a largo plazo"
+            },
+            "planner": {
+                "title": "Agenda Diaria",
+                "desc": "Programa tu día"
+            },
+            "notes": {
+                "title": "Notas",
+                "desc": "Gestiona tus notas"
+            },
+            "files": {
+                "title": "Archivos",
+                "desc": "Gestiona tus documentos"
+            },
+            "features": "Funcionalidades"
+        },
+        "quickActions": {
+            "title": "Acciones Rápidas",
+            "subtitle": "Toca para añadir",
+            "task": "Tarea",
+            "expense": "Gasto",
+            "habit": "Hábito",
+            "note": "Nota",
+            "addNew": "Añadir nuevo"
+        },
+        "welcome_back": "Welcome back",
+        "actions": {
+            "add_task": "New Task",
+            "log_expense": "Log Expense",
+            "new_goal": "New Goal",
+            "scan": "Scan Doc"
+        },
+        "sections": {
+            "quick_actions": "Quick Actions",
+            "modules": "Your Modules",
+            "features": "More Features"
+        },
+        "subtitle": {
+            "quick_access": "Fast access to common tasks",
+            "all_features": "Manage your student life",
+            "more_tools": "Additional tools & utilities"
+        }
+    },
+    "tasks": {
+        "title": "Tareas",
+        "headerTitle": "Mis Tareas",
+        "tabs": {
+            "today": "Hoy",
+            "upcoming": "Próximas"
+        },
+        "stats": {
+            "overview": "Resumen de Tareas",
+            "total": "Total",
+            "completed": "Completadas",
+            "pending": "Pendientes"
+        },
+        "empty": {
+            "title": "No hay tareas",
+            "today": "¡Estás al día por hoy!",
+            "upcoming": "No hay tareas próximas",
+            "action": "Añadir Tarea"
+        },
+        "listHeader": {
+            "task": "tarea",
+            "tasks": "tareas",
+            "today": "para hoy",
+            "upcoming": "próximas"
+        }
+    },
+    "expenses": {
+        "title": "Gastos",
+        "headerTitle": "Mis Gastos",
+        "total": {
+            "month": "Total Este Mes",
+            "all": "Total Histórico"
+        },
+        "stats": {
+            "transactions": "Transacciones",
+            "average": "Promedio"
+        },
+        "categories": {
+            "all": "Todo",
+            "food": "Comida",
+            "shopping": "Compras",
+            "transport": "Transporte",
+            "entertainment": "Diversión",
+            "bills": "Facturas"
+        },
+        "empty": {
+            "title": "No hay gastos",
+            "month": "No hay gastos este mes",
+            "all": "No hay gastos registrados aún",
+            "action": "Añadir Gasto"
+        },
+        "recent": "Gastos Recientes"
+    },
+    "habits": {
+        "newHabit": "Nuevo Hábito",
+        "save": "Guardar",
+        "nameLabel": "Nombre del Hábito",
+        "placeholder": "ej. Beber 8 vasos de agua",
+        "frequency": "Frecuencia",
+        "colorTheme": "Tema de Color",
+        "frequencies": {
+            "daily": "Diario",
+            "weekly": "Semanal",
+            "monthly": "Mensual"
+        },
+        "colors": {
+            "green": "Verde",
+            "blue": "Azul",
+            "orange": "Naranja",
+            "red": "Rojo",
+            "purple": "Púrpura",
+            "cyan": "Cian"
+        },
+        "info": {
+            "tracker": "Los hábitos aparecerán diariamente en tu rastreador",
+            "consistency": "Mantén rachas para crear consistencia"
+        },
+        "selectFrequency": "Seleccionar Frecuencia",
+        "validation": {
+            "nameRequired": "El nombre es requerido"
+        }
+    },
+    "addExpense": {
+        "title": "Añadir Gasto",
+        "save": "Guardar",
+        "amount": "IMPORTE",
+        "category": "Categoría",
+        "paymentMode": "Modo de Pago",
+        "note": "Nota",
+        "optional": "(Opcional)",
+        "notePlaceholder": "¿Para qué fue este gasto?",
+        "date": "Fecha",
+        "selectCategory": "Seleccionar Categoría",
+        "validation": {
+            "required": "Importe y Categoría son requeridos",
+            "invalidAmount": "Importe inválido"
+        },
+        "paymentModes": {
+            "cash": "Efectivo",
+            "card": "Tarjeta",
+            "online": "En línea"
+        }
+    },
+    "addTask": {
+        "title": "Nueva Tarea",
+        "save": "Guardar",
+        "taskTitle": "Título de Tarea",
+        "placeholder": "¿Qué necesitas hacer?",
+        "description": "Descripción",
+        "descPlaceholder": "Añadir detalles, notas o contexto...",
+        "optional": "(Opcional)",
+        "category": "Categoría",
+        "selectCategory": "Seleccionar Categoría",
+        "priority": "Prioridad",
+        "selectPriority": "Seleccionar Prioridad",
+        "dueDate": "Fecha de Vencimiento",
+        "setDueDate": "Fijar Fecha",
+        "priorityGuide": {
+            "title": "GUÍA DE PRIORIDAD",
+            "low": "Baja - Puede esperar",
+            "medium": "Media - Hacer pronto",
+            "high": "Alta - Hacer ahora"
+        },
+        "validation": {
+            "titleRequired": "El título es requerido",
+            "error": "Error al guardar tarea."
+        }
+    },
+    "taskDetails": {
+        "title": "Detalles de Tarea",
+        "deleteAlert": {
+            "title": "Eliminar Tarea",
+            "message": "¿Estás seguro de querer eliminar esta tarea?",
+            "cancel": "Cancelar",
+            "delete": "Eliminar"
+        },
+        "status": {
+            "completed": "Completada",
+            "pending": "Pendiente"
+        },
+        "priority": "Prioridad",
+        "description": "DESCRIPCIÓN",
+        "noDescription": "Sin descripción.",
+        "sectionTitle": "DETALLES",
+        "dueDate": "Vence",
+        "noDate": "Sin fecha",
+        "created": "Creado",
+        "estimatedTime": "Tiempo Estimado",
+        "edit": "Editar Tarea",
+        "delete": "Eliminar Tarea"
+    },
+    "habitList": {
+        "title": "Hábitos",
+        "subtitle": "Hábitos Diarios",
+        "progress": "Progreso de Hoy",
+        "completion": "Completado",
+        "totalStreaks": "Rachas Totales",
+        "allHabits": "Todos",
+        "morning": "Mañana",
+        "evening": "Noche",
+        "health": "Salud",
+        "empty": {
+            "title": "Sin hábitos aún",
+            "subtitle": "Comienza tu rutina diaria añadiendo un nuevo hábito",
+            "action": "Crear Hábito"
+        },
+        "yourHabits": "Tus Hábitos Diarios"
+    },
+    "habitDetails": {
+        "title": "Detalles de Hábito",
+        "stats": "ESTADÍSTICAS",
+        "currentStreak": "Racha Actual",
+        "bestStreak": "Mejor Racha",
+        "completion": "Completado",
+        "info": "INFORMACIÓN",
+        "startedOn": "Iniciado el",
+        "notSpecified": "No especificado",
+        "category": "Categoría",
+        "reminder": "Recordatorio",
+        "notes": "Notas",
+        "comingSoon": {
+            "title": "Analíticas Pronto",
+            "message": "Analíticas detalladas y vista de calendario en la próxima actualización"
+        }
+    },
+    "goals": {
+        "title": "Metas a Largo Plazo",
+        "newGoal": "Nueva Meta",
+        "save": "Guardar",
+        "cancel": "Cancelar",
+        "back": "Atrás",
+        "empty": "No hay metas. ¡Sueña en grande!",
+        "goalTitle": "Título de Meta",
+        "titlePlaceholder": "Correr un Maratón",
+        "description": "Descripción",
+        "descPlaceholder": "Plan de entrenamiento de 42km",
+        "deadline": "Fecha Límite",
+        "deadlinePlaceholder": "AAAA-MM-DD",
+        "milestones": "Hitos",
+        "milestonePlaceholder": "Añadir paso (ej. Correr 5km)",
+        "detailsTitle": "Detalles de Meta",
+        "delete": "Eliminar",
+        "progress": "Progreso",
+        "deleteAlert": {
+            "title": "Eliminar Meta",
+            "message": "¿Estás seguro?",
+            "cancel": "Cancelar",
+            "confirm": "Eliminar"
+        },
+        "validation": {
+            "titleRequired": "El título es requerido"
+        }
+    },
+    "planner": {
+        "title": "Agenda Diaria",
+        "back": "Atrás",
+        "today": "Hoy",
+        "empty": "¡Nada programado para hoy. Relájate!",
+        "allDay": "Todo el Día"
+    },
+    "notes": {
+        "title": "Notas",
+        "back": "Atrás",
+        "empty": "Sin notas aún",
+        "editTitle": "Editar Nota",
+        "newTitle": "Nueva Nota",
+        "save": "Guardar",
+        "cancel": "Cancelar",
+        "titlePlaceholder": "Título",
+        "contentPlaceholder": "Empieza a escribir...",
+        "pinned": "Pinned",
+        "searchPlaceholder": "Search notes...",
+        "linkedMentions": "Linked Mentions",
+        "words": "words",
+        "chars": "chars",
+        "createFirst": "Create your first note",
+        "emptyTitle": "No notes found",
+        "tryDifferentSearch": "Try a different search term",
+        "allNotes": "All Notes",
+        "untitled": "Untitled",
+        "noResults": "No results found"
+    },
+    "documents": {
+        "title": "Documentos",
+        "back": "Atrás",
+        "empty": "Sin documentos subidos",
+        "importError": "Error al importar documento",
+        "shareError": "Compartir no disponible en esta plataforma"
+    },
+    "health": {
+        "title": "Salud y Medicina",
+        "back": "Atrás",
+        "medicines": "Medicinas",
+        "medicinesDesc": "Rastrear Recetas",
+        "notes": "Notas de Salud",
+        "notesDesc": "Síntomas y Registros",
+        "emergency": "Info de Emergencia",
+        "emergencyDesc": "Tipo de Sangre, Contactos"
+    },
+    "search": {
+        "placeholder": "Buscar tareas, notas...",
+        "searching": "Buscando...",
+        "noResults": "No se encontraron resultados."
+    },
+    "study": {
+        "title": "Estudios y Asignaturas",
+        "subtitle": "Gestiona cursos y trabajo académico",
+        "subjects": "Asignaturas",
+        "assignments": "Tareas",
+        "exams": "Exámenes",
+        "schedule": "Horario",
+        "focusTimer": "Temporizador de Enfoque",
+        "subjectsList": {
+            "title": "Mis Asignaturas",
+            "empty": "Sin asignaturas aún",
+            "emptyDesc": "¡Añade tus cursos para comenzar!",
+            "addSubject": "Añadir Asignatura"
+        },
+        "addSubject": {
+            "title": "Añadir Nueva Asignatura",
+            "name": "Nombre de Asignatura",
+            "namePlaceholder": "ej. Matemáticas",
+            "code": "Código de Asignatura",
+            "codePlaceholder": "ej. MAT101",
+            "professor": "Profesor",
+            "room": "Aula",
+            "pickColor": "Elegir Color",
+            "pickIcon": "Elegir Ícono",
+            "save": "Guardar",
+            "cancel": "Cancelar"
+        },
+        "subjectDetail": {
+            "title": "Detalles de Asignatura",
+            "assignments": "Tareas",
+            "exams": "Exámenes",
+            "timetable": "Horario",
+            "addAssignment": "Añadir Tarea",
+            "addExam": "Añadir Examen",
+            "delete": "Eliminar Asignatura",
+            "deleteConfirm": "¿Estás seguro? Esto eliminará todas las tareas y exámenes.",
+            "noAssignments": "Sin tareas aún",
+            "noExams": "Sin exámenes programados",
+            "noSchedule": "Sin entradas de horario"
+        },
+        "assignment": {
+            "title": "Tarea",
+            "add": "Añadir Tarea",
+            "edit": "Editar Tarea",
+            "name": "Título de Tarea",
+            "description": "Descripción",
+            "dueDate": "Fecha de Entrega",
+            "priority": "Prioridad",
+            "status": "Estado",
+            "grade": "Nota",
+            "pending": "Pendiente",
+            "completed": "Completada",
+            "delete": "Eliminar Tarea"
+        },
+        "exam": {
+            "title": "Examen",
+            "add": "Añadir Examen",
+            "edit": "Editar Examen",
+            "name": "Título de Examen",
+            "date": "Fecha",
+            "time": "Hora",
+            "location": "Ubicación",
+            "syllabus": "Temario",
+            "studyStatus": "Estado de Estudio",
+            "notStarted": "No Iniciado",
+            "studying": "Estudiando",
+            "ready": "Listo",
+            "delete": "Eliminar Examen"
+        },
+        "timetable": {
+            "title": "Horario de Clases",
+            "add": "Añadir Horario",
+            "dayOfWeek": "Día",
+            "startTime": "Hora de Inicio",
+            "endTime": "Hora de Fin",
+            "type": "Tipo",
+            "lecture": "Clase",
+            "lab": "Laboratorio",
+            "tutorial": "Tutorial",
+            "room": "Aula",
+            "monday": "Lunes",
+            "tuesday": "Martes",
+            "wednesday": "Miércoles",
+            "thursday": "Jueves",
+            "friday": "Viernes",
+            "saturday": "Sábado",
+            "sunday": "Domingo"
+        },
+        "focus": {
+            "title": "Temporizador de Enfoque",
+            "subtitle": "Sesiones de Estudio Pomodoro",
+            "start": "Iniciar Sesión",
+            "pause": "Pausar",
+            "resume": "Reanudar",
+            "stop": "Detener",
+            "selectSubject": "Seleccionar Asignatura",
+            "duration": "Duración de Sesión",
+            "break": "Tiempo de Descanso",
+            "workTime": "Trabajo",
+            "breakTime": "Descanso",
+            "sessions": "Sesiones",
+            "totalTime": "Tiempo Total de Estudio",
+            "today": "Hoy",
+            "thisWeek": "Esta Semana",
+            "stats": "Estadísticas de Estudio"
+        }
+    }
+}

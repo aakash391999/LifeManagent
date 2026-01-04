@@ -1,0 +1,578 @@
+import React, { useState, useRef, useEffect } from 'react';
+import {
+    View,
+    StyleSheet,
+    FlatList,
+    TouchableOpacity,
+    RefreshControl,
+    Animated,
+    StatusBar,
+    Platform,
+    Dimensions,
+    ScrollView,
+    Easing
+} from 'react-native';
+import * as Haptics from 'expo-haptics';
+import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
+import { ScreenWrapper } from '../../components/ScreenWrapper';
+import { Typography } from '../../components/Typography';
+import { GlassCard } from '../../components/ui/GlassCard';
+import { useTheme } from '../../context/ThemeContext';
+import { getExpenses, getExpenseStats, seedExpenseCategories, Expense } from '../../services/expenseService';
+import { useFocusEffect } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { SPACING } from '../../constants/theme';
+
+const { width, height } = Dimensions.get('window');
+const HEADER_HEIGHT = height * 0.35;
+const EXPENSE_ITEM_HEIGHT = 100;
+
+export const ExpenseListScreen = ({ navigation }: any) => {
+    const { theme, isDark } = useTheme();
+    const { t } = useTranslation();
+    const [expenses, setExpenses] = useState<Expense[]>([]);
+    const [monthlyTotal, setMonthlyTotal] = useState(0);
+    const [filter, setFilter] = useState<'month' | 'all'>('month');
+    const [currentMonth, setCurrentMonth] = useState(new Date().toISOString().substring(0, 7));
+    const [refreshing, setRefreshing] = useState(false);
+    const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+
+    const fadeAnim = useRef(new Animated.Value(0)).current;
+    const scrollY = useRef(new Animated.Value(0)).current;
+    const statsScale = useRef(new Animated.Value(0.95)).current;
+
+    const headerTranslateY = scrollY.interpolate({
+        inputRange: [0, 100],
+        outputRange: [0, -40],
+        extrapolate: 'clamp'
+    });
+
+    const categories = [
+        { id: 'all', name: t('expenses.categories.all'), icon: 'apps-outline', color: '#4F46E5' },
+        { id: 'food', name: t('expenses.categories.food'), icon: 'restaurant-outline', color: '#EF4444' },
+        { id: 'shopping', name: t('expenses.categories.shopping'), icon: 'cart-outline', color: '#8B5CF6' },
+        { id: 'transport', name: t('expenses.categories.transport'), icon: 'car-outline', color: '#3B82F6' },
+        { id: 'entertainment', name: t('expenses.categories.entertainment'), icon: 'game-controller-outline', color: '#10B981' },
+        { id: 'bills', name: t('expenses.categories.bills'), icon: 'receipt-outline', color: '#F59E0B' },
+        { id: 'health', name: t('expenses.categories.health'), icon: 'medkit-outline', color: '#EC4899' },
+    ];
+
+    const loadData = async () => {
+        setRefreshing(true);
+        try {
+            await seedExpenseCategories();
+            const monthParam = filter === 'month' ? currentMonth : undefined;
+            const data = await getExpenses(monthParam);
+            const stats = await getExpenseStats(currentMonth);
+
+            setExpenses(data);
+            setMonthlyTotal(stats.total);
+
+            Animated.spring(statsScale, {
+                toValue: 1,
+                useNativeDriver: true,
+                tension: 50,
+                friction: 7
+            }).start();
+        } catch (error) {
+            console.error(error);
+        } finally {
+            setRefreshing(false);
+        }
+    };
+
+    useFocusEffect(
+        React.useCallback(() => {
+            Animated.timing(fadeAnim, {
+                toValue: 1,
+                duration: 800,
+                useNativeDriver: true,
+            }).start();
+            loadData();
+        }, [filter])
+    );
+
+    const filteredExpenses = selectedCategory && selectedCategory !== 'all'
+        ? expenses.filter(e => e.category_name?.toLowerCase().includes(selectedCategory.toLowerCase()))
+        : expenses;
+
+    const stats = {
+        count: filteredExpenses.length,
+        total: filteredExpenses.reduce((sum, e) => sum + e.amount, 0),
+        avg: filteredExpenses.length > 0 ? filteredExpenses.reduce((sum, e) => sum + e.amount, 0) / filteredExpenses.length : 0
+    };
+
+    const renderExpenseItem = ({ item, index }: { item: Expense; index: number }) => {
+        const categoryColor = item.category_color || categories.find(c => item.category_name?.toLowerCase().includes(c.id))?.color || theme.primary;
+        const entryAnim = useRef(new Animated.Value(0)).current;
+
+        useEffect(() => {
+            Animated.spring(entryAnim, {
+                toValue: 1,
+                delay: index * 40,
+                useNativeDriver: true,
+                tension: 50,
+                friction: 8
+            }).start();
+        }, []);
+
+        return (
+            <Animated.View style={{ opacity: entryAnim, transform: [{ translateY: entryAnim.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) }] }}>
+                <TouchableOpacity
+                    activeOpacity={0.8}
+                    style={styles.itemTouchable}
+                    onPress={() => { Haptics.selectionAsync(); navigation.navigate('ExpenseDetail', { expense: item }); }}
+                >
+                    <GlassCard intensity={isDark ? 10 : 30} style={[styles.itemCard, { borderLeftColor: categoryColor }]}>
+                        <View style={styles.itemIconBox}>
+                            <LinearGradient colors={[categoryColor, `${categoryColor}DD`]} style={styles.itemIconGradient}>
+                                <Ionicons name={(categories.find(c => item.category_name?.toLowerCase().includes(c.id))?.icon || 'receipt-outline') as any} size={20} color="#FFFFFF" />
+                            </LinearGradient>
+                        </View>
+
+                        <View style={styles.itemInfo}>
+                            <View style={styles.itemTopRow}>
+                                <Typography weight="700" size="m" color={isDark ? '#F1F5F9' : '#0F172A'} numberOfLines={1} style={styles.itemTitle}>
+                                    {item.note || item.category_name || t('expenses.expense')}
+                                </Typography>
+                                <Typography weight="800" size="l" color="#EF4444">
+                                    -${item.amount.toFixed(0)}
+                                </Typography>
+                            </View>
+
+                            <View style={styles.itemMeta}>
+                                <View style={styles.itemDate}>
+                                    <Ionicons name="calendar-outline" size={12} color={isDark ? '#94A3B8' : '#64748B'} />
+                                    <Typography size="xs" color={isDark ? '#94A3B8' : '#64748B'} style={{ marginLeft: 4 }}>
+                                        {item.date}
+                                    </Typography>
+                                </View>
+                                {item.category_name && (
+                                    <View style={[styles.itemBadge, { backgroundColor: categoryColor + '15' }]}>
+                                        <Typography size="xs" weight="800" style={{ color: categoryColor }}>
+                                            {item.category_name}
+                                        </Typography>
+                                    </View>
+                                )}
+                            </View>
+                        </View>
+                        <Ionicons name="chevron-forward" size={18} color={isDark ? '#475569' : '#CBD5E1'} />
+                    </GlassCard>
+                </TouchableOpacity>
+            </Animated.View>
+        );
+    };
+
+    return (
+        <ScreenWrapper style={styles.container}>
+            <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
+
+            {/* Premium Header */}
+            <Animated.View
+                style={[
+                    styles.headerBackground,
+                    {
+                        transform: [{ translateY: headerTranslateY }],
+                        height: HEADER_HEIGHT
+                    }
+                ]}
+            >
+                <LinearGradient
+                    colors={['#4F46E5', '#7C3AED', '#A78BFA']}
+                    style={styles.headerGradient}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                >
+                    <View style={styles.floatingCircles}>
+                        <View style={[styles.circle, styles.circle1]} />
+                        <View style={[styles.circle, styles.circle2]} />
+                    </View>
+
+                    <View style={styles.headerContent}>
+                        <View style={styles.topNav}>
+                            <TouchableOpacity
+                                onPress={() => { Haptics.selectionAsync(); navigation.goBack(); }}
+                                style={styles.navButton}
+                                activeOpacity={0.7}
+                            >
+                                <LinearGradient
+                                    colors={['rgba(255,255,255,0.2)', 'rgba(255,255,255,0.1)']}
+                                    style={styles.navButtonGradient}
+                                >
+                                    <Ionicons name="arrow-back" size={22} color="#FFFFFF" />
+                                </LinearGradient>
+                            </TouchableOpacity>
+                            <Typography weight="800" size="l" color="#FFFFFF" style={styles.headerTitle}>
+                                {t('expenses.title')}
+                            </Typography>
+                            <TouchableOpacity
+                                onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); navigation.navigate('ExpenseAnalytics'); }}
+                                style={styles.navButton}
+                                activeOpacity={0.7}
+                            >
+                                <LinearGradient
+                                    colors={['rgba(255,255,255,0.2)', 'rgba(255,255,255,0.1)']}
+                                    style={styles.navButtonGradient}
+                                >
+                                    <Ionicons name="bar-chart-outline" size={22} color="#FFFFFF" />
+                                </LinearGradient>
+                            </TouchableOpacity>
+                        </View>
+
+                        {/* Stats Card */}
+                        <Animated.View style={[styles.statsCard, { transform: [{ scale: statsScale }], opacity: fadeAnim }]}>
+                            <GlassCard intensity={20} style={styles.statsCardContent}>
+                                <View style={styles.statsHeader}>
+                                    <View style={styles.statsMeta}>
+                                        <Typography size="s" color="rgba(255,255,255,0.8)" weight="700">
+                                            {filter === 'month' ? t('expenses.total.month') : t('expenses.total.all')}
+                                        </Typography>
+                                        <View style={styles.amountBox}>
+                                            <Typography weight="800" size="xxxl" color="#FFFFFF" style={{ fontSize: 36 }}>
+                                                ${monthlyTotal.toFixed(0)}
+                                            </Typography>
+                                            <Typography size="m" weight="600" color="rgba(255,255,255,0.6)" style={{ marginBottom: 4 }}>
+                                                .{(monthlyTotal % 1).toFixed(2).substring(2)}
+                                            </Typography>
+                                        </View>
+                                    </View>
+                                    <TouchableOpacity
+                                        onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); setFilter(filter === 'month' ? 'all' : 'month'); }}
+                                        activeOpacity={0.7}
+                                        style={styles.filterToggle}
+                                    >
+                                        <Ionicons name="calendar-outline" size={20} color="#FFFFFF" />
+                                    </TouchableOpacity>
+                                </View>
+
+                                <View style={styles.statsRow}>
+                                    <View style={styles.miniStat}>
+                                        <Ionicons name="receipt-outline" size={16} color="rgba(255,255,255,0.7)" />
+                                        <View style={{ marginLeft: 8 }}>
+                                            <Typography size="l" weight="800" color="#FFFFFF">{stats.count}</Typography>
+                                            <Typography size="xs" color="rgba(255,255,255,0.6)" weight="600">{t('expenses.stats.transactions')}</Typography>
+                                        </View>
+                                    </View>
+                                    <View style={styles.vDivider} />
+                                    <View style={styles.miniStat}>
+                                        <Ionicons name="cash-outline" size={16} color="rgba(255,255,255,0.7)" />
+                                        <View style={{ marginLeft: 8 }}>
+                                            <Typography size="l" weight="800" color="#FFFFFF">${stats.avg.toFixed(0)}</Typography>
+                                            <Typography size="xs" color="rgba(255,255,255,0.6)" weight="600">{t('expenses.stats.average')}</Typography>
+                                        </View>
+                                    </View>
+                                </View>
+                            </GlassCard>
+                        </Animated.View>
+                    </View>
+                </LinearGradient>
+            </Animated.View>
+
+            {/* Main Content */}
+            <Animated.FlatList
+                data={filteredExpenses}
+                renderItem={renderExpenseItem}
+                keyExtractor={(item) => item.id.toString()}
+                contentContainerStyle={[
+                    styles.listContainer,
+                    filteredExpenses.length === 0 && { flex: 1 }
+                ]}
+                refreshControl={
+                    <RefreshControl refreshing={refreshing} onRefresh={loadData} tintColor={theme.primary} />
+                }
+                onScroll={Animated.event(
+                    [{ nativeEvent: { contentOffset: { y: scrollY } } }],
+                    { useNativeDriver: true }
+                )}
+                scrollEventThrottle={16}
+                ListHeaderComponent={
+                    <View style={styles.listHeader}>
+                        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.catScroll}>
+                            {categories.map((cat) => (
+                                <TouchableOpacity
+                                    key={cat.id}
+                                    style={[
+                                        styles.catTab,
+                                        selectedCategory === cat.id && { backgroundColor: theme.primary, borderColor: theme.primary }
+                                    ]}
+                                    onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); setSelectedCategory(selectedCategory === cat.id ? null : cat.id); }}
+                                >
+                                    <Ionicons name={cat.icon as any} size={16} color={selectedCategory === cat.id ? '#FFFFFF' : theme.textSecondary} />
+                                    <Typography size="s" weight="600" color={selectedCategory === cat.id ? '#FFFFFF' : theme.textSecondary} style={{ marginLeft: 8 }}>
+                                        {cat.name}
+                                    </Typography>
+                                </TouchableOpacity>
+                            ))}
+                        </ScrollView>
+
+                        <View style={styles.actionRow}>
+                            <Typography weight="800" size="xl" color={isDark ? '#F1F5F9' : '#0F172A'}>
+                                {t('expenses.recent')}
+                            </Typography>
+                            <TouchableOpacity
+                                style={styles.addBtn}
+                                onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium); navigation.navigate('AddExpense'); }}
+                            >
+                                <LinearGradient colors={['#EF4444', '#F59E0B']} style={styles.addGradient}>
+                                    <Ionicons name="add" size={20} color="#FFFFFF" />
+                                    <Typography weight="700" size="s" color="#FFFFFF" style={{ marginLeft: 6 }}>
+                                        {t('expenses.newExpense')}
+                                    </Typography>
+                                </LinearGradient>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                }
+                ListEmptyComponent={
+                    <View style={styles.emptyState}>
+                        <View style={styles.emptyIconBox}>
+                            <Ionicons name="receipt-outline" size={48} color="#4F46E5" />
+                        </View>
+                        <Typography weight="800" size="xl" color={isDark ? '#F1F5F9' : '#0F172A'} style={{ marginTop: 24 }}>
+                            {t('expenses.empty.title')}
+                        </Typography>
+                        <Typography weight="500" size="m" color={isDark ? '#94A3B8' : '#64748B'} align="center" style={{ marginTop: 12, paddingHorizontal: 40 }}>
+                            {t('expenses.empty.subtitle')}
+                        </Typography>
+                        <TouchableOpacity
+                            style={styles.emptyAction}
+                            onPress={() => navigation.navigate('AddExpense')}
+                        >
+                            <LinearGradient colors={['#4F46E5', '#7C3AED']} style={styles.emptyActionGradient}>
+                                <Typography weight="700" color="#FFFFFF">{t('expenses.empty.action')}</Typography>
+                            </LinearGradient>
+                        </TouchableOpacity>
+                    </View>
+                }
+            />
+        </ScreenWrapper>
+    );
+};
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#F8FAFC',
+    },
+    headerBackground: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 10,
+        borderBottomLeftRadius: 24,
+        borderBottomRightRadius: 24,
+        overflow: 'hidden',
+    },
+    headerGradient: {
+        flex: 1,
+    },
+    floatingCircles: {
+        ...StyleSheet.absoluteFillObject,
+    },
+    circle: {
+        position: 'absolute',
+        borderRadius: 100,
+        backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    },
+    circle1: {
+        width: 150,
+        height: 150,
+        top: -30,
+        right: -50,
+    },
+    circle2: {
+        width: 100,
+        height: 100,
+        bottom: 30,
+        left: -20,
+    },
+    headerContent: {
+        flex: 1,
+        paddingTop: Platform.OS === 'ios' ? 60 : 40,
+        paddingHorizontal: SPACING.l,
+        paddingBottom: 20,
+    },
+    topNav: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: 24,
+    },
+    navButton: {
+        width: 44,
+        height: 44,
+        borderRadius: 22,
+        overflow: 'hidden',
+    },
+    navButtonGradient: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    headerTitle: {
+        textShadowColor: 'rgba(0, 0, 0, 0.2)',
+        textShadowOffset: { width: 0, height: 2 },
+        textShadowRadius: 4,
+    },
+    statsCard: {
+        marginTop: 'auto',
+        borderRadius: 24,
+        overflow: 'hidden',
+    },
+    statsCardContent: {
+        padding: 20,
+        borderWidth: 1,
+        borderColor: 'rgba(255, 255, 255, 0.2)',
+    },
+    statsHeader: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'flex-start',
+        marginBottom: 20,
+    },
+    statsMeta: {
+        flex: 1,
+    },
+    amountBox: {
+        flexDirection: 'row',
+        alignItems: 'flex-end',
+        marginTop: 4,
+    },
+    filterToggle: {
+        width: 40,
+        height: 40,
+        borderRadius: 12,
+        backgroundColor: 'rgba(255,255,255,0.1)',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    statsRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-around',
+        alignItems: 'center',
+    },
+    miniStat: {
+        flex: 1,
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    vDivider: {
+        width: 1,
+        height: 32,
+        backgroundColor: 'rgba(255, 255, 255, 0.2)',
+        marginHorizontal: 16,
+    },
+    listContainer: {
+        paddingTop: HEADER_HEIGHT + 20,
+        paddingHorizontal: SPACING.l,
+        paddingBottom: 100,
+    },
+    listHeader: {
+        marginBottom: 24,
+    },
+    catScroll: {
+        paddingBottom: 16,
+        gap: 10,
+    },
+    catTab: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingHorizontal: 16,
+        paddingVertical: 10,
+        borderRadius: 20,
+        backgroundColor: 'rgba(150, 150, 150, 0.05)',
+        borderWidth: 1,
+        borderColor: 'rgba(150, 150, 150, 0.1)',
+    },
+    actionRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginTop: 8,
+    },
+    addBtn: {
+        borderRadius: 16,
+        overflow: 'hidden',
+    },
+    addGradient: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingHorizontal: 16,
+        paddingVertical: 10,
+    },
+    itemTouchable: {
+        marginBottom: 12,
+    },
+    itemCard: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        padding: 16,
+        borderRadius: 24,
+        borderLeftWidth: 6,
+    },
+    itemIconBox: {
+        marginRight: 16,
+    },
+    itemIconGradient: {
+        width: 44,
+        height: 44,
+        borderRadius: 14,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    itemInfo: {
+        flex: 1,
+    },
+    itemTopRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: 6,
+    },
+    itemTitle: {
+        flex: 1,
+        marginRight: 8,
+    },
+    itemMeta: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 12,
+    },
+    itemDate: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    itemBadge: {
+        paddingHorizontal: 8,
+        paddingVertical: 2,
+        borderRadius: 6,
+    },
+    emptyState: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingTop: 60,
+    },
+    emptyIconBox: {
+        width: 80,
+        height: 80,
+        borderRadius: 40,
+        backgroundColor: 'rgba(79, 70, 229, 0.05)',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    emptyAction: {
+        marginTop: 32,
+        width: 200,
+        height: 50,
+        borderRadius: 25,
+        overflow: 'hidden',
+    },
+    emptyActionGradient: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+});
