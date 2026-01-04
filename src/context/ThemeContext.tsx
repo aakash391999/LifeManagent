@@ -1,10 +1,19 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useColorScheme } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { COLORS } from '../constants/theme';
+import { COLORS, ThemeType } from '../constants/theme';
 
-export type ThemeMode = 'light' | 'dark' | 'midnight' | 'forest';
-type ThemeType = typeof COLORS.light;
+export type ThemeMode =
+    | 'light'
+    | 'dark'
+    | 'midnight'
+    | 'forest'
+    | 'ocean'
+    | 'sunset'
+    | 'aurora'
+    | 'rose'
+    | 'cyberpunk';
+
 
 interface ThemeContextType {
     theme: ThemeType;
@@ -32,7 +41,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             const storedTheme = await AsyncStorage.getItem('app_theme');
             const storedAccent = await AsyncStorage.getItem('app_accent');
 
-            if (storedTheme && ['light', 'dark', 'midnight', 'forest'].includes(storedTheme)) {
+            const validThemes: ThemeMode[] = ['light', 'dark', 'midnight', 'forest', 'ocean', 'sunset', 'aurora', 'rose', 'cyberpunk'];
+            if (storedTheme && validThemes.includes(storedTheme as ThemeMode)) {
                 setThemeMode(storedTheme as ThemeMode);
             } else {
                 setThemeMode(systemScheme === 'dark' ? 'dark' : 'light');
@@ -65,7 +75,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     };
 
     // Derived properties
-    const isDark = themeMode !== 'light';
+    const isDark = !['light', 'rose'].includes(themeMode);
 
     // Select the base palette from COLORS
     const basePalette = COLORS[themeMode] || COLORS.light;

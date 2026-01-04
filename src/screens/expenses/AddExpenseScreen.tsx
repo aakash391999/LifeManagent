@@ -12,7 +12,7 @@ import { DatePickerModal } from '../../components/ui/DatePickerModal';
 import { useTranslation } from 'react-i18next';
 
 export const AddExpenseScreen = ({ navigation }: any) => {
-    const { theme } = useTheme();
+    const { theme, isDark } = useTheme();
     const { t } = useTranslation();
     const [amount, setAmount] = useState('');
     const [note, setNote] = useState('');
@@ -86,7 +86,7 @@ export const AddExpenseScreen = ({ navigation }: any) => {
 
     return (
         <ScreenWrapper>
-            <StatusBar barStyle="dark-content" backgroundColor="transparent" translucent />
+            <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor="transparent" translucent />
 
             {/* Background Gradient */}
             <LinearGradient
@@ -133,7 +133,7 @@ export const AddExpenseScreen = ({ navigation }: any) => {
                         ]}
                         activeOpacity={0.7}
                     >
-                        <Typography weight="bold" color="#FFFFFF" size="m">
+                        <Typography weight="bold" color={theme.text} size="m">
                             {t('addExpense.save')}
                         </Typography>
                     </TouchableOpacity>

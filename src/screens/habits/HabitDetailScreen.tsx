@@ -53,7 +53,7 @@ export const HabitDetailScreen = ({ navigation, route }: any) => {
 
     return (
         <ScreenWrapper style={styles.container}>
-            <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
+            <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor="transparent" translucent />
 
             {/* Premium Animated Header */}
             <Animated.View style={[styles.headerContainer, { height: headerHeight, opacity: headerOpacity }]}>
@@ -231,7 +231,6 @@ export const HabitDetailScreen = ({ navigation, route }: any) => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#F8FAFC',
     },
     headerContainer: {
         position: 'absolute',

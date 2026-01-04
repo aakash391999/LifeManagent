@@ -344,7 +344,7 @@ export const HomeDashboardScreen = ({ navigation }: any) => {
 
     return (
         <ScreenWrapper style={styles.screen}>
-            <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+            <StatusBar barStyle={isDark ? "light-content" : "dark-content"} translucent backgroundColor="transparent" />
 
             {/* Animated Header Background */}
             <Animated.View style={[styles.headerBackground, { transform: [{ scale: headerScale }] }]}>
@@ -381,13 +381,13 @@ export const HomeDashboardScreen = ({ navigation }: any) => {
                     <View style={styles.greetingContainer}>
                         <View style={styles.greetingRow}>
                             <View style={styles.greetingIconContainer}>
-                                <Icon name={getGreetingIcon()} size={24} color="#FFFFFF" />
+                                <Icon name={getGreetingIcon()} size={24} color={theme.onPrimary} />
                             </View>
                             <View style={styles.greetingTextContainer}>
-                                <Typography color="#FFFFFF" opacity={0.9} size="m" weight="600">
+                                <Typography color={theme.onPrimary} opacity={0.9} size="m" weight="600">
                                     {getTimeGreeting()}
                                 </Typography>
-                                <Typography color="#FFFFFF" size="xxxl" weight="800" style={styles.userName}>
+                                <Typography color={theme.onPrimary} size="xxxl" weight="800" style={styles.userName}>
                                     {userData?.name || t('common.explorer')}
                                 </Typography>
                             </View>
@@ -408,7 +408,7 @@ export const HomeDashboardScreen = ({ navigation }: any) => {
                             start={{ x: 0, y: 0 }}
                             end={{ x: 1, y: 1 }}
                         >
-                            <Icon name="search" size={22} color="#FFFFFF" />
+                            <Icon name="search" size={22} color={theme.onPrimary} />
                         </LinearGradient>
                     </TouchableOpacity>
                 </Animated.View>
@@ -424,13 +424,13 @@ export const HomeDashboardScreen = ({ navigation }: any) => {
                         >
                             <View style={styles.levelInfo}>
                                 <View style={styles.levelBadge}>
-                                    <Typography weight="bold" color="#FFF" size="l">{userLevel.level}</Typography>
-                                    <Typography weight="600" color="rgba(255,255,255,0.8)" size="xs">LVL</Typography>
+                                    <Typography weight="bold" color={theme.onPrimary} size="l">{userLevel.level}</Typography>
+                                    <Typography weight="600" color={theme.onPrimary} opacity={0.8} size="xs">LVL</Typography>
                                 </View>
                                 <View style={styles.xpContainer}>
                                     <View style={styles.xpTextRow}>
-                                        <Typography weight="700" color="#FFF" size="s">Explorer</Typography>
-                                        <Typography weight="600" color="rgba(255,255,255,0.8)" size="xs">{userLevel.current_xp} / {userLevel.next_level_xp} XP</Typography>
+                                        <Typography weight="700" color={theme.onPrimary} size="s">Explorer</Typography>
+                                        <Typography weight="600" color={theme.onPrimary} opacity={0.8} size="xs">{userLevel.current_xp} / {userLevel.next_level_xp} XP</Typography>
                                     </View>
                                     <View style={styles.xpBarBackground}>
                                         <View style={[styles.xpBarFill, { width: `${Math.min((userLevel.current_xp / userLevel.next_level_xp) * 100, 100)}%` }]} />
@@ -498,7 +498,7 @@ export const HomeDashboardScreen = ({ navigation }: any) => {
                                     }}
                                 >
                                     <TouchableOpacity
-                                        style={styles.quickActionCard}
+                                        style={{ ...styles.quickActionCard, backgroundColor: theme.card }}
                                         onPress={() => navigation.navigate(action.screen, action.params)}
                                         activeOpacity={0.8}
                                     >
@@ -707,7 +707,9 @@ const styles = StyleSheet.create({
     userName: {
         marginTop: 2,
         letterSpacing: -0.5,
-        textShadow: '0 2px 8px rgba(0,0,0,0.2)',
+        textShadowColor: 'rgba(0,0,0,0.2)',
+        textShadowOffset: { width: 0, height: 2 },
+        textShadowRadius: 8,
     },
     welcomeText: {
         marginTop: 2,
@@ -807,7 +809,6 @@ const styles = StyleSheet.create({
     quickActionCard: {
         width: 110,
         margin: 6,
-        backgroundColor: "white",
         borderRadius: 18,
         overflow: 'hidden',
         shadowColor: '#000',

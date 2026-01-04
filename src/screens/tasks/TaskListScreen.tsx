@@ -25,8 +25,134 @@ import { SPACING, BORDER_RADIUS } from '../../constants/theme';
 
 const { width, height } = Dimensions.get('window');
 const HEADER_HEIGHT = height * 0.35;
-const FILTER_HEIGHT = 60;
-const TASK_ITEM_HEIGHT = 120;
+
+const TaskItem = ({ item, index, navigation, theme, isDark, t, toggleComplete }: any) => {
+    const getPriorityColor = (priority: string) => {
+        switch (priority?.toLowerCase()) {
+            case 'high': return theme.error;
+            case 'medium': return theme.warning;
+            case 'low': return theme.success;
+            default: return theme.primary;
+        }
+    };
+
+    const priorityColor = getPriorityColor(item.priority);
+    const cardAnimation = useRef(new Animated.Value(0)).current;
+
+    useEffect(() => {
+        Animated.spring(cardAnimation, {
+            toValue: 1,
+            delay: index * 50,
+            useNativeDriver: true,
+            friction: 8,
+            tension: 40
+        }).start();
+    }, []);
+
+    return (
+        <Animated.View
+            style={[
+                styles.taskItemContainer,
+                {
+                    opacity: cardAnimation,
+                    transform: [
+                        {
+                            translateY: cardAnimation.interpolate({
+                                inputRange: [0, 1],
+                                outputRange: [20, 0]
+                            })
+                        }
+                    ]
+                }
+            ]}
+        >
+            <TouchableOpacity
+                activeOpacity={0.7}
+                style={styles.taskTouchable}
+                onPress={() => { Haptics.selectionAsync(); navigation.navigate('TaskDetail', { task: item }); }}
+            >
+                <GlassCard
+                    intensity={isDark ? 10 : 30}
+                    style={styles.taskCard}
+                >
+                    <View style={styles.taskContent}>
+                        {/* Checkbox */}
+                        <TouchableOpacity
+                            style={styles.checkboxWrapper}
+                            onPress={() => toggleComplete(item)}
+                            activeOpacity={0.8}
+                        >
+                            <View style={[
+                                styles.checkboxBase,
+                                item.is_completed && { backgroundColor: theme.primary, borderColor: theme.primary },
+                                !item.is_completed && { borderColor: priorityColor }
+                            ]}>
+                                {item.is_completed && <Icon name="checkmark" size={14} color="#FFFFFF" />}
+                            </View>
+                        </TouchableOpacity>
+
+                        {/* Task content */}
+                        <View style={styles.taskInfo}>
+                            <View style={styles.taskHeader}>
+                                <Typography
+                                    weight="600"
+                                    size="m"
+                                    style={[
+                                        styles.taskTitle,
+                                        { color: item.is_completed ? theme.textSecondary : theme.text },
+                                        item.is_completed && { textDecorationLine: 'line-through' }
+                                    ]}
+                                    numberOfLines={1}
+                                >
+                                    {item.title}
+                                </Typography>
+                            </View>
+
+                            {item.description ? (
+                                <Typography
+                                    size="s"
+                                    color={theme.textSecondary}
+                                    numberOfLines={2}
+                                    style={styles.taskDescription}
+                                >
+                                    {item.description}
+                                </Typography>
+                            ) : null}
+
+                            <View style={styles.taskFooter}>
+                                <View style={styles.tagsRow}>
+                                    <View style={[styles.priorityTag, { backgroundColor: priorityColor + '15' }]}>
+                                        <Icon name="flag" size={10} color={priorityColor} />
+                                        <Typography size="xs" weight="700" color={priorityColor} style={{ marginLeft: 4 }}>
+                                            {t(`tasks.priority.${item.priority.toLowerCase()}`)}
+                                        </Typography>
+                                    </View>
+
+                                    {(item as any).category_name && (
+                                        <View style={[styles.categoryTag, { backgroundColor: ((item as any).category_color || theme.primary) + '15' }]}>
+                                            <Typography size="xs" weight="600" color={(item as any).category_color || theme.primary}>
+                                                {(item as any).category_name}
+                                            </Typography>
+                                        </View>
+                                    )}
+                                </View>
+
+                                {item.due_date && (
+                                    <View style={styles.dateContainer}>
+                                        <Icon name="calendar-outline" size={12} color={theme.textSecondary} />
+                                        <Typography size="xs" color={theme.textSecondary} weight="500" style={{ marginLeft: 4 }}>
+                                            {item.due_date}
+                                        </Typography>
+                                    </View>
+                                )}
+                            </View>
+                        </View>
+                    </View>
+                </GlassCard>
+            </TouchableOpacity>
+        </Animated.View>
+    );
+};
 
 export const TaskListScreen = ({ navigation }: any) => {
     const { theme, isDark } = useTheme();
@@ -34,7 +160,6 @@ export const TaskListScreen = ({ navigation }: any) => {
     const [tasks, setTasks] = useState<Task[]>([]);
     const [filter, setFilter] = useState<'today' | 'upcoming'>('today');
     const [refreshing, setRefreshing] = useState(false);
-    const [activeTabIndex, setActiveTabIndex] = useState(0);
 
     const fadeAnim = useRef(new Animated.Value(0)).current;
     const slideAnim = useRef(new Animated.Value(30)).current;
@@ -100,143 +225,23 @@ export const TaskListScreen = ({ navigation }: any) => {
         }, [filter])
     );
 
-    useEffect(() => {
-        setActiveTabIndex(filter === 'today' ? 0 : 1);
-    }, [filter]);
-
     const toggleComplete = async (task: Task) => {
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
         await updateTaskStatus(task.id, !task.is_completed);
         loadTasks();
     };
 
-    const getPriorityColor = (priority: string) => {
-        switch (priority?.toLowerCase()) {
-            case 'high': return '#EF4444';
-            case 'medium': return '#F59E0B';
-            case 'low': return '#10B981';
-            default: return theme.primary;
-        }
-    };
-
-    const renderTaskItem = ({ item, index }: { item: Task; index: number }) => {
-        const priorityColor = getPriorityColor(item.priority);
-        const cardAnimation = useRef(new Animated.Value(0)).current;
-
-        useEffect(() => {
-            Animated.spring(cardAnimation, {
-                toValue: 1,
-                delay: index * 50,
-                useNativeDriver: true,
-                friction: 8,
-                tension: 40
-            }).start();
-        }, []);
-
-        return (
-            <Animated.View
-                style={[
-                    styles.taskItemContainer,
-                    {
-                        opacity: cardAnimation,
-                        transform: [
-                            {
-                                translateY: cardAnimation.interpolate({
-                                    inputRange: [0, 1],
-                                    outputRange: [20, 0]
-                                })
-                            }
-                        ]
-                    }
-                ]}
-            >
-                <TouchableOpacity
-                    activeOpacity={0.7}
-                    style={styles.taskTouchable}
-                    onPress={() => { Haptics.selectionAsync(); navigation.navigate('TaskDetail', { task: item }); }}
-                >
-                    <GlassCard
-                        intensity={isDark ? 10 : 30}
-                        style={styles.taskCard}
-                    >
-                        <View style={styles.taskContent}>
-                            {/* Checkbox */}
-                            <TouchableOpacity
-                                style={styles.checkboxWrapper}
-                                onPress={() => toggleComplete(item)}
-                                activeOpacity={0.8}
-                            >
-                                <View style={[
-                                    styles.checkboxBase,
-                                    item.is_completed && { backgroundColor: theme.primary, borderColor: theme.primary },
-                                    !item.is_completed && { borderColor: priorityColor }
-                                ]}>
-                                    {item.is_completed && <Icon name="checkmark" size={14} color="#FFFFFF" />}
-                                </View>
-                            </TouchableOpacity>
-
-                            {/* Task content */}
-                            <View style={styles.taskInfo}>
-                                <View style={styles.taskHeader}>
-                                    <Typography
-                                        weight="600"
-                                        size="m"
-                                        style={[
-                                            styles.taskTitle,
-                                            { color: item.is_completed ? theme.textSecondary : theme.text },
-                                            item.is_completed && { textDecorationLine: 'line-through' }
-                                        ]}
-                                        numberOfLines={1}
-                                    >
-                                        {item.title}
-                                    </Typography>
-                                </View>
-
-                                {item.description ? (
-                                    <Typography
-                                        size="s"
-                                        color={theme.textSecondary}
-                                        numberOfLines={2}
-                                        style={styles.taskDescription}
-                                    >
-                                        {item.description}
-                                    </Typography>
-                                ) : null}
-
-                                <View style={styles.taskFooter}>
-                                    <View style={styles.tagsRow}>
-                                        <View style={[styles.priorityTag, { backgroundColor: priorityColor + '15' }]}>
-                                            <Icon name="flag" size={10} color={priorityColor} />
-                                            <Typography size="xs" weight="700" color={priorityColor} style={{ marginLeft: 4 }}>
-                                                {t(`tasks.priority.${item.priority.toLowerCase()}`)}
-                                            </Typography>
-                                        </View>
-
-                                        {(item as any).category_name && (
-                                            <View style={[styles.categoryTag, { backgroundColor: ((item as any).category_color || theme.primary) + '15' }]}>
-                                                <Typography size="xs" weight="600" color={(item as any).category_color || theme.primary}>
-                                                    {(item as any).category_name}
-                                                </Typography>
-                                            </View>
-                                        )}
-                                    </View>
-
-                                    {item.due_date && (
-                                        <View style={styles.dateContainer}>
-                                            <Icon name="calendar-outline" size={12} color={theme.textSecondary} />
-                                            <Typography size="xs" color={theme.textSecondary} weight="500" style={{ marginLeft: 4 }}>
-                                                {item.due_date}
-                                            </Typography>
-                                        </View>
-                                    )}
-                                </View>
-                            </View>
-                        </View>
-                    </GlassCard>
-                </TouchableOpacity>
-            </Animated.View>
-        );
-    };
+    const renderTaskItem = ({ item, index }: { item: Task; index: number }) => (
+        <TaskItem
+            item={item}
+            index={index}
+            navigation={navigation}
+            theme={theme}
+            isDark={isDark}
+            t={t}
+            toggleComplete={toggleComplete}
+        />
+    );
 
     return (
         <ScreenWrapper style={styles.container}>
@@ -247,7 +252,6 @@ export const TaskListScreen = ({ navigation }: any) => {
                 animated
             />
 
-            {/* Animated Header */}
             <Animated.View
                 style={[
                     styles.headerBackground,
@@ -258,20 +262,17 @@ export const TaskListScreen = ({ navigation }: any) => {
                 ]}
             >
                 <LinearGradient
-                    colors={['#4F46E5', '#7C3AED', '#A78BFA']}
+                    colors={[theme.primary, theme.primaryLight || theme.primary]}
                     style={styles.headerGradient}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
                 >
-                    {/* Floating decoration */}
                     <View style={styles.floatingCircles}>
                         <View style={[styles.circle, styles.circle1]} />
                         <View style={[styles.circle, styles.circle2]} />
                     </View>
 
-                    {/* Header Content */}
                     <View style={styles.headerContent}>
-                        {/* Top Navigation */}
                         <View style={styles.topNav}>
                             <TouchableOpacity
                                 onPress={() => { Haptics.selectionAsync(); navigation.goBack(); }}
@@ -281,13 +282,11 @@ export const TaskListScreen = ({ navigation }: any) => {
                                 <LinearGradient
                                     colors={['rgba(255,255,255,0.2)', 'rgba(255,255,255,0.1)']}
                                     style={styles.navButtonGradient}
-                                    start={{ x: 0, y: 0 }}
-                                    end={{ x: 1, y: 1 }}
                                 >
-                                    <Icon name="arrow-back" size={22} color="#FFFFFF" />
+                                    <Icon name="arrow-back" size={22} color={theme.onPrimary} />
                                 </LinearGradient>
                             </TouchableOpacity>
-                            <Typography weight="800" size="l" color="#FFFFFF" style={styles.headerTitle}>
+                            <Typography weight="800" size="l" color={theme.onPrimary} style={styles.headerTitle}>
                                 {t('tasks.title')}
                             </Typography>
                             <TouchableOpacity
@@ -298,15 +297,12 @@ export const TaskListScreen = ({ navigation }: any) => {
                                 <LinearGradient
                                     colors={['rgba(255,255,255,0.2)', 'rgba(255,255,255,0.1)']}
                                     style={styles.navButtonGradient}
-                                    start={{ x: 0, y: 0 }}
-                                    end={{ x: 1, y: 1 }}
                                 >
-                                    <Icon name="calendar-outline" size={22} color="#FFFFFF" />
+                                    <Icon name="calendar-outline" size={22} color={theme.onPrimary} />
                                 </LinearGradient>
                             </TouchableOpacity>
                         </View>
 
-                        {/* Stats Card */}
                         <Animated.View
                             style={[
                                 styles.statsCard,
@@ -318,11 +314,11 @@ export const TaskListScreen = ({ navigation }: any) => {
                             <GlassCard intensity={20} style={styles.statsCardContent}>
                                 <View style={styles.statsRow}>
                                     <View>
-                                        <Typography size="s" color="rgba(255,255,255,0.8)" weight="700" style={{ marginBottom: 4 }}>
+                                        <Typography size="s" color={theme.onPrimary} opacity={0.8} weight="700" style={{ marginBottom: 4 }}>
                                             {t('tasks.stats.completion')}
                                         </Typography>
                                         <View style={styles.completionContainer}>
-                                            <Typography size="xxxl" color="#FFFFFF" weight="800">
+                                            <Typography size="xxxl" color={theme.onPrimary} weight="800">
                                                 {stats.completionRate}%
                                             </Typography>
                                             <View style={styles.progressBarBackground}>
@@ -333,7 +329,8 @@ export const TaskListScreen = ({ navigation }: any) => {
                                                             width: progressAnim.interpolate({
                                                                 inputRange: [0, 1],
                                                                 outputRange: ['0%', '100%']
-                                                            })
+                                                            }),
+                                                            backgroundColor: theme.onPrimary
                                                         }
                                                     ]}
                                                 />
@@ -344,18 +341,18 @@ export const TaskListScreen = ({ navigation }: any) => {
 
                                 <View style={styles.miniStatsRow}>
                                     <View style={styles.miniStat}>
-                                        <Icon name="time-outline" size={18} color="rgba(255,255,255,0.8)" />
+                                        <Icon name="time-outline" size={18} color={theme.onPrimary} opacity={0.8} />
                                         <View style={{ marginLeft: 8 }}>
-                                            <Typography size="l" weight="800" color="#FFFFFF">{stats.pending}</Typography>
-                                            <Typography size="xs" color="rgba(255,255,255,0.6)" weight="600">{t('tasks.stats.pending')}</Typography>
+                                            <Typography size="l" weight="800" color={theme.onPrimary}>{stats.pending}</Typography>
+                                            <Typography size="xs" color={theme.onPrimary} opacity={0.6} weight="600">{t('tasks.stats.pending')}</Typography>
                                         </View>
                                     </View>
                                     <View style={styles.statDivider} />
                                     <View style={styles.miniStat}>
-                                        <Icon name="checkmark-done-outline" size={18} color="rgba(255,255,255,0.8)" />
+                                        <Icon name="checkmark-done-outline" size={18} color={theme.onPrimary} opacity={0.8} />
                                         <View style={{ marginLeft: 8 }}>
-                                            <Typography size="l" weight="800" color="#FFFFFF">{stats.completed}</Typography>
-                                            <Typography size="xs" color="rgba(255,255,255,0.6)" weight="600">{t('tasks.stats.done')}</Typography>
+                                            <Typography size="l" weight="800" color={theme.onPrimary}>{stats.completed}</Typography>
+                                            <Typography size="xs" color={theme.onPrimary} opacity={0.6} weight="600">{t('tasks.stats.done')}</Typography>
                                         </View>
                                     </View>
                                 </View>
@@ -365,7 +362,6 @@ export const TaskListScreen = ({ navigation }: any) => {
                 </LinearGradient>
             </Animated.View>
 
-            {/* Main Content */}
             <Animated.FlatList
                 data={tasks}
                 renderItem={renderTaskItem}
@@ -390,7 +386,6 @@ export const TaskListScreen = ({ navigation }: any) => {
                 scrollEventThrottle={16}
                 ListHeaderComponent={
                     <View style={styles.listHeader}>
-                        {/* Filter Section */}
                         <View style={styles.filterSection}>
                             <View style={styles.tabsContainer}>
                                 {tabs.map((tab) => {
@@ -408,7 +403,7 @@ export const TaskListScreen = ({ navigation }: any) => {
                                             <Typography
                                                 size="s"
                                                 weight="600"
-                                                color={isActive ? '#FFFFFF' : theme.textSecondary}
+                                                color={isActive ? theme.onPrimary : theme.textSecondary}
                                             >
                                                 {tab.label}
                                             </Typography>
@@ -419,10 +414,10 @@ export const TaskListScreen = ({ navigation }: any) => {
 
                             <TouchableOpacity
                                 onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium); navigation.navigate('AddTask'); }}
-                                style={styles.addButton}
+                                style={[styles.addButton, { backgroundColor: theme.primary }]}
                                 activeOpacity={0.8}
                             >
-                                <Icon name="add" size={24} color="#FFFFFF" />
+                                <Icon name="add" size={24} color={theme.onPrimary} />
                             </TouchableOpacity>
                         </View>
                     </View>
@@ -432,20 +427,10 @@ export const TaskListScreen = ({ navigation }: any) => {
                         <View style={styles.emptyIconCircle}>
                             <Icon name="checkbox" size={40} color={theme.primary} />
                         </View>
-                        <Typography
-                            weight="700"
-                            size="l"
-                            color={theme.text}
-                            style={{ marginBottom: 8 }}
-                        >
+                        <Typography weight="700" size="l" color={theme.text} style={{ marginBottom: 8 }}>
                             {t('tasks.empty.title')}
                         </Typography>
-                        <Typography
-                            size="m"
-                            color={theme.textSecondary}
-                            align="center"
-                            style={{ paddingHorizontal: 40, marginBottom: 32 }}
-                        >
+                        <Typography size="m" color={theme.textSecondary} align="center" style={{ paddingHorizontal: 40, marginBottom: 32 }}>
                             {t('tasks.empty.subtitle')}
                         </Typography>
                         <PremiumButton
@@ -464,7 +449,6 @@ export const TaskListScreen = ({ navigation }: any) => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#F8FAFC',
     },
     headerBackground: {
         position: 'absolute',
@@ -525,7 +509,6 @@ const styles = StyleSheet.create({
     },
     headerTitle: {
         fontSize: 20,
-        textShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
     },
     statsCard: {
         marginTop: 'auto',
@@ -610,13 +593,8 @@ const styles = StyleSheet.create({
         width: 48,
         height: 48,
         borderRadius: 24,
-        backgroundColor: '#F59E0B',
         justifyContent: 'center',
         alignItems: 'center',
-        shadowColor: '#F59E0B',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 8,
         elevation: 4,
     },
     taskItemContainer: {
@@ -624,11 +602,6 @@ const styles = StyleSheet.create({
     },
     taskTouchable: {
         borderRadius: 20,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.05,
-        shadowRadius: 10,
-        elevation: 2,
     },
     taskCard: {
         borderRadius: 20,

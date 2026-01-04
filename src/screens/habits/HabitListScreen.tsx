@@ -122,7 +122,7 @@ const HabitItem = ({ item, index, navigation, handleToggle }: any) => {
                             <Typography
                                 weight="700"
                                 size="m"
-                                color={isDark ? '#F1F5F9' : '#0F172A'}
+                                color={theme.text}
                                 style={[
                                     styles.habitName,
                                     item.completed_today && {
@@ -261,7 +261,7 @@ export const HabitListScreen = ({ navigation }: any) => {
 
     return (
         <ScreenWrapper style={styles.container}>
-            <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
+            <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor="transparent" translucent />
 
             {/* Premium Header */}
             <Animated.View
@@ -274,7 +274,7 @@ export const HabitListScreen = ({ navigation }: any) => {
                 ]}
             >
                 <LinearGradient
-                    colors={['#4F46E5', '#7C3AED', '#A78BFA']}
+                    colors={[theme.primary, theme.primaryLight || theme.primary]}
                     style={styles.headerGradient}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
@@ -295,10 +295,10 @@ export const HabitListScreen = ({ navigation }: any) => {
                                     colors={['rgba(255,255,255,0.2)', 'rgba(255,255,255,0.1)']}
                                     style={styles.navButtonGradient}
                                 >
-                                    <Icon name="arrow-back" size={22} color="#FFFFFF" />
+                                    <Icon name="arrow-back" size={22} color={theme.onPrimary} />
                                 </LinearGradient>
                             </TouchableOpacity>
-                            <Typography weight="800" size="l" color="#FFFFFF" style={styles.headerTitle}>
+                            <Typography weight="800" size="l" color={theme.onPrimary} style={styles.headerTitle}>
                                 {t('habitList.title')}
                             </Typography>
                             <TouchableOpacity
@@ -310,7 +310,7 @@ export const HabitListScreen = ({ navigation }: any) => {
                                     colors={['rgba(255,255,255,0.2)', 'rgba(255,255,255,0.1)']}
                                     style={styles.navButtonGradient}
                                 >
-                                    <Icon name="stats-chart-outline" size={22} color="#FFFFFF" />
+                                    <Icon name="stats-chart-outline" size={22} color={theme.onPrimary} />
                                 </LinearGradient>
                             </TouchableOpacity>
                         </View>
@@ -320,11 +320,11 @@ export const HabitListScreen = ({ navigation }: any) => {
                             <GlassCard intensity={20} style={styles.statsCardContent}>
                                 <View style={styles.statsMain}>
                                     <View>
-                                        <Typography size="s" color="rgba(255,255,255,0.8)" weight="700">
+                                        <Typography size="s" color={theme.onPrimary} opacity={0.8} weight="700">
                                             {t('habitList.completion')}
                                         </Typography>
                                         <View style={styles.rateDisplay}>
-                                            <Typography size="xxxl" color="#FFFFFF" weight="800">
+                                            <Typography size="xxxl" color={theme.onPrimary} weight="800">
                                                 {completionRate}%
                                             </Typography>
                                             <View style={styles.progressTrack}>
@@ -335,7 +335,8 @@ export const HabitListScreen = ({ navigation }: any) => {
                                                             width: progressAnim.interpolate({
                                                                 inputRange: [0, 1],
                                                                 outputRange: ['0%', '100%']
-                                                            })
+                                                            }),
+                                                            backgroundColor: theme.onPrimary
                                                         }
                                                     ]}
                                                 />
@@ -346,18 +347,18 @@ export const HabitListScreen = ({ navigation }: any) => {
 
                                 <View style={styles.miniStatsGrid}>
                                     <View style={styles.miniStatItem}>
-                                        <Icon name="checkmark-circle-outline" size={18} color="rgba(255,255,255,0.7)" />
+                                        <Icon name="checkmark-circle-outline" size={18} color={theme.onPrimary} opacity={0.7} />
                                         <View style={{ marginLeft: 8 }}>
-                                            <Typography size="l" weight="800" color="#FFFFFF">{completedCount}/{totalCount}</Typography>
-                                            <Typography size="xs" color="rgba(255,255,255,0.6)" weight="600">{t('habitList.completed')}</Typography>
+                                            <Typography size="l" weight="800" color={theme.onPrimary}>{completedCount}/{totalCount}</Typography>
+                                            <Typography size="xs" color={theme.onPrimary} opacity={0.6} weight="600">{t('habitList.completed')}</Typography>
                                         </View>
                                     </View>
                                     <View style={styles.vDivider} />
                                     <View style={styles.miniStatItem}>
-                                        <Icon name="flame-outline" size={18} color="rgba(255,255,255,0.7)" />
+                                        <Icon name="flame-outline" size={18} color={theme.onPrimary} opacity={0.7} />
                                         <View style={{ marginLeft: 8 }}>
-                                            <Typography size="l" weight="800" color="#FFFFFF">{habits.reduce((s, h) => s + (h.streak || 0), 0)}</Typography>
-                                            <Typography size="xs" color="rgba(255,255,255,0.6)" weight="600">{t('habitList.streaks')}</Typography>
+                                            <Typography size="l" weight="800" color={theme.onPrimary}>{habits.reduce((s, h) => s + (h.streak || 0), 0)}</Typography>
+                                            <Typography size="xs" color={theme.onPrimary} opacity={0.6} weight="600">{t('habitList.streaks')}</Typography>
                                         </View>
                                     </View>
                                 </View>
@@ -429,7 +430,7 @@ export const HabitListScreen = ({ navigation }: any) => {
                         </ScrollView>
 
                         <View style={styles.actionRow}>
-                            <Typography weight="800" size="xl" color={isDark ? '#F1F5F9' : '#0F172A'}>
+                            <Typography weight="800" size="xl" color={theme.text}>
                                 {t('habitList.yourHabits')}
                             </Typography>
                             <TouchableOpacity
@@ -454,10 +455,10 @@ export const HabitListScreen = ({ navigation }: any) => {
                         <View style={styles.emptyIconBox}>
                             <Icon name="repeat-outline" size={48} color="#4F46E5" />
                         </View>
-                        <Typography weight="800" size="xl" color={isDark ? '#F1F5F9' : '#0F172A'} style={{ marginTop: 24 }}>
+                        <Typography weight="800" size="xl" color={theme.text} style={{ marginTop: 24 }}>
                             {t('habitList.empty.title')}
                         </Typography>
-                        <Typography weight="500" size="m" color={isDark ? '#94A3B8' : '#64748B'} align="center" style={{ marginTop: 12, paddingHorizontal: 40 }}>
+                        <Typography weight="500" size="m" color={theme.textSecondary} align="center" style={{ marginTop: 12, paddingHorizontal: 40 }}>
                             {t('habitList.empty.subtitle')}
                         </Typography>
                         <PremiumButton
@@ -475,7 +476,6 @@ export const HabitListScreen = ({ navigation }: any) => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#F8FAFC',
     },
     headerBackground: {
         position: 'absolute',
@@ -651,6 +651,9 @@ const styles = StyleSheet.create({
     },
     habitContent: {
         flex: 1,
+    },
+    habitHeader: {
+        marginBottom: 4,
     },
     habitName: {
         marginBottom: 8,

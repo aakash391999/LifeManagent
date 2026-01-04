@@ -8,48 +8,75 @@ interface GlassCardProps {
     children: React.ReactNode;
     style?: StyleProp<ViewStyle>;
     intensity?: number;
+    borderRadius?: number;
 }
 
-export const GlassCard: React.FC<GlassCardProps> = ({ children, style, intensity = 50 }) => {
-    const { theme, isDark } = useTheme();
+export const GlassCard: React.FC<GlassCardProps> = ({
+    children,
+    style,
+    intensity = 40,
+    borderRadius = BORDER_RADIUS.l
+}) => {
+    const { theme, isDark, themeMode } = useTheme();
 
-    // On Android, we might need a more opaque background since we don't have true blur in all cases
-    const backgroundColor = Platform.OS === 'ios' ? theme.glass : (isDark ? 'rgba(30, 41, 59, 0.85)' : 'rgba(255, 255, 255, 0.9)');
+    // Determine the best blur tint based on the current theme mode
+    const getTint = () => {
+        if (themeMode === 'light' || themeMode === 'rose') return 'light';
+        if (themeMode === 'midnight' || themeMode === 'cyberpunk' || themeMode === 'dark') return 'dark';
+        return 'default'; // Good for Forest, Ocean, Sunset, etc.
+    };
+
 
     return (
         <View style={[
             styles.container,
             {
-                backgroundColor,
+                borderRadius,
                 borderColor: theme.glassBorder,
-                boxShadow: isDark ? '0 4px 12px rgba(0, 0, 0, 0.5)' : '0 4px 12px rgba(0, 0, 0, 0.1)'
+                shadowColor: theme.shadow,
             },
             style
         ]}>
-            {Platform.OS === 'ios' ? (
-                <BlurView intensity={intensity} tint={isDark ? 'dark' : 'light'} style={styles.blur}>
-                    {children}
-                </BlurView>
-            ) : (
-                <View style={styles.androidContent}>
-                    {children}
-                </View>
-            )}
+            <BlurView
+                intensity={intensity}
+                tint={getTint()}
+                style={styles.blur}
+            >
+                {children}
+            </BlurView>
+
+            {/* Inner highlight/border effect for premium look */}
+            <View style={[
+                styles.innerBorder,
+                {
+                    borderRadius,
+                    borderColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.3)'
+                }
+            ]} pointerEvents="none" />
         </View>
     );
 };
 
 const styles = StyleSheet.create({
     container: {
-        borderWidth: 1,
+        borderWidth: 1.5,
         overflow: 'hidden',
-        elevation: 5,
+        ...Platform.select({
+            ios: {
+                // BlurView handles most of the feel
+            },
+            android: {
+                elevation: 4,
+            }
+        }),
     },
     blur: {
         padding: 16,
     },
-    androidContent: {
-        padding: 16,
-        backgroundColor: 'rgba(255, 255, 255, 0.05)', // Subtle additional layer for Android
+    innerBorder: {
+        ...StyleSheet.absoluteFillObject,
+        borderWidth: 1,
+        borderBottomWidth: 0,
+        borderRightWidth: 0,
     }
 });

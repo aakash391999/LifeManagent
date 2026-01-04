@@ -65,10 +65,10 @@ export const AddTaskScreen = ({ navigation }: any) => {
 
     const getPriorityColor = (p: string) => {
         switch (p) {
-            case 'High': return '#EF4444';
-            case 'Medium': return '#F59E0B';
-            case 'Low': return '#10B981';
-            default: return '#F59E0B';
+            case 'High': return theme.error;
+            case 'Medium': return theme.warning;
+            case 'Low': return theme.success;
+            default: return theme.warning;
         }
     };
 
@@ -99,7 +99,7 @@ export const AddTaskScreen = ({ navigation }: any) => {
 
     return (
         <ScreenWrapper style={styles.container}>
-            <StatusBar barStyle="light-content" />
+            <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor="transparent" translucent />
 
             <LinearGradient
                 colors={[theme.primary, theme.secondary]}

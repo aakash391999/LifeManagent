@@ -62,9 +62,9 @@ export const TaskDetailScreen = ({ navigation, route }: any) => {
 
     const getPriorityColor = (priority: string) => {
         switch (priority?.toLowerCase()) {
-            case 'high': return '#EF4444';
-            case 'medium': return '#F59E0B';
-            case 'low': return '#10B981';
+            case 'high': return theme.error;
+            case 'medium': return theme.warning;
+            case 'low': return theme.success;
             default: return theme.primary;
         }
     };
@@ -80,7 +80,7 @@ export const TaskDetailScreen = ({ navigation, route }: any) => {
 
     return (
         <ScreenWrapper style={styles.container}>
-            <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
+            <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor="transparent" translucent />
 
             <Animated.View style={[styles.headerContainer, { height: headerHeight }]}>
                 <LinearGradient
@@ -190,7 +190,6 @@ export const TaskDetailScreen = ({ navigation, route }: any) => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#F8FAFC',
     },
     headerContainer: {
         position: 'absolute',

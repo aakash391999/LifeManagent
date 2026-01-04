@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, ScrollView, TouchableOpacity, Switch, Alert, Share, Animated, StatusBar, Modal, FlatList, TouchableWithoutFeedback } from 'react-native';
+import { View, StyleSheet, ScrollView, TouchableOpacity, Switch, Alert, Share, Animated, StatusBar, Modal, FlatList, TouchableWithoutFeedback, Dimensions } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import * as FileSystem from 'expo-file-system/legacy';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -157,13 +157,10 @@ export const SettingsScreen = ({ navigation }: any) => {
                 activeOpacity={0.7}
                 disabled={disabled || (!onPress && !showSwitch)}
             >
-                <Animated.View
+                <View
                     style={[
                         styles.settingItem,
                         {
-                            backgroundColor: theme.card,
-                            borderColor: theme.border,
-                            transform: [{ scale: scaleAnim }],
                             opacity: disabled ? 0.6 : 1
                         }
                     ]}
@@ -202,54 +199,68 @@ export const SettingsScreen = ({ navigation }: any) => {
                             <View style={styles.arrowPlaceholder} />
                         )}
                     </View>
-                </Animated.View>
+                </View>
             </TouchableOpacity>
         );
     };
 
     const renderThemeSelector = () => {
-        const themes: { mode: ThemeMode; color: string; label: string }[] = [
-            { mode: 'light', color: '#6366F1', label: 'Light' },
-            { mode: 'dark', color: '#1E293B', label: 'Dark' },
-            { mode: 'midnight', color: '#0F172A', label: 'Midnight' },
-            { mode: 'forest', color: '#064E3B', label: 'Forest' },
+        const themes: { mode: ThemeMode; label: string }[] = [
+            { mode: 'light', label: 'Light' },
+            { mode: 'dark', label: 'Dark' },
+            { mode: 'midnight', label: 'Midnight' },
+            { mode: 'forest', label: 'Forest' },
+            { mode: 'ocean', label: 'Ocean' },
+            { mode: 'sunset', label: 'Sunset' },
+            { mode: 'aurora', label: 'Aurora' },
+            { mode: 'rose', label: 'Rose' },
+            { mode: 'cyberpunk', label: 'Cyberpunk' },
         ];
 
         return (
-            <View style={styles.themeSelectorContainer}>
-                {themes.map((t) => {
-                    const isActive = themeMode === t.mode;
-                    return (
-                        <TouchableOpacity
-                            key={t.mode}
-                            style={[
-                                styles.themeOption,
-                                {
-                                    borderColor: isActive ? theme.primary : 'transparent',
-                                    backgroundColor: t.color
-                                }
-                            ]}
-                            onPress={() => setTheme(t.mode)}
-                            activeOpacity={0.8}
-                        >
-                            {isActive && (
-                                <View style={styles.activeThemeBadge}>
-                                    <Icon name="checkmark" size={12} color="#FFFFFF" />
-                                </View>
-                            )}
-                            <Typography
-                                size="xs"
-                                weight="700"
-                                style={{
-                                    color: t.mode === 'light' ? '#0F172A' : '#FFFFFF',
-                                    marginTop: 40
-                                }}
+            <View style={[styles.themeCard, { backgroundColor: theme.card, borderColor: theme.border }]}>
+                <View style={styles.themeSelectorGrid}>
+                    {themes.map((t) => {
+                        const isActive = themeMode === t.mode;
+                        const themeColors = COLORS[t.mode];
+
+                        return (
+                            <TouchableOpacity
+                                key={t.mode}
+                                style={[
+                                    styles.themeOptionCompact,
+                                    {
+                                        borderColor: isActive ? theme.primary : 'transparent',
+                                    }
+                                ]}
+                                onPress={() => setTheme(t.mode)}
+                                activeOpacity={0.8}
                             >
-                                {t.label}
-                            </Typography>
-                        </TouchableOpacity>
-                    );
-                })}
+                                <View style={[styles.themeColorBubble, { backgroundColor: themeColors.background, borderColor: themeColors.border || theme.border }]}>
+                                    <View style={[styles.colorDot, { backgroundColor: themeColors.primary }]} />
+                                    {isActive && (
+                                        <View style={[styles.smallActiveBadge, { backgroundColor: theme.primary }]}>
+                                            <Icon name="checkmark" size={8} color="#FFFFFF" />
+                                        </View>
+                                    )}
+                                </View>
+                                <Typography
+                                    size="xs"
+                                    weight={isActive ? "700" : "500"}
+                                    style={{
+                                        color: theme.text,
+                                        marginTop: 6,
+                                        fontSize: 10
+                                    }}
+                                    numberOfLines={1}
+                                    centered
+                                >
+                                    {t.label}
+                                </Typography>
+                            </TouchableOpacity>
+                        );
+                    })}
+                </View>
             </View>
         );
     };
@@ -307,13 +318,15 @@ export const SettingsScreen = ({ navigation }: any) => {
                         {t('settings.sections.language')}
                     </Typography>
 
-                    <SettingItem
-                        title={t('settings.items.appLanguage')}
-                        icon="earth"
-                        color={theme.primary}
-                        showChevron={true}
-                        onPress={() => setLanguageModalVisible(true)}
-                    />
+                    <View style={[styles.sectionCard, { backgroundColor: theme.card, borderColor: theme.border }]}>
+                        <SettingItem
+                            title={t('settings.items.appLanguage')}
+                            icon="earth"
+                            color={theme.primary}
+                            showChevron={true}
+                            onPress={() => setLanguageModalVisible(true)}
+                        />
+                    </View>
                 </Animated.View>
 
                 <Animated.View
@@ -356,37 +369,45 @@ export const SettingsScreen = ({ navigation }: any) => {
                         {t('settings.sections.security')}
                     </Typography>
 
-                    <SettingItem
-                        title={t('settings.items.biometricUnlock')}
-                        icon="finger-print"
-                        color={theme.primary}
-                        showSwitch={true}
-                        switchValue={isBiometricEnabled}
-                        onSwitchChange={(v: any) => { v ? enableBiometrics() : disableBiometrics() }}
-                    />
+                    <View style={[styles.sectionCard, { backgroundColor: theme.card, borderColor: theme.border }]}>
+                        <SettingItem
+                            title={t('settings.items.biometricUnlock')}
+                            icon="finger-print"
+                            color={theme.primary}
+                            showSwitch={true}
+                            switchValue={isBiometricEnabled}
+                            onSwitchChange={(v: any) => { v ? enableBiometrics() : disableBiometrics() }}
+                        />
 
-                    <SettingItem
-                        title={t('settings.items.changePin')}
-                        icon="keypad"
-                        color={theme.primary}
-                        showChevron={true}
-                        onPress={() => navigation.navigate('SetPin')}
-                    />
+                        <View style={[styles.itemSeparator, { backgroundColor: theme.border }]} />
 
-                    <SettingItem
-                        title="Manage Tags"
-                        icon="pricetag"
-                        color={theme.primary}
-                        showChevron={true}
-                        onPress={() => navigation.navigate('TagManager')}
-                    />
+                        <SettingItem
+                            title={t('settings.items.changePin')}
+                            icon="keypad"
+                            color={theme.primary}
+                            showChevron={true}
+                            onPress={() => navigation.navigate('SetPin')}
+                        />
 
-                    <SettingItem
-                        title={t('settings.items.lockApp')}
-                        icon="lock-closed"
-                        isDestructive={true}
-                        onPress={logout}
-                    />
+                        <View style={[styles.itemSeparator, { backgroundColor: theme.border }]} />
+
+                        <SettingItem
+                            title="Manage Tags"
+                            icon="pricetag"
+                            color={theme.primary}
+                            showChevron={true}
+                            onPress={() => navigation.navigate('TagManager')}
+                        />
+
+                        <View style={[styles.itemSeparator, { backgroundColor: theme.border }]} />
+
+                        <SettingItem
+                            title={t('settings.items.lockApp')}
+                            icon="lock-closed"
+                            isDestructive={true}
+                            onPress={logout}
+                        />
+                    </View>
                 </Animated.View>
 
                 {/* Data Section */}
@@ -408,28 +429,34 @@ export const SettingsScreen = ({ navigation }: any) => {
                         {t('settings.sections.data')}
                     </Typography>
 
-                    <SettingItem
-                        title={t('settings.items.exportBackup')}
-                        icon="cloud-upload"
-                        color={theme.primary}
-                        showChevron={true}
-                        onPress={handleExportData}
-                    />
+                    <View style={[styles.sectionCard, { backgroundColor: theme.card, borderColor: theme.border }]}>
+                        <SettingItem
+                            title={t('settings.items.exportBackup')}
+                            icon="cloud-upload"
+                            color={theme.primary}
+                            showChevron={true}
+                            onPress={handleExportData}
+                        />
 
-                    <SettingItem
-                        title={t('settings.items.importBackup') || "Import Backup"}
-                        icon="cloud-download"
-                        color={theme.primary}
-                        showChevron={true}
-                        onPress={handleImportData}
-                    />
+                        <View style={[styles.itemSeparator, { backgroundColor: theme.border }]} />
 
-                    <SettingItem
-                        title={t('settings.items.clearData')}
-                        icon="trash"
-                        isDestructive={true}
-                        onPress={handleClearData}
-                    />
+                        <SettingItem
+                            title={t('settings.items.importBackup') || "Import Backup"}
+                            icon="cloud-download"
+                            color={theme.primary}
+                            showChevron={true}
+                            onPress={handleImportData}
+                        />
+
+                        <View style={[styles.itemSeparator, { backgroundColor: theme.border }]} />
+
+                        <SettingItem
+                            title={t('settings.items.clearData')}
+                            icon="trash"
+                            isDestructive={true}
+                            onPress={handleClearData}
+                        />
+                    </View>
                 </Animated.View>
 
                 {/* About Section */}
@@ -556,21 +583,92 @@ const styles = StyleSheet.create({
         letterSpacing: 1,
         opacity: 0.8,
     },
-    settingItem: {
-        borderRadius: 16,
+    sectionCard: {
+        borderRadius: 24,
         borderWidth: 1,
-        marginBottom: 12,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.05,
-        shadowRadius: 8,
-        elevation: 2,
+        overflow: 'hidden',
+    },
+    settingItem: {
+        borderRadius: 0,
+        borderWidth: 0,
+    },
+    itemSeparator: {
+        height: 1,
+        marginHorizontal: 20,
+        opacity: 0.5,
     },
     settingItemContent: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        padding: 20,
+        paddingVertical: 16,
+        paddingHorizontal: 20,
+    },
+    themeCard: {
+        borderRadius: 24,
+        borderWidth: 1,
+        padding: 16,
+    },
+    themeSelectorGrid: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        gap: 12,
+        justifyContent: 'center',
+    },
+    themeOptionCompact: {
+        width: (Dimensions.get('window').width - 48 - 32 - 24) / 3, // ScreenWidth - OuterPadding - InnerPadding - Gaps
+        alignItems: 'center',
+        marginBottom: 8,
+        padding: 4,
+        borderWidth: 2,
+        borderRadius: 16,
+    },
+    themeColorBubble: {
+        width: 44,
+        height: 44,
+        borderRadius: 22,
+        borderWidth: 2,
+        justifyContent: 'center',
+        alignItems: 'center',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
+        elevation: 2,
+    },
+    colorDot: {
+        width: 20,
+        height: 20,
+        borderRadius: 10,
+    },
+    smallActiveBadge: {
+        position: 'absolute',
+        top: -4,
+        right: -4,
+        width: 14,
+        height: 14,
+        borderRadius: 7,
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderWidth: 1.5,
+        borderColor: '#FFF',
+    },
+    aboutSection: {
+        alignItems: 'center',
+        marginTop: 16,
+        marginBottom: 24,
+        padding: 24,
+        borderRadius: 24,
+    },
+    aboutIconContainer: {
+        width: 64,
+        height: 64,
+        borderRadius: 20,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    bottomSpacing: {
+        height: 20,
     },
     settingIconContainer: {
         flexDirection: 'row',
@@ -586,24 +684,6 @@ const styles = StyleSheet.create({
     },
     arrowPlaceholder: {
         width: 20,
-    },
-    aboutSection: {
-        alignItems: 'center',
-        marginTop: 32,
-        marginBottom: 40,
-        padding: 24,
-        borderRadius: 24,
-
-    },
-    aboutIconContainer: {
-        width: 80,
-        height: 80,
-        borderRadius: 24,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    bottomSpacing: {
-        height: 40,
     },
     modalOverlay: {
         flex: 1,
@@ -632,36 +712,5 @@ const styles = StyleSheet.create({
         marginTop: 16,
         alignItems: 'center',
         paddingVertical: 12
-    },
-    themeSelectorContainer: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        marginBottom: 12,
-        gap: 8,
-    },
-    themeOption: {
-        flex: 1,
-        height: 80,
-        borderRadius: 16,
-        borderWidth: 2,
-        padding: 8,
-        justifyContent: 'flex-end',
-        alignItems: 'center',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 4,
-        elevation: 3,
-    },
-    activeThemeBadge: {
-        position: 'absolute',
-        top: 8,
-        right: 8,
-        width: 20,
-        height: 20,
-        borderRadius: 10,
-        backgroundColor: '#10B981',
-        justifyContent: 'center',
-        alignItems: 'center',
     }
 });

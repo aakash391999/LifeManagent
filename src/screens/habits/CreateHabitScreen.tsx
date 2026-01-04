@@ -75,10 +75,10 @@ export const CreateHabitScreen = ({ navigation }: any) => {
 
     return (
         <ScreenWrapper style={styles.container}>
-            <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
+            <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor="transparent" translucent />
 
             <LinearGradient
-                colors={['#4F46E5', '#7C3AED']}
+                colors={[theme.primary, theme.primaryLight || theme.primary]}
                 style={styles.headerGradient}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
@@ -107,11 +107,11 @@ export const CreateHabitScreen = ({ navigation }: any) => {
                                 {t('habits.nameLabel').toUpperCase()}
                             </Typography>
                             <TextInput
-                                style={[styles.input, { color: isDark ? '#F1F5F9' : '#0F172A', backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.02)' }]}
+                                style={[styles.input, { color: theme.text, backgroundColor: theme.card }]}
                                 value={name}
                                 onChangeText={setName}
                                 placeholder={t('habits.placeholder')}
-                                placeholderTextColor={isDark ? 'rgba(148,163,184,0.4)' : 'rgba(100,116,139,0.4)'}
+                                placeholderTextColor={theme.textSecondary + '60'}
                                 autoFocus
                             />
                         </GlassCard>
@@ -189,7 +189,6 @@ export const CreateHabitScreen = ({ navigation }: any) => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#F8FAFC',
     },
     headerGradient: {
         height: 120,

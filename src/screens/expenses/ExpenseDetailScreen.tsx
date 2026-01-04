@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 
 export const ExpenseDetailScreen = ({ route, navigation }: any) => {
     const { expense } = route.params;
-    const { theme } = useTheme();
+    const { theme, isDark } = useTheme();
     const { t } = useTranslation();
 
     // Animation refs
@@ -55,7 +55,7 @@ export const ExpenseDetailScreen = ({ route, navigation }: any) => {
 
     return (
         <ScreenWrapper>
-            <StatusBar barStyle="light-content" backgroundColor={theme.primary} />
+            <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor="transparent" translucent />
 
             {/* Header Gradient Background */}
             <LinearGradient

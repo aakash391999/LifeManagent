@@ -16,12 +16,12 @@ const StudyNavigator = () => {
             <Stack.Screen
                 name="SubjectsList"
                 component={SubjectsListScreen}
-                options={{ title: 'Subjects', headerLargeTitle: true }}
+                options={{ title: 'Subjects', headerLargeTitle: false, headerShown: false }}
             />
             <Stack.Screen
                 name="SubjectDetail"
                 component={SubjectDetailScreen}
-                options={{ title: 'Subject Details' }}
+                options={{ title: 'Subject Details', headerShown: false }}
             />
             <Stack.Screen
                 name="AddAssignment"

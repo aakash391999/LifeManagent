@@ -28,6 +28,67 @@ const { width, height } = Dimensions.get('window');
 const HEADER_HEIGHT = height * 0.35;
 const EXPENSE_ITEM_HEIGHT = 100;
 
+const ExpenseItem = ({ item, index, navigation, categories, theme, isDark, t }: any) => {
+    const categoryColor = item.category_color || categories.find((c: any) => item.category_name?.toLowerCase().includes(c.id))?.color || theme.primary;
+    const entryAnim = useRef(new Animated.Value(0)).current;
+
+    useEffect(() => {
+        Animated.spring(entryAnim, {
+            toValue: 1,
+            delay: index * 40,
+            useNativeDriver: true,
+            tension: 50,
+            friction: 8
+        }).start();
+    }, []);
+
+    return (
+        <Animated.View style={{ opacity: entryAnim, transform: [{ translateY: entryAnim.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) }] }}>
+            <TouchableOpacity
+                activeOpacity={0.8}
+                style={styles.itemTouchable}
+                onPress={() => { Haptics.selectionAsync(); navigation.navigate('ExpenseDetail', { expense: item }); }}
+            >
+                <GlassCard intensity={isDark ? 10 : 30} style={[styles.itemCard, { borderLeftColor: categoryColor }]}>
+                    <View style={styles.itemIconBox}>
+                        <LinearGradient colors={[categoryColor, `${categoryColor}DD`]} style={styles.itemIconGradient}>
+                            <Ionicons name={(categories.find((c: any) => item.category_name?.toLowerCase().includes(c.id))?.icon || 'receipt-outline') as any} size={20} color="#FFFFFF" />
+                        </LinearGradient>
+                    </View>
+
+                    <View style={styles.itemInfo}>
+                        <View style={styles.itemTopRow}>
+                            <Typography weight="700" size="m" color={theme.text} numberOfLines={1} style={styles.itemTitle}>
+                                {item.note || item.category_name || t('expenses.expense')}
+                            </Typography>
+                            <Typography weight="800" size="l" color={theme.error}>
+                                -${item.amount.toFixed(0)}
+                            </Typography>
+                        </View>
+
+                        <View style={styles.itemMeta}>
+                            <View style={styles.itemDate}>
+                                <Ionicons name="calendar-outline" size={12} color={theme.textSecondary} />
+                                <Typography size="xs" color={theme.textSecondary} style={{ marginLeft: 4 }}>
+                                    {item.date}
+                                </Typography>
+                            </View>
+                            {item.category_name && (
+                                <View style={[styles.itemBadge, { backgroundColor: categoryColor + '15' }]}>
+                                    <Typography size="xs" weight="800" style={{ color: categoryColor }}>
+                                        {item.category_name}
+                                    </Typography>
+                                </View>
+                            )}
+                        </View>
+                    </View>
+                    <Ionicons name="chevron-forward" size={18} color={isDark ? '#475569' : '#CBD5E1'} />
+                </GlassCard>
+            </TouchableOpacity>
+        </Animated.View>
+    );
+};
+
 export const ExpenseListScreen = ({ navigation }: any) => {
     const { theme, isDark } = useTheme();
     const { t } = useTranslation();
@@ -49,8 +110,8 @@ export const ExpenseListScreen = ({ navigation }: any) => {
     });
 
     const categories = [
-        { id: 'all', name: t('expenses.categories.all'), icon: 'apps-outline', color: '#4F46E5' },
-        { id: 'food', name: t('expenses.categories.food'), icon: 'restaurant-outline', color: '#EF4444' },
+        { id: 'all', name: t('expenses.categories.all'), icon: 'apps-outline', color: theme.primary },
+        { id: 'food', name: t('expenses.categories.food'), icon: 'restaurant-outline', color: theme.error },
         { id: 'shopping', name: t('expenses.categories.shopping'), icon: 'cart-outline', color: '#8B5CF6' },
         { id: 'transport', name: t('expenses.categories.transport'), icon: 'car-outline', color: '#3B82F6' },
         { id: 'entertainment', name: t('expenses.categories.entertainment'), icon: 'game-controller-outline', color: '#10B981' },
@@ -103,66 +164,17 @@ export const ExpenseListScreen = ({ navigation }: any) => {
         avg: filteredExpenses.length > 0 ? filteredExpenses.reduce((sum, e) => sum + e.amount, 0) / filteredExpenses.length : 0
     };
 
-    const renderExpenseItem = ({ item, index }: { item: Expense; index: number }) => {
-        const categoryColor = item.category_color || categories.find(c => item.category_name?.toLowerCase().includes(c.id))?.color || theme.primary;
-        const entryAnim = useRef(new Animated.Value(0)).current;
-
-        useEffect(() => {
-            Animated.spring(entryAnim, {
-                toValue: 1,
-                delay: index * 40,
-                useNativeDriver: true,
-                tension: 50,
-                friction: 8
-            }).start();
-        }, []);
-
-        return (
-            <Animated.View style={{ opacity: entryAnim, transform: [{ translateY: entryAnim.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) }] }}>
-                <TouchableOpacity
-                    activeOpacity={0.8}
-                    style={styles.itemTouchable}
-                    onPress={() => { Haptics.selectionAsync(); navigation.navigate('ExpenseDetail', { expense: item }); }}
-                >
-                    <GlassCard intensity={isDark ? 10 : 30} style={[styles.itemCard, { borderLeftColor: categoryColor }]}>
-                        <View style={styles.itemIconBox}>
-                            <LinearGradient colors={[categoryColor, `${categoryColor}DD`]} style={styles.itemIconGradient}>
-                                <Ionicons name={(categories.find(c => item.category_name?.toLowerCase().includes(c.id))?.icon || 'receipt-outline') as any} size={20} color="#FFFFFF" />
-                            </LinearGradient>
-                        </View>
-
-                        <View style={styles.itemInfo}>
-                            <View style={styles.itemTopRow}>
-                                <Typography weight="700" size="m" color={isDark ? '#F1F5F9' : '#0F172A'} numberOfLines={1} style={styles.itemTitle}>
-                                    {item.note || item.category_name || t('expenses.expense')}
-                                </Typography>
-                                <Typography weight="800" size="l" color="#EF4444">
-                                    -${item.amount.toFixed(0)}
-                                </Typography>
-                            </View>
-
-                            <View style={styles.itemMeta}>
-                                <View style={styles.itemDate}>
-                                    <Ionicons name="calendar-outline" size={12} color={isDark ? '#94A3B8' : '#64748B'} />
-                                    <Typography size="xs" color={isDark ? '#94A3B8' : '#64748B'} style={{ marginLeft: 4 }}>
-                                        {item.date}
-                                    </Typography>
-                                </View>
-                                {item.category_name && (
-                                    <View style={[styles.itemBadge, { backgroundColor: categoryColor + '15' }]}>
-                                        <Typography size="xs" weight="800" style={{ color: categoryColor }}>
-                                            {item.category_name}
-                                        </Typography>
-                                    </View>
-                                )}
-                            </View>
-                        </View>
-                        <Ionicons name="chevron-forward" size={18} color={isDark ? '#475569' : '#CBD5E1'} />
-                    </GlassCard>
-                </TouchableOpacity>
-            </Animated.View>
-        );
-    };
+    const renderExpenseItem = ({ item, index }: { item: Expense; index: number }) => (
+        <ExpenseItem
+            item={item}
+            index={index}
+            navigation={navigation}
+            categories={categories}
+            theme={theme}
+            isDark={isDark}
+            t={t}
+        />
+    );
 
     return (
         <ScreenWrapper style={styles.container}>
@@ -179,7 +191,7 @@ export const ExpenseListScreen = ({ navigation }: any) => {
                 ]}
             >
                 <LinearGradient
-                    colors={['#4F46E5', '#7C3AED', '#A78BFA']}
+                    colors={[theme.primary, theme.primaryLight || theme.primary]}
                     style={styles.headerGradient}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
@@ -307,7 +319,7 @@ export const ExpenseListScreen = ({ navigation }: any) => {
                         </ScrollView>
 
                         <View style={styles.actionRow}>
-                            <Typography weight="800" size="xl" color={isDark ? '#F1F5F9' : '#0F172A'}>
+                            <Typography weight="800" size="xl" color={theme.text}>
                                 {t('expenses.recent')}
                             </Typography>
                             <TouchableOpacity
@@ -329,10 +341,10 @@ export const ExpenseListScreen = ({ navigation }: any) => {
                         <View style={styles.emptyIconBox}>
                             <Ionicons name="receipt-outline" size={48} color="#4F46E5" />
                         </View>
-                        <Typography weight="800" size="xl" color={isDark ? '#F1F5F9' : '#0F172A'} style={{ marginTop: 24 }}>
+                        <Typography weight="800" size="xl" color={theme.text} style={{ marginTop: 24 }}>
                             {t('expenses.empty.title')}
                         </Typography>
-                        <Typography weight="500" size="m" color={isDark ? '#94A3B8' : '#64748B'} align="center" style={{ marginTop: 12, paddingHorizontal: 40 }}>
+                        <Typography weight="500" size="m" color={theme.textSecondary} align="center" style={{ marginTop: 12, paddingHorizontal: 40 }}>
                             {t('expenses.empty.subtitle')}
                         </Typography>
                         <TouchableOpacity
@@ -353,7 +365,6 @@ export const ExpenseListScreen = ({ navigation }: any) => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#F8FAFC',
     },
     headerBackground: {
         position: 'absolute',
