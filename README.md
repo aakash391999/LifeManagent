@@ -1,11 +1,11 @@
-# ExploreExpo - Premium Life Management System 🚀
+# Vitreos - Premium Life Management System 🚀
 
 [![Expo](https://img.shields.io/badge/Expo-54.0-blue.svg?style=flat-square&logo=expo&logoColor=white)](https://expo.dev)
 [![React Native](https://img.shields.io/badge/React_Native-0.81-61DAFB.svg?style=flat-square&logo=react&logoColor=black)](https://reactnative.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6.svg?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 
-**ExploreExpo** is a state-of-the-art, all-in-one productivity and lifestyle management application built with Expo and React Native. Designed with a high-end **Glassmorphism UI**, it offers a seamless and aesthetically pleasing experience for managing your daily life.
+**Vitreos** is a state-of-the-art, all-in-one productivity and lifestyle management application built with Expo and React Native. Designed with a high-end **Glassmorphism UI**, it offers a seamless and aesthetically pleasing experience for managing your daily life.
 
 ---
 
@@ -86,7 +86,7 @@ graph TD
 ## �🔍 Feature Deep Dive
 
 ### 🧪 Smart Glassmorphism UI
-Unlike standard apps, ExploreExpo uses a custom-built `GlassCard` system. It dynamically calculates background blur based on the underlying theme, ensuring that even in "light" themes like *Rose*, the UI remains legible and visually "deep."
+Unlike standard apps, Vitreos uses a custom-built `GlassCard` system. It dynamically calculates background blur based on the underlying theme, ensuring that even in "light" themes like *Rose*, the UI remains legible and visually "deep."
 
 ### 💊 Intelligent Medication Logic
 The app doesn't just remind you to take meds; it keeps a chronological intake history. It handles complex schedules (Daily, Weekly, Specific Days) and ensures you stay on top of your health protocols with zero friction.
@@ -106,7 +106,7 @@ Your data never touches a cloud server. By using a locally hosted **SQLite** dat
 
 ---
 
-## 🚀 Why Choose ExploreExpo?
+## 🚀 Why Choose Vitreos?
 
 1. **Aesthetic Excellence**: A UI designed to be "wowed" at first sight, inspired by modern glass-based design systems.
 2. **Offline-Ready**: No internet connection required for core features.

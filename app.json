@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "ExploreExpo",
-    "slug": "ExploreExpo",
+    "name": "Vitreos",
+    "slug": "vitreos",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/appIcon.png",
@@ -14,14 +14,14 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.exploreexpo.lifemanager",
+      "bundleIdentifier": "com.vitreos.lifemanager",
       "infoPlist": {
         "NSFaceIDUsageDescription": "Allow FaceID to unlock your secure dashboard",
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "com.exploreexpo.lifemanager",
+      "package": "com.vitreos.lifemanager",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
