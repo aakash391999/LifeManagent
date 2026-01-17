@@ -42,47 +42,66 @@ const ExpenseItem = ({ item, index, navigation, categories, theme, isDark, t }: 
         }).start();
     }, []);
 
+    const categoryIcon = categories.find((c: any) =>
+        item.category_name?.toLowerCase().includes(c.id) ||
+        item.note?.toLowerCase().includes(c.id)
+    )?.icon || 'receipt-outline';
+
     return (
-        <Animated.View style={{ opacity: entryAnim, transform: [{ translateY: entryAnim.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) }] }}>
+        <Animated.View style={{
+            opacity: entryAnim,
+            transform: [{ scale: entryAnim.interpolate({ inputRange: [0, 1], outputRange: [0.95, 1] }) }, { translateY: entryAnim.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) }]
+        }}>
             <TouchableOpacity
-                activeOpacity={0.8}
+                activeOpacity={0.9}
                 style={styles.itemTouchable}
-                onPress={() => { Haptics.selectionAsync(); navigation.navigate('ExpenseDetail', { expense: item }); }}
+                onPress={() => {
+                    Haptics.selectionAsync();
+                    navigation.navigate('ExpenseDetail', { expense: item });
+                }}
             >
-                <GlassCard intensity={isDark ? 10 : 30} style={[styles.itemCard, { borderLeftColor: categoryColor }]}>
-                    <View style={styles.itemIconBox}>
-                        <LinearGradient colors={[categoryColor, `${categoryColor}DD`]} style={styles.itemIconGradient}>
-                            <Ionicons name={(categories.find((c: any) => item.category_name?.toLowerCase().includes(c.id))?.icon || 'receipt-outline') as any} size={20} color="#FFFFFF" />
-                        </LinearGradient>
-                    </View>
-
-                    <View style={styles.itemInfo}>
-                        <View style={styles.itemTopRow}>
-                            <Typography weight="700" size="m" color={theme.text} numberOfLines={1} style={styles.itemTitle}>
-                                {item.note || item.category_name || t('expenses.expense')}
-                            </Typography>
-                            <Typography weight="800" size="l" color={theme.error}>
-                                -${item.amount.toFixed(0)}
-                            </Typography>
-                        </View>
-
-                        <View style={styles.itemMeta}>
-                            <View style={styles.itemDate}>
-                                <Ionicons name="calendar-outline" size={12} color={theme.textSecondary} />
-                                <Typography size="xs" color={theme.textSecondary} style={{ marginLeft: 4 }}>
-                                    {item.date}
-                                </Typography>
+                <GlassCard intensity={isDark ? 8 : 15} style={styles.itemCard}>
+                    <View style={styles.itemCardInner}>
+                        <View style={styles.itemLeftContent}>
+                            <View style={[styles.iconContainer, { backgroundColor: categoryColor + '15' }]}>
+                                <LinearGradient
+                                    colors={[categoryColor, categoryColor + 'CC']}
+                                    style={styles.iconCircle}
+                                    start={{ x: 0, y: 0 }}
+                                    end={{ x: 1, y: 1 }}
+                                >
+                                    <Ionicons name={categoryIcon as any} size={22} color="#FFFFFF" />
+                                </LinearGradient>
                             </View>
-                            {item.category_name && (
-                                <View style={[styles.itemBadge, { backgroundColor: categoryColor + '15' }]}>
-                                    <Typography size="xs" weight="800" style={{ color: categoryColor }}>
-                                        {item.category_name}
+
+                            <View style={styles.itemMainInfo}>
+                                <Typography weight="700" size="m" color={theme.text} numberOfLines={1}>
+                                    {item.note || item.category_name || t('expenses.expense')}
+                                </Typography>
+                                <View style={styles.itemSubInfo}>
+                                    <Typography size="xs" color={theme.textSecondary} weight="600">
+                                        {item.date}
+                                    </Typography>
+                                    <View style={[styles.bullet, { backgroundColor: theme.textSecondary + '40' }]} />
+                                    <Typography size="xs" color={categoryColor} weight="800">
+                                        {(item.category_name || 'General').toUpperCase()}
                                     </Typography>
                                 </View>
-                            )}
+                            </View>
+                        </View>
+
+                        <View style={styles.itemRightContent}>
+                            <Typography weight="800" size="l" color={theme.text} style={styles.amountText}>
+                                -${item.amount.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
+                            </Typography>
+                            <View style={[styles.chevronBox, { backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)' }]}>
+                                <Ionicons name="chevron-forward" size={14} color={theme.textSecondary} />
+                            </View>
                         </View>
                     </View>
-                    <Ionicons name="chevron-forward" size={18} color={isDark ? '#475569' : '#CBD5E1'} />
+
+                    {/* Decorative side bar */}
+                    <View style={[styles.categoryBar, { backgroundColor: categoryColor }]} />
                 </GlassCard>
             </TouchableOpacity>
         </Animated.View>
@@ -514,51 +533,84 @@ const styles = StyleSheet.create({
         paddingVertical: 10,
     },
     itemTouchable: {
-        marginBottom: 12,
+        marginBottom: 16,
+        paddingHorizontal: 4,
     },
     itemCard: {
+        borderRadius: 24,
+        overflow: 'hidden',
+        position: 'relative',
+    },
+    itemCardInner: {
         flexDirection: 'row',
         alignItems: 'center',
+        justifyContent: 'space-between',
         padding: 16,
-        borderRadius: 24,
-        borderLeftWidth: 6,
+        paddingLeft: 20,
     },
-    itemIconBox: {
+    itemLeftContent: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        flex: 1,
+    },
+    iconContainer: {
+        width: 52,
+        height: 52,
+        borderRadius: 18,
+        justifyContent: 'center',
+        alignItems: 'center',
         marginRight: 16,
     },
-    itemIconGradient: {
-        width: 44,
-        height: 44,
-        borderRadius: 14,
+    iconCircle: {
+        width: 42,
+        height: 42,
+        borderRadius: 15,
+        justifyContent: 'center',
+        alignItems: 'center',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
+        elevation: 2,
+    },
+    itemMainInfo: {
+        flex: 1,
+        justifyContent: 'center',
+    },
+    itemSubInfo: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginTop: 4,
+    },
+    bullet: {
+        width: 4,
+        height: 4,
+        borderRadius: 2,
+        marginHorizontal: 8,
+    },
+    itemRightContent: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    amountText: {
+        marginRight: 12,
+        letterSpacing: -0.5,
+    },
+    chevronBox: {
+        width: 28,
+        height: 28,
+        borderRadius: 10,
         justifyContent: 'center',
         alignItems: 'center',
     },
-    itemInfo: {
-        flex: 1,
-    },
-    itemTopRow: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        marginBottom: 6,
-    },
-    itemTitle: {
-        flex: 1,
-        marginRight: 8,
-    },
-    itemMeta: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 12,
-    },
-    itemDate: {
-        flexDirection: 'row',
-        alignItems: 'center',
-    },
-    itemBadge: {
-        paddingHorizontal: 8,
-        paddingVertical: 2,
-        borderRadius: 6,
+    categoryBar: {
+        position: 'absolute',
+        top: '25%',
+        left: 0,
+        width: 4,
+        height: '50%',
+        borderTopRightRadius: 4,
+        borderBottomRightRadius: 4,
     },
     emptyState: {
         flex: 1,

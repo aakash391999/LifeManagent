@@ -7,7 +7,7 @@ import { Icon } from '../../components/ui/Icon';
 import { GlassCard } from '../../components/ui/GlassCard';
 import { PremiumButton } from '../../components/ui/PremiumButton';
 import { useTheme } from '../../context/ThemeContext';
-import { createTask, getCategories, Category } from '../../services/taskService';
+import { createTask, updateTask, getCategories, Category } from '../../services/taskService';
 import { SelectPicker } from '../../components/ui/SelectPicker';
 import { DatePickerModal } from '../../components/ui/DatePickerModal';
 import { MultiSelectPicker } from '../../components/ui/MultiSelectPicker';
@@ -15,17 +15,21 @@ import { useTags } from '../../context/TagContext';
 import { useTranslation } from 'react-i18next';
 import { SPACING, BORDER_RADIUS } from '../../constants/theme';
 
-export const AddTaskScreen = ({ navigation }: any) => {
+export const AddTaskScreen = ({ navigation, route }: any) => {
     const { theme, isDark } = useTheme();
     const { t } = useTranslation();
-    const [title, setTitle] = useState('');
-    const [description, setDescription] = useState('');
-    const [priority, setPriority] = useState<'Low' | 'Medium' | 'High'>('Medium');
-    const [dueDate, setDueDate] = useState(new Date().toISOString().split('T')[0]);
+
+    const { task } = route.params || {};
+    const isEditing = !!task;
+
+    const [title, setTitle] = useState(task?.title || '');
+    const [description, setDescription] = useState(task?.description || '');
+    const [priority, setPriority] = useState<'Low' | 'Medium' | 'High'>(task?.priority || 'Medium');
+    const [dueDate, setDueDate] = useState(task?.due_date || new Date().toISOString().split('T')[0]);
     const [categories, setCategories] = useState<Category[]>([]);
-    const [selectedCategoryId, setSelectedCategoryId] = useState<number | undefined>(undefined);
+    const [selectedCategoryId, setSelectedCategoryId] = useState<number | undefined>(task?.category_id);
     const { tags } = useTags();
-    const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
+    const [selectedTagIds, setSelectedTagIds] = useState<string[]>(task?.tags || []);
     const [showTagPicker, setShowTagPicker] = useState(false);
 
     // UI States for Modals
@@ -49,14 +53,20 @@ export const AddTaskScreen = ({ navigation }: any) => {
             return;
         }
         try {
-            await createTask({
+            const taskData = {
                 title: title.trim(),
                 description: description.trim(),
                 priority,
                 due_date: dueDate,
                 category_id: selectedCategoryId,
                 tags: selectedTagIds
-            });
+            };
+
+            if (isEditing) {
+                await updateTask(task.id, taskData);
+            } else {
+                await createTask(taskData);
+            }
             navigation.goBack();
         } catch (error) {
             Alert.alert('Error', t('addTask.validation.error'));
@@ -110,7 +120,7 @@ export const AddTaskScreen = ({ navigation }: any) => {
                     <TouchableOpacity onPress={() => navigation.goBack()} style={styles.headerButton}>
                         <Icon name="close" size={24} color="#FFFFFF" />
                     </TouchableOpacity>
-                    <Typography weight="800" size="xl" color="#FFFFFF">{t('addTask.title')}</Typography>
+                    <Typography weight="800" size="xl" color="#FFFFFF">{isEditing ? t('addTask.editTitle', { defaultValue: 'Edit Task' }) : t('addTask.title')}</Typography>
                     <View style={{ width: 44 }} />
                 </View>
             </LinearGradient>

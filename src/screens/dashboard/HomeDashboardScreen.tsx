@@ -14,6 +14,7 @@ import { getExpenses } from '../../services/expenseService';
 import { getUserStats } from '../../services/gamificationService';
 import { useFocusEffect } from '@react-navigation/native';
 import { SPACING } from '../../constants/theme';
+import { GlassCard } from '../../components/ui/GlassCard';
 
 const { width, height } = Dimensions.get('window');
 const STAT_CARD_WIDTH = (width - SPACING.l * 2 - 20) / 3;
@@ -118,19 +119,19 @@ export const HomeDashboardScreen = ({ navigation }: any) => {
                 toValue: 1,
                 duration: 1000,
                 easing: Easing.out(Easing.cubic),
-                useNativeDriver: true,
+                useNativeDriver: false,
             }),
             Animated.timing(slideAnim, {
                 toValue: 0,
                 duration: 800,
                 easing: Easing.out(Easing.back(1.2)),
-                useNativeDriver: true,
+                useNativeDriver: false,
             }),
             Animated.timing(scaleAnim, {
                 toValue: 1,
                 duration: 900,
                 easing: Easing.out(Easing.elastic(1)),
-                useNativeDriver: true,
+                useNativeDriver: false,
             }),
         ]).start();
     }, []);
@@ -198,26 +199,16 @@ export const HomeDashboardScreen = ({ navigation }: any) => {
 
     const renderStatItem = (item: any, index: number) => {
         const animationDelay = index * 100;
-        const itemSlideAnim = useRef(new Animated.Value(50)).current;
-        const itemFadeAnim = useRef(new Animated.Value(0)).current;
+        const entryAnim = useRef(new Animated.Value(0)).current;
 
         useEffect(() => {
-            Animated.sequence([
-                Animated.delay(animationDelay),
-                Animated.parallel([
-                    Animated.timing(itemSlideAnim, {
-                        toValue: 0,
-                        duration: 600,
-                        easing: Easing.out(Easing.back(1)),
-                        useNativeDriver: true,
-                    }),
-                    Animated.timing(itemFadeAnim, {
-                        toValue: 1,
-                        duration: 500,
-                        useNativeDriver: true,
-                    }),
-                ]),
-            ]).start();
+            Animated.spring(entryAnim, {
+                toValue: 1,
+                delay: animationDelay,
+                useNativeDriver: true,
+                friction: 8,
+                tension: 40
+            }).start();
         }, []);
 
         return (
@@ -226,42 +217,44 @@ export const HomeDashboardScreen = ({ navigation }: any) => {
                 style={[
                     styles.statContainer,
                     {
-                        opacity: itemFadeAnim,
-                        transform: [{ translateY: itemSlideAnim }]
+                        opacity: entryAnim,
+                        transform: [
+                            { scale: entryAnim.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) },
+                            { translateY: entryAnim.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) }
+                        ]
                     }
                 ]}
             >
                 <TouchableOpacity activeOpacity={0.9} style={styles.statTouchable}>
-                    <LinearGradient
-                        colors={item.gradient}
-                        style={styles.statCardGradient}
-                        start={{ x: 0, y: 0 }}
-                        end={{ x: 1, y: 1 }}
-                    >
-                        <View style={[styles.statCard, { backgroundColor: theme.card }]}>
-                            <View style={styles.statHeader}>
+                    <GlassCard intensity={isDark ? 8 : 12} style={styles.statCardRefined}>
+                        <View style={styles.statHeaderRefined}>
+                            <View style={[styles.statIconWrapper, { backgroundColor: item.colors[0] + '15' }]}>
                                 <LinearGradient
                                     colors={item.iconGradient}
-                                    style={styles.statIconContainer}
+                                    style={styles.statIconCircleRefined}
                                     start={{ x: 0, y: 0 }}
                                     end={{ x: 1, y: 1 }}
                                 >
-                                    <Icon name={item.icon as any} size={20} color="#FFFFFF" />
+                                    <Icon name={item.icon as any} size={18} color="#FFFFFF" />
                                 </LinearGradient>
-                                <View style={styles.statIndicator}>
-                                    <Icon name="trending-up" size={12} color={item.colors[0]} />
-                                </View>
                             </View>
-                            <View style={styles.statContent}>
-                                <Typography weight="800" size="xxl" color={theme.text} style={styles.statValue}>
-                                    {item.value}
-                                </Typography>
-                                <Typography weight="600" size="xs" color={theme.textSecondary} numberOfLines={1} style={styles.statLabel}>
-                                    {item.label}
-                                </Typography>
+                            <View style={[styles.statBadgeSmall, { backgroundColor: item.colors[0] + '10' }]}>
+                                <Icon name="trending-up" size={10} color={item.colors[0]} />
                             </View>
                         </View>
-                    </LinearGradient>
+
+                        <View style={styles.statContentRefined}>
+                            <Typography weight="800" size="xl" color={theme.text} style={styles.statValueRefined}>
+                                {item.value}
+                            </Typography>
+                            <Typography weight="700" size="xs" color={theme.textSecondary} numberOfLines={1} style={styles.statLabelRefined}>
+                                {item.label.toUpperCase()}
+                            </Typography>
+                        </View>
+
+                        {/* Interactive underline accent */}
+                        <View style={[styles.statAccentLine, { backgroundColor: item.colors[0] }]} />
+                    </GlassCard>
                 </TouchableOpacity>
             </Animated.View>
         );
@@ -269,33 +262,16 @@ export const HomeDashboardScreen = ({ navigation }: any) => {
 
     const renderModuleItem = (item: any, index: number) => {
         const animationDelay = 300 + (index % 2) * 100;
-        const itemSlideAnim = useRef(new Animated.Value(30)).current;
-        const itemFadeAnim = useRef(new Animated.Value(0)).current;
-        const scaleValue = useRef(new Animated.Value(0.9)).current;
+        const entryAnim = useRef(new Animated.Value(0)).current;
 
         useEffect(() => {
-            Animated.sequence([
-                Animated.delay(animationDelay),
-                Animated.parallel([
-                    Animated.timing(itemSlideAnim, {
-                        toValue: 0,
-                        duration: 600,
-                        easing: Easing.out(Easing.cubic),
-                        useNativeDriver: true,
-                    }),
-                    Animated.timing(itemFadeAnim, {
-                        toValue: 1,
-                        duration: 500,
-                        useNativeDriver: true,
-                    }),
-                    Animated.timing(scaleValue, {
-                        toValue: 1,
-                        duration: 500,
-                        easing: Easing.out(Easing.back(1)),
-                        useNativeDriver: true,
-                    }),
-                ]),
-            ]).start();
+            Animated.spring(entryAnim, {
+                toValue: 1,
+                delay: animationDelay,
+                useNativeDriver: true,
+                friction: 8,
+                tension: 40
+            }).start();
         }, []);
 
         return (
@@ -304,39 +280,49 @@ export const HomeDashboardScreen = ({ navigation }: any) => {
                 style={[
                     styles.moduleCardContainer,
                     {
-                        opacity: itemFadeAnim,
-                        transform: [{ translateY: itemSlideAnim }, { scale: scaleValue }]
+                        opacity: entryAnim,
+                        transform: [
+                            { scale: entryAnim.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) },
+                            { translateY: entryAnim.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) }
+                        ]
                     }
                 ]}
             >
                 <TouchableOpacity
                     onPress={() => navigation.navigate(item.screen, item.route)}
-                    activeOpacity={0.85}
+                    activeOpacity={0.9}
                     style={styles.moduleTouchable}
                 >
-                    <LinearGradient
-                        colors={[theme.card, theme.card]}
-                        style={styles.moduleCard}
-                        start={{ x: 0, y: 0 }}
-                        end={{ x: 1, y: 1 }}
-                    >
-                        <LinearGradient
-                            colors={item.colors}
-                            style={styles.moduleIconContainer}
-                            start={{ x: 0, y: 0 }}
-                            end={{ x: 1, y: 1 }}
-                        >
-                            <Icon name={item.icon as any} size={26} color="#FFFFFF" />
-                        </LinearGradient>
-                        <View style={styles.moduleTextContainer}>
-                            <Typography weight="700" size="m" color={theme.text} style={styles.moduleTitle}>
-                                {item.title}
-                            </Typography>
+                    <GlassCard intensity={isDark ? 8 : 12} style={styles.moduleCard}>
+                        <View style={styles.moduleCardInner}>
+                            <View style={[styles.moduleIconWrapper, { backgroundColor: item.colors[0] + '20' }]}>
+                                <LinearGradient
+                                    colors={item.colors}
+                                    style={styles.moduleIconCircle}
+                                    start={{ x: 0, y: 0 }}
+                                    end={{ x: 1, y: 1 }}
+                                >
+                                    <Icon name={item.icon as any} size={24} color="#FFFFFF" />
+                                </LinearGradient>
+                            </View>
+
+                            <View style={styles.moduleTextContainer}>
+                                <Typography weight="800" size="m" color={theme.text} style={styles.moduleTitle}>
+                                    {item.title}
+                                </Typography>
+                                <Typography size="xs" color={theme.textSecondary} weight="600" style={{ marginTop: 2 }}>
+                                    {t('dashboard.explore')}
+                                </Typography>
+                            </View>
+
+                            <View style={[styles.moduleIndicator, { backgroundColor: item.colors[0] + '15' }]}>
+                                <Icon name="chevron-forward" size={12} color={item.colors[0]} />
+                            </View>
                         </View>
-                        <View style={styles.moduleArrowContainer}>
-                            <Icon name="arrow-forward-circle" size={24} color={item.colors[0]} />
-                        </View>
-                    </LinearGradient>
+
+                        {/* Interactive accent line */}
+                        <View style={[styles.moduleAccent, { backgroundColor: item.colors[0] }]} />
+                    </GlassCard>
                 </TouchableOpacity>
             </Animated.View>
         );
@@ -369,7 +355,7 @@ export const HomeDashboardScreen = ({ navigation }: any) => {
                 contentContainerStyle={styles.scrollContent}
                 onScroll={Animated.event(
                     [{ nativeEvent: { contentOffset: { y: scrollY } } }],
-                    { useNativeDriver: true }
+                    { useNativeDriver: false }
                 )}
                 scrollEventThrottle={16}
             >
@@ -478,15 +464,13 @@ export const HomeDashboardScreen = ({ navigation }: any) => {
                             const animValue = useRef(new Animated.Value(0)).current;
 
                             useEffect(() => {
-                                Animated.sequence([
-                                    Animated.delay(index * 150),
-                                    Animated.spring(animValue, {
-                                        toValue: 1,
-                                        friction: 8,
-                                        tension: 40,
-                                        useNativeDriver: true,
-                                    }),
-                                ]).start();
+                                Animated.spring(animValue, {
+                                    toValue: 1,
+                                    delay: index * 100,
+                                    friction: 8,
+                                    tension: 30,
+                                    useNativeDriver: true,
+                                }).start();
                             }, []);
 
                             return (
@@ -498,23 +482,17 @@ export const HomeDashboardScreen = ({ navigation }: any) => {
                                     }}
                                 >
                                     <TouchableOpacity
-                                        style={{ ...styles.quickActionCard, backgroundColor: theme.card }}
                                         onPress={() => navigation.navigate(action.screen, action.params)}
-                                        activeOpacity={0.8}
+                                        activeOpacity={0.9}
                                     >
-                                        <LinearGradient
-                                            colors={[action.color + '20', action.color + '10']}
-                                            style={styles.quickActionGradient}
-                                            start={{ x: 0, y: 0 }}
-                                            end={{ x: 1, y: 1 }}
-                                        >
-                                            <View style={[styles.quickActionIconContainer, { backgroundColor: action.color + '30' }]}>
+                                        <GlassCard intensity={isDark ? 6 : 10} style={styles.quickActionGlassCard}>
+                                            <View style={[styles.quickActionIconSurface, { backgroundColor: action.color + '15' }]}>
                                                 <Icon name={action.icon as any} size={24} color={action.color} />
                                             </View>
-                                            <Typography weight="600" size="s" color={theme.text} style={styles.quickActionTitle}>
-                                                {action.title}
+                                            <Typography weight="700" size="xs" color={theme.text} align="center" style={styles.quickActionText}>
+                                                {action.title.toUpperCase()}
                                             </Typography>
-                                        </LinearGradient>
+                                        </GlassCard>
                                     </TouchableOpacity>
                                 </Animated.View>
                             );
@@ -554,15 +532,13 @@ export const HomeDashboardScreen = ({ navigation }: any) => {
                             const animValue = useRef(new Animated.Value(0)).current;
 
                             useEffect(() => {
-                                Animated.sequence([
-                                    Animated.delay(500 + index * 100),
-                                    Animated.spring(animValue, {
-                                        toValue: 1,
-                                        friction: 8,
-                                        tension: 40,
-                                        useNativeDriver: true,
-                                    }),
-                                ]).start();
+                                Animated.spring(animValue, {
+                                    toValue: 1,
+                                    delay: 600 + index * 100,
+                                    friction: 8,
+                                    tension: 30,
+                                    useNativeDriver: true,
+                                }).start();
                             }, []);
 
                             return (
@@ -573,39 +549,40 @@ export const HomeDashboardScreen = ({ navigation }: any) => {
                                         transform: [{
                                             translateX: animValue.interpolate({
                                                 inputRange: [0, 1],
-                                                outputRange: [-50, 0]
+                                                outputRange: [-30, 0]
                                             })
                                         }]
                                     }}
                                 >
                                     <TouchableOpacity
-                                        style={styles.featureRow}
                                         onPress={() => navigation.navigate(item.screen)}
-                                        activeOpacity={0.8}
+                                        activeOpacity={0.9}
                                     >
-                                        <LinearGradient
-                                            colors={[theme.card, theme.card]}
-                                            style={styles.featureCard}
-                                            start={{ x: 0, y: 0 }}
-                                            end={{ x: 1, y: 1 }}
-                                        >
-                                            <LinearGradient
-                                                colors={item.colors}
-                                                style={styles.featureIconContainer}
-                                                start={{ x: 0, y: 0 }}
-                                                end={{ x: 1, y: 1 }}
-                                            >
-                                                <Icon name={item.icon as any} size={20} color="#FFFFFF" />
-                                            </LinearGradient>
-                                            <View style={styles.featureTextContainer}>
-                                                <Typography weight="600" size="m" color={theme.text} style={styles.featureTitle}>
+                                        <GlassCard intensity={isDark ? 5 : 8} style={styles.featureCardRefined}>
+                                            <View style={[styles.featureIconBoxRefined, { backgroundColor: item.colors[0] + '15' }]}>
+                                                <LinearGradient
+                                                    colors={item.colors}
+                                                    style={styles.featureIconCircleRefined}
+                                                    start={{ x: 0, y: 0 }}
+                                                    end={{ x: 1, y: 1 }}
+                                                >
+                                                    <Icon name={item.icon as any} size={18} color="#FFFFFF" />
+                                                </LinearGradient>
+                                            </View>
+
+                                            <View style={styles.featureTextWrapper}>
+                                                <Typography weight="700" size="m" color={theme.text}>
                                                     {item.title}
                                                 </Typography>
+                                                <Typography size="xs" color={theme.textSecondary} weight="500">
+                                                    {t('common.manage')} {item.title.toLowerCase()}
+                                                </Typography>
                                             </View>
-                                            <View style={[styles.featureChevron, { backgroundColor: theme.border }]}>
-                                                <Icon name="chevron-forward" size={18} color={theme.textSecondary} />
+
+                                            <View style={[styles.featureArrowBox, { backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)' }]}>
+                                                <Icon name="chevron-forward" size={14} color={theme.textSecondary} />
                                             </View>
-                                        </LinearGradient>
+                                        </GlassCard>
                                     </TouchableOpacity>
                                 </Animated.View>
                             );
@@ -738,64 +715,73 @@ const styles = StyleSheet.create({
     },
     statContainer: {
         width: STAT_CARD_WIDTH,
-        borderRadius: 20,
+        borderRadius: 24,
         overflow: 'hidden',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.1,
-        shadowRadius: 12,
-        elevation: 5,
     },
     statTouchable: {
         flex: 1,
     },
-    statCardGradient: {
-        borderRadius: 20,
-        padding: 1,
-    },
-    statCard: {
-        borderRadius: 20,
-        padding: 16,
+    statCardRefined: {
+        borderRadius: 24,
         height: 120,
+        overflow: 'hidden',
+        position: 'relative',
     },
-    statHeader: {
+    statHeaderRefined: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        marginBottom: 16,
+        padding: 12,
+        paddingBottom: 4,
     },
-    statIconContainer: {
-        width: 42,
-        height: 42,
+    statIconWrapper: {
+        width: 36,
+        height: 36,
         borderRadius: 12,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    statIconCircleRefined: {
+        width: 30,
+        height: 30,
+        borderRadius: 10,
         justifyContent: 'center',
         alignItems: 'center',
         shadowColor: '#000',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.2,
-        shadowRadius: 6,
-        elevation: 4,
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.05,
+        shadowRadius: 4,
+        elevation: 1,
     },
-    statIndicator: {
-        width: 24,
-        height: 24,
-        borderRadius: 12,
-        backgroundColor: 'rgba(255, 255, 255, 0.9)',
+    statBadgeSmall: {
+        width: 18,
+        height: 18,
+        borderRadius: 9,
         justifyContent: 'center',
         alignItems: 'center',
-        borderWidth: 1,
-        borderColor: 'rgba(0,0,0,0.05)',
     },
-    statContent: {
+    statContentRefined: {
+        paddingHorizontal: 12,
+        paddingBottom: 12,
         flex: 1,
         justifyContent: 'center',
     },
-    statValue: {
-        marginBottom: 4,
-        fontSize: 24,
+    statValueRefined: {
+        fontSize: 22,
+        lineHeight: 28,
+        letterSpacing: -0.5,
     },
-    statLabel: {
-        letterSpacing: 0.5,
+    statLabelRefined: {
+        letterSpacing: 0.8,
+        marginTop: 2,
+    },
+    statAccentLine: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        width: 3,
+        height: '100%',
+        opacity: 0.6,
     },
     section: {
         marginBottom: SPACING.xl,
@@ -806,34 +792,32 @@ const styles = StyleSheet.create({
     quickActionsContainer: {
         paddingRight: SPACING.l,
     },
-    quickActionCard: {
-        width: 110,
-        margin: 6,
-        borderRadius: 18,
-        overflow: 'hidden',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.05,
-        shadowRadius: 8,
-        elevation: 3,
-    },
-    quickActionGradient: {
-        padding: 16,
-        borderRadius: 18,
-        alignItems: 'center',
+    quickActionGlassCard: {
+        width: 100,
         height: 110,
+        margin: 6,
+        borderRadius: 20,
+        padding: 12,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
-    quickActionIconContainer: {
+    quickActionIconSurface: {
         width: 48,
         height: 48,
-        borderRadius: 14,
+        borderRadius: 16,
         justifyContent: 'center',
         alignItems: 'center',
         marginBottom: 12,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.05,
+        shadowRadius: 6,
+
     },
-    quickActionTitle: {
-        textAlign: 'center',
-        lineHeight: 18,
+    quickActionText: {
+        fontSize: 10,
+        letterSpacing: 0.5,
+        lineHeight: 14,
     },
     modulesGrid: {
         flexDirection: 'row',
@@ -845,42 +829,68 @@ const styles = StyleSheet.create({
         marginBottom: 12,
         borderRadius: 24,
         overflow: 'hidden',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.1,
-        shadowRadius: 12,
-        elevation: 5,
     },
     moduleTouchable: {
         flex: 1,
     },
     moduleCard: {
-        padding: 20,
         borderRadius: 24,
-        height: 150,
-        borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.2)',
+        height: 140,
+        overflow: 'hidden',
+        position: 'relative',
     },
-    moduleIconContainer: {
-        width: 52,
-        height: 52,
+    moduleCardInner: {
+        padding: 16,
+        paddingTop: 20,
+        height: '100%',
+    },
+    moduleIconWrapper: {
+        width: 48,
+        height: 48,
         borderRadius: 16,
         justifyContent: 'center',
         alignItems: 'center',
         marginBottom: 16,
+    },
+    moduleIconCircle: {
+        width: 38,
+        height: 38,
+        borderRadius: 12,
+        justifyContent: 'center',
+        alignItems: 'center',
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.2,
-        shadowRadius: 8,
-        elevation: 4,
+        shadowOpacity: 0.08,
+        shadowRadius: 6,
+        elevation: 2,
     },
     moduleTextContainer: {
-        flex: 1,
         justifyContent: 'center',
     },
     moduleTitle: {
         fontSize: 16,
-        lineHeight: 22,
+        lineHeight: 20,
+        letterSpacing: -0.3,
+    },
+    moduleIndicator: {
+        position: 'absolute',
+        top: 16,
+        right: 16,
+        width: 24,
+        height: 24,
+        borderRadius: 12,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    moduleAccent: {
+        position: 'absolute',
+        bottom: 0,
+        left: '10%',
+        width: '30%',
+        height: 3,
+        borderTopLeftRadius: 3,
+        borderTopRightRadius: 3,
+        opacity: 0.6,
     },
     levelWidgetContainer: {
         marginBottom: SPACING.l,
@@ -939,13 +949,13 @@ const styles = StyleSheet.create({
     insightCard: {
         marginHorizontal: 24,
         marginBottom: 20,
-        borderRadius: 20,
+        borderRadius: 24,
         overflow: 'hidden',
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.1,
-        shadowRadius: 10,
-        elevation: 8,
+        shadowOpacity: 0.05,
+        shadowRadius: 12,
+        elevation: 2,
     },
     insightGradient: {
         flexDirection: 'row',
@@ -968,47 +978,41 @@ const styles = StyleSheet.create({
     featuresContainer: {
         marginBottom: SPACING.m,
     },
-    featureRow: {
-        marginBottom: 10,
-        borderRadius: 18,
-        overflow: 'hidden',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.05,
-        shadowRadius: 8,
-        elevation: 3,
-    },
-    featureCard: {
+    featureCardRefined: {
         flexDirection: 'row',
         alignItems: 'center',
-        padding: 16,
-        borderRadius: 18,
-        borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.2)',
+        padding: 12,
+        borderRadius: 24,
+        marginBottom: 12,
+        overflow: 'hidden',
     },
-    featureIconContainer: {
-        width: 44,
-        height: 44,
-        borderRadius: 12,
+    featureIconBoxRefined: {
+        width: 48,
+        height: 48,
+        borderRadius: 16,
         justifyContent: 'center',
         alignItems: 'center',
         marginRight: 16,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.2,
-        shadowRadius: 6,
-        elevation: 4,
     },
-    featureTextContainer: {
+    featureIconCircleRefined: {
+        width: 38,
+        height: 38,
+        borderRadius: 12,
+        justifyContent: 'center',
+        alignItems: 'center',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.08,
+        shadowRadius: 6,
+        elevation: 2,
+    },
+    featureTextWrapper: {
         flex: 1,
     },
-    featureTitle: {
-        fontSize: 16,
-    },
-    featureChevron: {
-        width: 34,
-        height: 34,
-        borderRadius: 17,
+    featureArrowBox: {
+        width: 32,
+        height: 32,
+        borderRadius: 12,
         justifyContent: 'center',
         alignItems: 'center',
     },

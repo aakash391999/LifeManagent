@@ -6,7 +6,11 @@ import {
     TouchableOpacity,
     Alert,
     Dimensions,
-    Animated
+    Animated,
+    Modal,
+    Image,
+    ScrollView,
+    ActivityIndicator
 } from 'react-native';
 import * as Sharing from 'expo-sharing';
 import * as FileSystem from 'expo-file-system';
@@ -20,16 +24,23 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { MaterialCommunityIcons as Icon } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
+import { useAuth } from '../../context/AuthContext';
 
 const { width } = Dimensions.get('window');
 
 export const DocumentListScreen = ({ navigation }: any) => {
     const { theme } = useTheme();
     const { t } = useTranslation();
+    const { setIgnoreBackground } = useAuth();
     const [docs, setDocs] = useState<DocumentFile[]>([]);
     const [isImporting, setIsImporting] = useState(false);
     const [scrollY] = useState(new Animated.Value(0));
     const [selectedDoc, setSelectedDoc] = useState<string | null>(null);
+
+    // Viewer State
+    const [viewDoc, setViewDoc] = useState<DocumentFile | null>(null);
+    const [viewContent, setViewContent] = useState<string | null>(null);
+    const [isLoadingContent, setIsLoadingContent] = useState(false);
 
     const loadData = async () => {
         const data = await getDocuments();
@@ -41,14 +52,13 @@ export const DocumentListScreen = ({ navigation }: any) => {
     const handleImport = async () => {
         try {
             setIsImporting(true);
+            setIgnoreBackground(true);
             Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
 
             const res = await importDocument();
             if (res) {
                 Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
                 loadData();
-
-                // Show success message
                 Alert.alert(
                     t('documents.importSuccess.title'),
                     t('documents.importSuccess.message'),
@@ -63,14 +73,34 @@ export const DocumentListScreen = ({ navigation }: any) => {
             );
         } finally {
             setIsImporting(false);
+            // Delay enabling lock check to avoid race conditions
+            setTimeout(() => setIgnoreBackground(false), 1000);
         }
     };
 
     const handleOpen = async (doc: DocumentFile) => {
-        try {
-            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-            setSelectedDoc(doc.id.toString());
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
 
+        // Check if viewable in-app
+        if (doc.type.includes('image') || doc.type.includes('text')) {
+            setViewDoc(doc);
+            if (doc.type.includes('text')) {
+                setIsLoadingContent(true);
+                try {
+                    const content = await FileSystem.readAsStringAsync(doc.uri);
+                    setViewContent(content);
+                } catch (e) {
+                    setViewContent('Error reading text file.');
+                } finally {
+                    setIsLoadingContent(false);
+                }
+            }
+            return;
+        }
+
+        // Default to sharing/external open
+        try {
+            setSelectedDoc(doc.id.toString());
             if (await Sharing.isAvailableAsync()) {
                 await Sharing.shareAsync(doc.uri);
             } else {
@@ -160,6 +190,61 @@ export const DocumentListScreen = ({ navigation }: any) => {
 
     const totalSize = docs.reduce((sum, doc) => sum + doc.size, 0);
     const fileCount = docs.length;
+
+    const ViewerModal = () => (
+        <Modal
+            visible={!!viewDoc}
+            animationType="slide"
+            presentationStyle="pageSheet"
+            onRequestClose={() => setViewDoc(null)}
+        >
+            <View style={[styles.viewerContainer, { backgroundColor: theme.background }]}>
+                <View style={[styles.viewerHeader, { borderBottomColor: theme.border }]}>
+                    <Typography weight="bold" size="l" numberOfLines={1} style={{ flex: 1, marginRight: 16 }}>
+                        {viewDoc?.name}
+                    </Typography>
+                    <TouchableOpacity
+                        onPress={() => setViewDoc(null)}
+                        style={[styles.closeButton, { backgroundColor: theme.card }]}
+                    >
+                        <Icon name="close" size={24} color={theme.text} />
+                    </TouchableOpacity>
+                </View>
+
+                <View style={styles.viewerContent}>
+                    {viewDoc?.type.includes('image') && (
+                        <Image
+                            source={{ uri: viewDoc.uri }}
+                            style={{ width: '100%', height: '100%', resizeMode: 'contain' }}
+                        />
+                    )}
+                    {viewDoc?.type.includes('text') && (
+                        <ScrollView contentContainerStyle={{ padding: 20 }}>
+                            {isLoadingContent ? (
+                                <ActivityIndicator color={theme.primary} />
+                            ) : (
+                                <Typography>{viewContent}</Typography>
+                            )}
+                        </ScrollView>
+                    )}
+                </View>
+
+                <View style={[styles.viewerFooter, { borderTopColor: theme.border }]}>
+                    <TouchableOpacity
+                        style={[styles.viewerAction, { backgroundColor: theme.primary }]}
+                        onPress={async () => {
+                            if (viewDoc) {
+                                await Sharing.shareAsync(viewDoc.uri);
+                            }
+                        }}
+                    >
+                        <Icon name="share-variant" size={20} color="#FFF" />
+                        <Typography color="#FFF" weight="bold" style={{ marginLeft: 8 }}>{t('common.share')}</Typography>
+                    </TouchableOpacity>
+                </View>
+            </View>
+        </Modal>
+    );
 
     return (
         <ScreenWrapper>
@@ -315,7 +400,6 @@ export const DocumentListScreen = ({ navigation }: any) => {
                             onPress={() => handleOpen(item)}
                             onLongPress={() => {
                                 Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
-                                // Add more options on long press
                             }}
                         >
                             <LinearGradient
@@ -379,7 +463,7 @@ export const DocumentListScreen = ({ navigation }: any) => {
                                         style={[styles.actionButton, { backgroundColor: theme.primary + '20' }]}
                                         onPress={() => handleOpen(item)}
                                     >
-                                        <Icon name="share-variant" size={20} color={theme.primary} />
+                                        <Icon name={item.type.includes('image') || item.type.includes('text') ? "eye" : "share-variant"} size={20} color={theme.primary} />
                                     </TouchableOpacity>
                                 </View>
 
@@ -412,6 +496,8 @@ export const DocumentListScreen = ({ navigation }: any) => {
                     </LinearGradient>
                 </TouchableOpacity>
             )}
+
+            <ViewerModal />
         </ScreenWrapper>
     );
 };
@@ -659,4 +745,32 @@ const styles = StyleSheet.create({
     floatingButtonText: {
         marginLeft: 8,
     },
+
+    // Viewer
+    viewerContainer: { flex: 1 },
+    viewerHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        padding: 20,
+        borderBottomWidth: 1,
+    },
+    closeButton: {
+        width: 36, height: 36,
+        borderRadius: 18,
+        justifyContent: 'center', alignItems: 'center',
+    },
+    viewerContent: { flex: 1, justifyContent: 'center' },
+    viewerFooter: {
+        padding: 20,
+        borderTopWidth: 1,
+        alignItems: 'center',
+    },
+    viewerAction: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingHorizontal: 24,
+        paddingVertical: 12,
+        borderRadius: 24,
+    }
 });

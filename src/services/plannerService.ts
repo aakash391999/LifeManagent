@@ -22,14 +22,17 @@ export const getDailyOverview = async (date: string) => {
     // 1. Tasks due on this date or overdue (simplified to due_date <= date for now)
     // Actually user wants "Daily Planner", usually implies Today.
     // Let's fetch tasks due exactly on this date.
-    const tasks = await db.getAllAsync<Task>('SELECT * FROM tasks WHERE due_date = ? AND is_completed = 0', [date]);
+    const tasks = await db.getAllAsync<Task>(
+        'SELECT * FROM tasks WHERE (due_date < ? AND is_completed = 0) OR (due_date = ?)',
+        [date, date]
+    );
     tasks.forEach(t => {
         items.push({
             id: `task-${t.id}`,
             type: 'task',
             title: t.title,
-            subtitle: t.priority + ' Priority',
-            isCompleted: false, // filtered for incomplete
+            subtitle: (t.due_date && t.due_date < date ? '⚠️ Overdue • ' : '') + t.priority + ' Priority',
+            isCompleted: !!t.is_completed,
             originalId: t.id,
             color: '#2196F3' // Blue
         });

@@ -11,6 +11,7 @@ import { Icon } from '../../components/ui/Icon';
 import { useAuth } from '../../context/AuthContext';
 import { getDBConnection } from '../../services/database';
 import { exportData, importData } from '../../services/backupService';
+import { seedDemoData } from '../../services/seedService';
 
 export const SettingsScreen = ({ navigation }: any) => {
     const { theme, isDark, themeMode, setTheme } = useTheme();
@@ -206,15 +207,15 @@ export const SettingsScreen = ({ navigation }: any) => {
 
     const renderThemeSelector = () => {
         const themes: { mode: ThemeMode; label: string }[] = [
-            { mode: 'light', label: 'Light' },
-            { mode: 'dark', label: 'Dark' },
-            { mode: 'midnight', label: 'Midnight' },
-            { mode: 'forest', label: 'Forest' },
-            { mode: 'ocean', label: 'Ocean' },
-            { mode: 'sunset', label: 'Sunset' },
-            { mode: 'aurora', label: 'Aurora' },
-            { mode: 'rose', label: 'Rose' },
-            { mode: 'cyberpunk', label: 'Cyberpunk' },
+            { mode: 'light', label: t('settings.themes.light') },
+            { mode: 'dark', label: t('settings.themes.dark') },
+            { mode: 'midnight', label: t('settings.themes.midnight') },
+            { mode: 'forest', label: t('settings.themes.forest') },
+            { mode: 'ocean', label: t('settings.themes.ocean') },
+            { mode: 'sunset', label: t('settings.themes.sunset') },
+            { mode: 'aurora', label: t('settings.themes.aurora') },
+            { mode: 'rose', label: t('settings.themes.rose') },
+            { mode: 'cyberpunk', label: t('settings.themes.cyberpunk') },
         ];
 
         return (
@@ -391,8 +392,10 @@ export const SettingsScreen = ({ navigation }: any) => {
 
                         <View style={[styles.itemSeparator, { backgroundColor: theme.border }]} />
 
+                        <View style={[styles.itemSeparator, { backgroundColor: theme.border }]} />
+
                         <SettingItem
-                            title="Manage Tags"
+                            title={t('settings.items.manageTags')}
                             icon="pricetag"
                             color={theme.primary}
                             showChevron={true}
@@ -441,7 +444,7 @@ export const SettingsScreen = ({ navigation }: any) => {
                         <View style={[styles.itemSeparator, { backgroundColor: theme.border }]} />
 
                         <SettingItem
-                            title={t('settings.items.importBackup') || "Import Backup"}
+                            title={t('settings.items.importBackup')}
                             icon="cloud-download"
                             color={theme.primary}
                             showChevron={true}
@@ -455,6 +458,34 @@ export const SettingsScreen = ({ navigation }: any) => {
                             icon="trash"
                             isDestructive={true}
                             onPress={handleClearData}
+                        />
+
+                        <View style={[styles.itemSeparator, { backgroundColor: theme.border }]} />
+
+                        <SettingItem
+                            title="Generate Demo Data"
+                            icon="flask"
+                            color={theme.secondary}
+                            onPress={() => {
+                                Alert.alert(
+                                    "Generate Demo Data?",
+                                    "This will add sample tasks, habits, expenses and health data to your app. Existing data will be preserved.",
+                                    [
+                                        { text: "Cancel", style: "cancel" },
+                                        {
+                                            text: "Generate",
+                                            onPress: async () => {
+                                                const success = await seedDemoData();
+                                                if (success) {
+                                                    Alert.alert("Success", "Demo data generated! Please refresh or restart to see changes.");
+                                                } else {
+                                                    Alert.alert("Error", "Failed to generate data.");
+                                                }
+                                            }
+                                        }
+                                    ]
+                                );
+                            }}
                         />
                     </View>
                 </Animated.View>
@@ -484,11 +515,11 @@ export const SettingsScreen = ({ navigation }: any) => {
                         color={theme.text}
                         style={{ marginTop: 16, marginBottom: 4 }}
                     >
-                        Offline Life Manager
+                        {t('settings.about.title')}
                     </Typography>
 
                     <Typography size="m" color={theme.textSecondary}>
-                        v1.0.0
+                        {t('settings.about.version')}
                     </Typography>
 
                     <Typography
@@ -496,7 +527,7 @@ export const SettingsScreen = ({ navigation }: any) => {
                         color={theme.textSecondary + '80'}
                         style={{ marginTop: 8, textAlign: 'center' }}
                     >
-                        Built with Expo & React Native
+                        {t('settings.about.builtWith')}
                     </Typography>
 
                     <Typography
@@ -504,7 +535,7 @@ export const SettingsScreen = ({ navigation }: any) => {
                         color={theme.textSecondary + '60'}
                         style={{ marginTop: 24 }}
                     >
-                        Your data never leaves this device
+                        {t('settings.about.privacy')}
                     </Typography>
                 </Animated.View>
 

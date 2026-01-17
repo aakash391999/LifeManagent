@@ -321,7 +321,34 @@ export const NotesListScreen = ({ navigation }: any) => {
     );
 };
 
-import { Audio } from 'expo-av';
+import { useAudioRecorder, useAudioRecorderState, useAudioPlayer, useAudioPlayerStatus, RecordingPresets, requestRecordingPermissionsAsync } from 'expo-audio';
+
+// Helper Component for Audio Player
+const NoteAudioPlayer = ({ uri, theme, t }: { uri: string, theme: any, t: any }) => {
+    const player = useAudioPlayer(uri);
+
+    // Auto-update status
+    // useAudioPlayerStatus hook returns the status object
+    const status = useAudioPlayerStatus(player);
+    const isPlaying = status.playing;
+
+    const togglePlay = () => {
+        if (isPlaying) {
+            player.pause();
+        } else {
+            player.play();
+        }
+    };
+
+    return (
+        <TouchableOpacity onPress={togglePlay} style={[styles.audioPlayer, { backgroundColor: theme.primary + '15', borderColor: theme.primary }]}>
+            <Icon name={isPlaying ? "pause" : "play"} size={24} color={theme.primary} />
+            <Typography weight="700" color={theme.primary} style={{ marginLeft: 12 }}>
+                {isPlaying ? t('notes.playingVoice') : t('notes.playVoice')}
+            </Typography>
+        </TouchableOpacity>
+    );
+};
 
 // ... (previous imports)
 
@@ -337,67 +364,50 @@ export const AddEditNoteScreen = ({ navigation, route }: any) => {
     const [backlinks, setBacklinks] = useState<Note[]>([]);
     const [isPinned, setIsPinned] = useState(note?.is_pinned || false);
 
-    // Audio State
-    const [recording, setRecording] = useState<Audio.Recording | null>(null);
-    const [sound, setSound] = useState<Audio.Sound | null>(null);
     const [audioUri, setAudioUri] = useState<string | null>(note?.media_uri || null);
-    const [isPlaying, setIsPlaying] = useState(false);
+
+    // Audio Recorder
+    const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
+    const recorderState = useAudioRecorderState(recorder);
+    const isRecording = recorderState.isRecording;
 
     // Tag state
     const [selectedTagIds, setSelectedTagIds] = useState<string[]>(note?.tags || []);
     const [showTagPicker, setShowTagPicker] = useState(false);
     const [fadeAnim] = useState(new Animated.Value(0));
 
-    useEffect(() => {
-        return () => {
-            if (recording) stopRecording();
-            if (sound) sound.unloadAsync();
-        };
-    }, []);
+    // Clean up handled by hooks automatically
 
     async function startRecording() {
         try {
-            const perm = await Audio.requestPermissionsAsync();
-            if (perm.status === 'granted') {
-                await Audio.setAudioModeAsync({
-                    allowsRecordingIOS: true,
-                    playsInSilentModeIOS: true,
-                });
-                const { recording } = await Audio.Recording.createAsync(Audio.RecordingOptionsPresets.HIGH_QUALITY);
-                setRecording(recording);
+            const { granted } = await requestRecordingPermissionsAsync();
+            if (!granted) {
+                Alert.alert(t('common.error'), t('notes.permissionDenied') || 'Permission to access microphone was denied');
+                return;
             }
+
+            await recorder.prepareToRecordAsync();
+            recorder.record();
         } catch (err) {
             console.error('Failed to start recording', err);
+            Alert.alert(t('common.error'), 'Failed to start recording');
         }
     }
 
     async function stopRecording() {
-        if (!recording) return;
-        setRecording(null);
-        await recording.stopAndUnloadAsync();
-        const uri = recording.getURI();
-        setAudioUri(uri);
-    }
-
-    async function playSound() {
-        if (!audioUri) return;
+        if (!isRecording) return;
         try {
-            if (sound) {
-                await sound.unloadAsync();
+            await recorder.stop();
+            // Get the URI from the recorder
+            if (recorder.uri) {
+                setAudioUri(recorder.uri);
             }
-            const { sound: newSound } = await Audio.Sound.createAsync({ uri: audioUri });
-            setSound(newSound);
-            setIsPlaying(true);
-            await newSound.playAsync();
-            newSound.setOnPlaybackStatusUpdate((status) => {
-                if (status.isLoaded && status.didJustFinish) {
-                    setIsPlaying(false);
-                }
-            });
-        } catch (error) {
-            console.error(error);
+        } catch (err) {
+            console.error('Failed to stop recording', err);
         }
     }
+
+    // playSound is replaced by NoteAudioPlayer component logic
 
     const handleSave = async () => {
         if (saving) return;
@@ -488,13 +498,13 @@ export const AddEditNoteScreen = ({ navigation, route }: any) => {
                         <View style={styles.headerActions}>
                             {/* Audio Button */}
                             <TouchableOpacity
-                                onPress={recording ? stopRecording : startRecording}
-                                style={[styles.actionButton, { backgroundColor: recording ? theme.error + '20' : theme.card }]}
+                                onPress={isRecording ? stopRecording : startRecording}
+                                style={[styles.actionButton, { backgroundColor: isRecording ? theme.error + '20' : theme.card }]}
                             >
                                 <Icon
-                                    name={recording ? "stop" : "mic"}
+                                    name={isRecording ? "stop" : "mic"}
                                     size={20}
-                                    color={recording ? theme.error : theme.text}
+                                    color={isRecording ? theme.error : theme.text}
                                 />
                             </TouchableOpacity>
 
@@ -569,12 +579,7 @@ export const AddEditNoteScreen = ({ navigation, route }: any) => {
             >
                 {/* Audio Player if URI exists */}
                 {audioUri && (
-                    <TouchableOpacity onPress={playSound} style={[styles.audioPlayer, { backgroundColor: theme.primary + '15', borderColor: theme.primary }]}>
-                        <Icon name={isPlaying ? "pause" : "play"} size={24} color={theme.primary} />
-                        <Typography weight="700" color={theme.primary} style={{ marginLeft: 12 }}>
-                            {isPlaying ? t('notes.playingVoice') : t('notes.playVoice')}
-                        </Typography>
-                    </TouchableOpacity>
+                    <NoteAudioPlayer uri={audioUri} theme={theme} t={t} />
                 )}
 
                 {/* Selected Tags Display */}

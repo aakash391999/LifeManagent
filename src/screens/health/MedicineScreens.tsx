@@ -21,6 +21,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { getMedicines, addMedicine, Medicine } from '../../services/healthService';
 import { useFocusEffect } from '@react-navigation/native';
 import { SelectPicker } from '../../components/ui/SelectPicker';
+import { t } from 'i18next';
 
 const { width } = Dimensions.get('window');
 

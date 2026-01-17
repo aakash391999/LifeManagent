@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState, useCallback } from 'react';
 import {
     View,
     StyleSheet,
@@ -7,7 +7,7 @@ import {
     Animated,
     StatusBar,
     Dimensions,
-    ScrollView,
+    ActivityIndicator,
     Platform
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -20,10 +20,10 @@ import { Icon } from '../../components/ui/Icon';
 import { GlassCard } from '../../components/ui/GlassCard';
 import { PremiumButton } from '../../components/ui/PremiumButton';
 import { useTheme } from '../../context/ThemeContext';
-import { deleteTask } from '../../services/taskService';
+import { deleteTask, getTaskById, Task } from '../../services/taskService';
 import { useTranslation } from 'react-i18next';
-import { SPACING, BORDER_RADIUS } from '../../constants/theme';
 import { useTags } from '../../context/TagContext';
+import { useFocusEffect } from '@react-navigation/native';
 
 const { width, height } = Dimensions.get('window');
 
@@ -31,18 +31,42 @@ export const TaskDetailScreen = ({ navigation, route }: any) => {
     const { theme, isDark } = useTheme();
     const { t } = useTranslation();
     const { tags: allTags } = useTags();
-    const { task } = route.params;
+    const { task: initialTaskParams } = route.params; // Has { id } at minimum
+
+    const [task, setTask] = useState<Task & { category_name?: string, category_color?: string } | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
 
     const fadeAnim = useRef(new Animated.Value(0)).current;
     const slideAnim = useRef(new Animated.Value(30)).current;
     const scrollY = useRef(new Animated.Value(0)).current;
 
+    const loadTask = async () => {
+        setIsLoading(true);
+        try {
+            const fetchedTask = await getTaskById(initialTaskParams.id);
+            setTask(fetchedTask);
+        } catch (error) {
+            console.error("Failed to load task details", error);
+            Alert.alert("Error", "Could not load task details.");
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    useFocusEffect(
+        useCallback(() => {
+            loadTask();
+        }, [initialTaskParams.id])
+    );
+
     useEffect(() => {
-        Animated.parallel([
-            Animated.timing(fadeAnim, { toValue: 1, duration: 800, useNativeDriver: true }),
-            Animated.timing(slideAnim, { toValue: 0, duration: 600, useNativeDriver: true }),
-        ]).start();
-    }, []);
+        if (!isLoading && task) {
+            Animated.parallel([
+                Animated.timing(fadeAnim, { toValue: 1, duration: 800, useNativeDriver: true }),
+                Animated.timing(slideAnim, { toValue: 0, duration: 600, useNativeDriver: true }),
+            ]).start();
+        }
+    }, [isLoading, task]);
 
     const getTag = (id: string) => allTags.find(t => t.id === id);
 
@@ -52,9 +76,11 @@ export const TaskDetailScreen = ({ navigation, route }: any) => {
             { text: t('taskDetails.deleteAlert.cancel'), style: 'cancel' },
             {
                 text: t('taskDetails.deleteAlert.delete'), style: 'destructive', onPress: async () => {
-                    await deleteTask(task.id);
-                    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-                    navigation.goBack();
+                    if (task) {
+                        await deleteTask(task.id);
+                        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+                        navigation.goBack();
+                    }
                 }
             }
         ]);
@@ -69,14 +95,22 @@ export const TaskDetailScreen = ({ navigation, route }: any) => {
         }
     };
 
-    const priorityColor = getPriorityColor(task.priority);
-    const categoryColor = (task as any).category_color || theme.primary;
-
     const headerHeight = scrollY.interpolate({
         inputRange: [0, 100],
         outputRange: [height * 0.25, height * 0.18],
         extrapolate: 'clamp'
     });
+
+    if (isLoading || !task) {
+        return (
+            <ScreenWrapper style={StyleSheet.flatten([styles.container, { justifyContent: 'center', alignItems: 'center' }])}>
+                <ActivityIndicator size="large" color={theme.primary} />
+            </ScreenWrapper>
+        );
+    }
+
+    const priorityColor = getPriorityColor(task.priority);
+    const categoryColor = task.category_color || theme.primary;
 
     return (
         <ScreenWrapper style={styles.container}>
@@ -120,26 +154,26 @@ export const TaskDetailScreen = ({ navigation, route }: any) => {
                             <View style={[styles.priorityBadge, { backgroundColor: priorityColor + '15' }]}>
                                 <View style={[styles.dot, { backgroundColor: priorityColor }]} />
                                 <Typography size="xs" weight="800" style={{ color: priorityColor }}>
-                                    {t(`tasks.priority.${task.priority.toLowerCase()}`).toUpperCase()}
+                                    {t(`tasks.priority.${task.priority}`).toUpperCase()}
                                 </Typography>
                             </View>
-                            {(task as any).category_name && (
+                            {task.category_name && (
                                 <View style={[styles.catBadge, { backgroundColor: categoryColor + '15' }]}>
                                     <Typography size="xs" weight="800" style={{ color: categoryColor }}>
-                                        {(task as any).category_name.toUpperCase()}
+                                        {task.category_name.toUpperCase()}
                                     </Typography>
                                 </View>
                             )}
                         </View>
 
-                        <Typography weight="800" size="xl" color={isDark ? '#FFF' : '#0F172A'} style={styles.title}>
+                        <Typography weight="800" size="xl" style={[styles.title, { color: isDark ? '#FFFFFF' : '#000000' }]}>
                             {task.title}
                         </Typography>
 
                         {task.due_date && (
                             <View style={styles.dateRow}>
-                                <Ionicons name="calendar-outline" size={16} color={isDark ? '#94A3B8' : '#64748B'} />
-                                <Typography size="s" color={isDark ? '#94A3B8' : '#64748B'} style={{ marginLeft: 8 }}>
+                                <Ionicons name="calendar-outline" size={16} color={isDark ? '#AAAAAA' : '#555555'} />
+                                <Typography size="s" style={{ marginLeft: 8, color: isDark ? '#AAAAAA' : '#555555' }}>
                                     {t('taskDetails.dueDate')}: {task.due_date}
                                 </Typography>
                             </View>
@@ -161,14 +195,14 @@ export const TaskDetailScreen = ({ navigation, route }: any) => {
                     </GlassCard>
 
                     <View style={styles.section}>
-                        <Typography weight="800" size="m" color={isDark ? '#F1F5F9' : '#0F172A'} style={styles.sectionTitle}>
+                        <Typography weight="800" size="m" style={[styles.sectionTitle, { color: isDark ? '#FFFFFF' : '#000000' }]}>
                             {t('taskDetails.description').toUpperCase()}
                         </Typography>
                         <GlassCard intensity={isDark ? 5 : 15} style={styles.descCard}>
                             {task.description ? (
                                 <WikiTextRenderer text={task.description} />
                             ) : (
-                                <Typography color={isDark ? '#475569' : '#94A3B8'}>{t('taskDetails.noDescription')}</Typography>
+                                <Typography style={{ color: isDark ? '#AAAAAA' : '#555555' }}>{t('taskDetails.noDescription')}</Typography>
                             )}
                         </GlassCard>
                     </View>
@@ -176,7 +210,10 @@ export const TaskDetailScreen = ({ navigation, route }: any) => {
                     <View style={styles.actions}>
                         <PremiumButton
                             title={t('taskDetails.edit')}
-                            onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); navigation.navigate('EditTask', { task }); }}
+                            onPress={() => {
+                                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                                navigation.navigate('EditTask', { task });
+                            }}
                             icon="create-outline"
                         />
                     </View>

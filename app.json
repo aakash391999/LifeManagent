@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Vitreos",
-    "slug": "vitreos",
+    "slug": "ExploreExpo",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/appIcon.png",
@@ -34,7 +34,9 @@
     },
     "plugins": [
       "expo-sqlite",
-      "expo-font"
+      "expo-font",
+      "expo-audio",
+      "expo-video"
     ],
     "extra": {
       "eas": {

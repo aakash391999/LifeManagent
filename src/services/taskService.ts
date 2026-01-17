@@ -67,6 +67,22 @@ export const getTasks = async (filter: 'today' | 'upcoming' | 'completed' = 'tod
     })) as (Task & { category_name?: string, category_color?: string })[];
 };
 
+export const getTaskById = async (id: number) => {
+    const db = await getDBConnection();
+    const query = `
+        SELECT t.*, c.name as category_name, c.color as category_color 
+        FROM tasks t 
+        LEFT JOIN categories c ON t.category_id = c.id 
+        WHERE t.id = ?
+    `;
+    const task = await db.getFirstAsync<any>(query, [id]);
+    if (!task) return null;
+    return {
+        ...task,
+        tags: task.tags ? JSON.parse(task.tags) : []
+    } as (Task & { category_name?: string, category_color?: string });
+};
+
 export const searchTasks = async (queryText: string) => {
     const db = await getDBConnection();
     const query = `
@@ -89,6 +105,30 @@ export const updateTaskStatus = async (id: number, isCompleted: boolean) => {
     if (isCompleted) {
         await addXP(50); // 50 XP per task
     }
+};
+
+export const updateTask = async (id: number, task: Partial<Task>) => {
+    const db = await getDBConnection();
+    const tagsJson = task.tags ? JSON.stringify(task.tags) : undefined;
+
+    // Dynamic query construction
+    const updates: string[] = [];
+    const params: any[] = [];
+
+    if (task.title !== undefined) { updates.push('title = ?'); params.push(task.title); }
+    if (task.description !== undefined) { updates.push('description = ?'); params.push(task.description); }
+    if (task.priority !== undefined) { updates.push('priority = ?'); params.push(task.priority); }
+    if (task.due_date !== undefined) { updates.push('due_date = ?'); params.push(task.due_date); }
+    if (task.category_id !== undefined) { updates.push('category_id = ?'); params.push(task.category_id); }
+    if (tagsJson !== undefined) { updates.push('tags = ?'); params.push(tagsJson); }
+
+    if (updates.length === 0) return;
+
+    params.push(id);
+    await db.runAsync(
+        `UPDATE tasks SET ${updates.join(', ')} WHERE id = ?`,
+        params
+    );
 };
 
 export const deleteTask = async (id: number) => {

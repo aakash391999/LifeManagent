@@ -9,6 +9,11 @@
         "error": "Error",
         "success": "Success",
         "warning": "Warning",
+        "average": "Average",
+        "latest": "Latest",
+        "all": "All",
+        "records": "records",
+        "record": "record",
         "greetings": {
             "morning": "Good Morning",
             "afternoon": "Good Afternoon",
@@ -129,6 +134,8 @@
             "changePin": "Change PIN",
             "lockApp": "Lock App Now",
             "exportBackup": "Export Backup (JSON)",
+            "importBackup": "Import Backup (JSON)",
+            "manageTags": "Manage Tags",
             "clearData": "Clear All Data",
             "appLanguage": "App Language"
         },
@@ -143,6 +150,23 @@
             "pa": "Punjabi",
             "ar": "Arabic",
             "zh": "Chinese"
+        },
+        "themes": {
+            "light": "Light",
+            "dark": "Dark",
+            "midnight": "Midnight",
+            "forest": "Forest",
+            "ocean": "Ocean",
+            "sunset": "Sunset",
+            "aurora": "Aurora",
+            "rose": "Rose",
+            "cyberpunk": "Cyberpunk"
+        },
+        "about": {
+            "title": "Offline Life Manager",
+            "version": "v1.0.0",
+            "builtWith": "Built with Expo & React Native",
+            "privacy": "Your data never leaves this device"
         }
     },
     "navigation": {
@@ -379,7 +403,8 @@
         "validation": {
             "titleRequired": "Title is required",
             "error": "Failed to save task. Please check logs."
-        }
+        },
+        "tags": "TAGS"
     },
     "taskDetails": {
         "title": "Task Details",
@@ -637,7 +662,9 @@
             "weight": "Weight",
             "heartRate": "Heart Rate",
             "temperature": "Temperature",
-            "oxygenLevel": "Oxygen Level"
+            "oxygenLevel": "Oxygen Level",
+            "history": "History",
+            "noFilterResults": "No results for {{filter}}"
         },
         "addVital": {
             "title": "Add New Reading",

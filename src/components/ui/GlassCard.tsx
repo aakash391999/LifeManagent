@@ -66,7 +66,8 @@ const styles = StyleSheet.create({
                 // BlurView handles most of the feel
             },
             android: {
-                elevation: 4,
+                // Elevation removed to avoid harsh shadows on glass cards
+                elevation: 0,
             }
         }),
     },

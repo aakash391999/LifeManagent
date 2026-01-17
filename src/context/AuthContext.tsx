@@ -19,6 +19,7 @@ interface AuthContextType {
     logout: () => void;
     userData: { name: string } | null;
     updateProfile: (data: { name: string }) => Promise<void>;
+    setIgnoreBackground: (value: boolean) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -31,6 +32,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const [userData, setUserData] = useState<{ name: string } | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const appState = useRef(AppState.currentState);
+    const ignoreBackground = useRef(false);
 
     useEffect(() => {
         checkAuth();
@@ -44,7 +46,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 (nextAppState === 'background' || nextAppState === 'inactive')
             ) {
                 // App going to background/inactive
-                if (isAuthenticated && hasPin) {
+                if (isAuthenticated && hasPin && !ignoreBackground.current) {
                     setIsAuthenticated(false);
                 }
             }
@@ -151,7 +153,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             login,
             logout,
             userData,
-            updateProfile
+            updateProfile,
+            setIgnoreBackground: (value: boolean) => { ignoreBackground.current = value; }
         }}>
             {children}
         </AuthContext.Provider>

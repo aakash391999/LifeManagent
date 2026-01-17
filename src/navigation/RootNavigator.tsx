@@ -20,6 +20,8 @@ import { GoalNavigator } from './GoalNavigator';
 import StudyNavigator from './StudyNavigator';
 import { SearchScreen } from '../screens/dashboard/SearchScreen';
 import { PlannerScreen } from '../screens/tasks/PlannerScreen';
+import { TaskDetailScreen } from '../screens/tasks/TaskDetailScreen';
+import { AddTaskScreen } from '../screens/tasks/AddTaskScreen';
 
 const Stack = createNativeStackNavigator();
 const AuthStack = createNativeStackNavigator();
@@ -87,6 +89,9 @@ export const RootNavigator = () => {
                         <Stack.Screen name="Goals" component={GoalNavigator} />
                         <Stack.Screen name="Study" component={StudyNavigator} />
                         <Stack.Screen name="Planner" component={PlannerScreen} />
+                        <Stack.Screen name="TaskDetail" component={TaskDetailScreen} />
+                        <Stack.Screen name="AddTask" component={AddTaskScreen} options={{ presentation: 'modal' }} />
+                        <Stack.Screen name="EditTask" component={AddTaskScreen} options={{ presentation: 'modal' }} />
                         <Stack.Screen name="Search" component={SearchScreen} />
                         <Stack.Screen name="SetPin" component={SetPinScreen} />
                     </>

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { View, StyleSheet, FlatList, TouchableOpacity, RefreshControl, Animated, StatusBar } from 'react-native';
+import { View, StyleSheet, FlatList, TouchableOpacity, RefreshControl, Animated, StatusBar, Text } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { ScreenWrapper } from '../../components/ScreenWrapper';
 import { Typography } from '../../components/Typography';
@@ -19,6 +19,7 @@ export const PlannerScreen = ({ navigation }: any) => {
     const [items, setItems] = useState<DailyPlanItem[]>([]);
     const [refreshing, setRefreshing] = useState(false);
     const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
+    console.log(items, "itemsitemsitemsitemsitemsitems");
 
     const fadeAnim = useRef(new Animated.Value(0)).current;
     const slideAnim = useRef(new Animated.Value(30)).current;
@@ -68,46 +69,56 @@ export const PlannerScreen = ({ navigation }: any) => {
             intensity={isDark ? 10 : 25}
             style={StyleSheet.flatten([styles.card, item.isCompleted && { opacity: 0.6 }])}
         >
-            <TouchableOpacity
-                style={styles.cardContent}
-                onPress={() => {
-                    if (item.type === 'task') navigation.navigate('TaskDetail', { task: { id: item.originalId } });
-                }}
-                activeOpacity={0.7}
-            >
-                <View style={[styles.iconBox, { backgroundColor: (item.color || theme.primary) + '20' }]}>
-                    <Icon
-                        name={getTypeIcon(item.type)}
-                        size={20}
-                        color={item.color || theme.primary}
-                    />
-                </View>
-                <View style={styles.textContainer}>
-                    <Typography
-                        weight="700"
-                        size="m"
-                        style={item.isCompleted && { textDecorationLine: 'line-through', opacity: 0.7 }}
-                    >
-                        {item.title}
-                    </Typography>
-                    {item.subtitle ? (
-                        <Typography size="xs" color={theme.textSecondary} style={styles.subtitle}>{item.subtitle}</Typography>
-                    ) : null}
-                </View>
-            </TouchableOpacity>
+            <View style={styles.cardInner}>
+                <TouchableOpacity
+                    style={styles.cardContent}
+                    onPress={() => {
+                        if (item.type === 'task') navigation.navigate('TaskDetail', { task: { id: item.originalId } });
+                    }}
+                    activeOpacity={0.7}
+                >
+                    <View style={[styles.iconBox, { backgroundColor: (item.color || theme.primary) + '20' }]}>
+                        <Icon
+                            name={getTypeIcon(item.type)}
+                            size={20}
+                            color={item.color || theme.primary}
+                        />
+                    </View>
+                    <View style={styles.textContainer}>
+                        <Typography
+                            weight="700"
+                            size="m"
+                            color={theme.text}
+                            style={item.isCompleted ? { textDecorationLine: 'line-through', opacity: 0.7 } : undefined}
+                        >
+                            {item.title}
+                        </Typography>
 
-            <TouchableOpacity
-                style={[
-                    styles.checkbox,
-                    {
-                        borderColor: item.color || theme.primary,
-                        backgroundColor: item.isCompleted ? (item.color || theme.primary) : 'transparent'
-                    }
-                ]}
-                onPress={() => handleToggle(item)}
-            >
-                {item.isCompleted && <Icon name="checkmark" size={16} color="#FFFFFF" />}
-            </TouchableOpacity>
+                        {item.subtitle ? (
+                            <Typography
+                                size="s"
+                                color={theme.textSecondary}
+                                style={styles.subtitle}
+                            >
+                                {item.subtitle}
+                            </Typography>
+                        ) : null}
+                    </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                    style={[
+                        styles.checkbox,
+                        {
+                            borderColor: item.color || theme.primary,
+                            backgroundColor: item.isCompleted ? (item.color || theme.primary) : 'transparent'
+                        }
+                    ]}
+                    onPress={() => handleToggle(item)}
+                >
+                    {item.isCompleted && <Icon name="checkmark" size={16} color="#FFFFFF" />}
+                </TouchableOpacity>
+            </View>
         </GlassCard>
     );
 
@@ -184,20 +195,21 @@ const styles = StyleSheet.create({
     dateDisplay: { paddingHorizontal: SPACING.xl, alignItems: 'center' },
     list: { padding: SPACING.l },
     card: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        padding: 16,
         borderRadius: BORDER_RADIUS.xl,
         marginBottom: 12,
     },
-    cardContent: { flex: 1, flexDirection: 'row', alignItems: 'center' },
+    cardInner: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    cardContent: { flex: 1, flexDirection: 'row', alignItems: 'center', },
     iconBox: {
         width: 44, height: 44,
         borderRadius: 12,
         alignItems: 'center',
         justifyContent: 'center',
     },
-    textContainer: { marginLeft: 16, flex: 1 },
+    textContainer: { marginLeft: 16, flex: 1, },
     subtitle: { marginTop: 2, opacity: 0.7 },
     checkbox: {
         width: 28, height: 28,

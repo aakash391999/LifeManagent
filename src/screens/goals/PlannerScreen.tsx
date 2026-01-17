@@ -63,7 +63,7 @@ export const PlannerScreen = ({ navigation }: any) => {
         return t('planner.greeting.evening');
     };
 
-    const isItemActive = (time: string) => {
+    const isItemActive = (time: string | undefined) => {
         if (!time || time === t('planner.allDay')) return false;
 
         const [hourStr, minuteStr] = time.split(':');

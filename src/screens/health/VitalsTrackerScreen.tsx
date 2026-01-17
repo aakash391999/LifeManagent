@@ -110,13 +110,13 @@ export const VitalsTrackerScreen = ({ navigation }: any) => {
         const filteredVitals = filterVitals();
         const total = filteredVitals.length;
 
-        if (total === 0) return { total, average: 0, latestValue: '--' };
+        if (total === 0) return { total, average: 0, latestValue: t('common.latest') || '--' };
 
         // For Blood Pressure, handle differently (it might have format like "120/80")
         if (activeFilter === 'Blood Pressure' && filteredVitals.length > 0) {
             return {
                 total,
-                average: '--',
+                average: t('common.average') || '--',
                 latestValue: filteredVitals[0].value + ' ' + (filteredVitals[0].unit || getVitalTypeUnit(filteredVitals[0].type))
             };
         }
@@ -128,11 +128,11 @@ export const VitalsTrackerScreen = ({ navigation }: any) => {
 
         const average = numericValues.length > 0
             ? (numericValues.reduce((a, b) => a + b, 0) / numericValues.length).toFixed(1)
-            : '--';
+            : t('common.average') || '--';
 
         const latestValue = filteredVitals.length > 0
             ? filteredVitals[0].value + ' ' + (filteredVitals[0].unit || getVitalTypeUnit(filteredVitals[0].type))
-            : '--';
+            : t('common.latest') || '--';
 
         return { total, average, latestValue };
     };
@@ -210,7 +210,7 @@ export const VitalsTrackerScreen = ({ navigation }: any) => {
                                 style={styles.vitalType}
                                 numberOfLines={1}
                             >
-                                {t(`health.vitalsTracker.${item.type.toLowerCase().replace(' ', '')}`) || item.type}
+                                {t(`health.vitalsTracker.${item.type.toLowerCase().replace(/\s+/g, '')}`) || item.type}
                             </Typography>
 
                             {/* Health Status */}
@@ -334,7 +334,7 @@ export const VitalsTrackerScreen = ({ navigation }: any) => {
                     >
                         <View style={styles.statsHeader}>
                             <Typography size="s" color="#666666" weight="500">
-                                {activeFilter === 'all' ? t('health.vitalsTracker.lastReadings') : t(`health.vitalsTracker.${activeFilter.toLowerCase().replace(' ', '')}`)}
+                                {activeFilter === 'all' ? t('health.vitalsTracker.lastReadings') : t(`health.vitalsTracker.${activeFilter.toLowerCase().replace(/\s+/g, '')}`)}
                             </Typography>
                             <Typography size="s" color={theme.primary} weight="bold">
                                 {stats.total} {stats.total === 1 ? t('common.record') : t('common.records')}
@@ -343,7 +343,7 @@ export const VitalsTrackerScreen = ({ navigation }: any) => {
 
                         <View style={styles.statsGrid}>
                             <View style={styles.statItem}>
-                                <Typography size="s" color="#666666">{t('health.vitalsTracker.lastReading') || 'Latest'}</Typography>
+                                <Typography size="s" color="#666666">{t('health.vitalsTracker.lastReading') || t('common.latest')}</Typography>
                                 <Typography size="l" weight="bold" color={theme.primary}>
                                     {stats.latestValue}
                                 </Typography>
@@ -443,7 +443,7 @@ export const VitalsTrackerScreen = ({ navigation }: any) => {
                         >
                             {activeFilter === 'all'
                                 ? t('health.vitalsTracker.emptyDesc')
-                                : t('health.vitalsTracker.noFilterResults', { filter: activeFilter })
+                                : t('health.vitalsTracker.noFilterResults', { filter: activeFilter === 'all' ? t('common.all') : t(`health.vitalsTracker.${activeFilter.toLowerCase().replace(/\s+/g, '')}`) })
                             }
                         </Typography>
                         <TouchableOpacity

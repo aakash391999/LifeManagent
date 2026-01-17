@@ -19,6 +19,7 @@ import { Typography } from '../../components/Typography';
 import { Icon } from '../../components/ui/Icon';
 import { useTheme } from '../../context/ThemeContext';
 import { getHealthNotes, addHealthNote, getEmergencyInfo, saveEmergencyInfo, HealthNote } from '../../services/healthService';
+import { t } from 'i18next';
 
 const { width } = Dimensions.get('window');
 
@@ -117,7 +118,7 @@ export const HealthNotesScreen = ({ navigation }: any) => {
                             <View style={[styles.noteTypeIcon, { backgroundColor: typeColor + '15' }]}>
                                 <Icon name={typeIcon as any} size={16} color={typeColor} />
                             </View>
-                            <Typography size="xs" color={typeColor} weight="medium" style={{ marginLeft: 8 }}>
+                            <Typography size="xs" color={typeColor} weight="500" style={{ marginLeft: 8 }}>
                                 {item.type}
                             </Typography>
                         </View>
@@ -141,7 +142,7 @@ export const HealthNotesScreen = ({ navigation }: any) => {
                     <View style={styles.noteFooter}>
                         {item.title !== 'Note' && (
                             <View style={[styles.titleBadge, { backgroundColor: typeColor + '10' }]}>
-                                <Typography size="xs" color={typeColor} weight="medium">
+                                <Typography size="xs" color={typeColor} weight="500">
                                     {item.title}
                                 </Typography>
                             </View>
@@ -198,7 +199,7 @@ export const HealthNotesScreen = ({ navigation }: any) => {
                         end={{ x: 1, y: 1 }}
                     >
                         <View style={styles.statsHeader}>
-                            <Typography size="s" color="#666666" weight="medium">
+                            <Typography size="s" color="#666666" weight="500">
                                 {t('health.healthNotes.summary')}
                             </Typography>
                             <Typography size="s" color="#1565C0" weight="bold">

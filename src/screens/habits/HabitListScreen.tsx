@@ -78,6 +78,7 @@ const HabitItem = ({ item, index, navigation, handleToggle }: any) => {
             style={{
                 opacity: cardAnimation,
                 transform: [
+                    { scale: cardAnimation.interpolate({ inputRange: [0, 1], outputRange: [0.95, 1] }) },
                     {
                         translateY: cardAnimation.interpolate({
                             inputRange: [0, 1],
@@ -90,93 +91,93 @@ const HabitItem = ({ item, index, navigation, handleToggle }: any) => {
             <TouchableOpacity
                 activeOpacity={0.9}
                 style={styles.habitTouchable}
-                onPress={() => { Haptics.selectionAsync(); navigation.navigate('HabitDetail', { habit: item }); }}
+                onPress={() => {
+                    Haptics.selectionAsync();
+                    navigation.navigate('HabitDetail', { habit: item });
+                }}
             >
-                <GlassCard
-                    intensity={isDark ? 10 : 30}
-                    style={[
-                        styles.habitCard,
-                        {
-                            borderLeftWidth: 6,
-                            borderLeftColor: habitColor,
-                        }
-                    ]}
-                >
-                    <View style={styles.habitIconWrapper}>
-                        <LinearGradient
-                            colors={[habitColor, `${habitColor}DD`]}
-                            style={styles.habitIconContainer}
-                            start={{ x: 0, y: 0 }}
-                            end={{ x: 1, y: 1 }}
-                        >
-                            <Icon
-                                name={(item.icon || 'checkbox-outline') as any}
-                                size={22}
-                                color="#FFFFFF"
-                            />
-                        </LinearGradient>
-                    </View>
-
-                    <View style={styles.habitContent}>
-                        <View style={styles.habitHeader}>
-                            <Typography
-                                weight="700"
-                                size="m"
-                                color={theme.text}
-                                style={[
-                                    styles.habitName,
-                                    item.completed_today && {
-                                        textDecorationLine: 'line-through',
-                                        opacity: 0.6,
-                                    }
-                                ]}
-                                numberOfLines={1}
-                            >
-                                {item.name}
-                            </Typography>
-                        </View>
-
-                        <View style={styles.tagsContainer}>
-                            {item.category && (
-                                <View style={[styles.categoryBadge, { backgroundColor: categoryColor + '15' }]}>
-                                    <Icon name="pricetag-outline" size={12} color={categoryColor} style={{ marginRight: 4 }} />
-                                    <Typography size="xs" weight="800" style={{ color: categoryColor }}>
-                                        {item.category}
-                                    </Typography>
-                                </View>
-                            )}
-
-                            <View style={[styles.streakContainer, { backgroundColor: habitColor + '10' }]}>
-                                <Icon name={streakIcon as any} size={14} color={habitColor} />
-                                <Typography size="xs" weight="800" style={{ color: habitColor, marginLeft: 4 }}>
-                                    {item.streak} {t('habitList.days')}
-                                </Typography>
-                            </View>
-                        </View>
-                    </View>
-
-                    <TouchableOpacity
-                        style={styles.checkboxWrapper}
-                        onPress={() => handleToggle(item)}
-                        activeOpacity={0.8}
-                    >
-                        <Animated.View style={{ transform: [{ scale: checkboxScale }] }}>
-                            {item.completed_today ? (
+                <GlassCard intensity={isDark ? 8 : 15} style={styles.habitCard}>
+                    <View style={styles.habitCardInner}>
+                        <View style={styles.habitLeftContent}>
+                            <View style={[styles.habitIconWrapper, { backgroundColor: habitColor + '15' }]}>
                                 <LinearGradient
-                                    colors={[habitColor, `${habitColor}EE`]}
-                                    style={styles.completedCheckbox}
+                                    colors={[habitColor, habitColor + 'CC']}
+                                    style={styles.habitIconCircle}
                                     start={{ x: 0, y: 0 }}
                                     end={{ x: 1, y: 1 }}
                                 >
-                                    <Icon name="checkmark" size={18} color="#FFFFFF" />
+                                    <Icon
+                                        name={(item.icon || 'checkbox-outline') as any}
+                                        size={22}
+                                        color="#FFFFFF"
+                                    />
                                 </LinearGradient>
-                            ) : (
-                                <View style={[styles.pendingCheckbox, { borderColor: habitColor + '40', backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.02)' }]}>
-                                    <View style={[styles.innerDot, { backgroundColor: habitColor + '20' }]} />
+                            </View>
+
+                            <View style={styles.habitMainInfo}>
+                                <Typography
+                                    weight="700"
+                                    size="m"
+                                    color={theme.text}
+                                    style={[
+                                        item.completed_today && {
+                                            textDecorationLine: 'line-through',
+                                            opacity: 0.6,
+                                        }
+                                    ]}
+                                    numberOfLines={1}
+                                >
+                                    {item.name}
+                                </Typography>
+
+                                <View style={styles.habitMetaRow}>
+                                    <View style={[styles.streakPill, { backgroundColor: habitColor + '10' }]}>
+                                        <Icon name={streakIcon as any} size={12} color={habitColor} />
+                                        <Typography size="xs" weight="800" style={{ color: habitColor, marginLeft: 4 }}>
+                                            {item.streak}
+                                        </Typography>
+                                    </View>
+                                    <View style={[styles.categoryBadgeTiny, { backgroundColor: categoryColor + '10' }]}>
+                                        <Typography size="xs" weight="800" style={{ color: categoryColor }}>
+                                            {(item.category || 'General').toUpperCase()}
+                                        </Typography>
+                                    </View>
                                 </View>
-                            )}
-                        </Animated.View>
-                    </TouchableOpacity>
+                            </View>
+                        </View>
+
+                        <TouchableOpacity
+                            style={styles.checkboxWrapperPremium}
+                            onPress={() => handleToggle(item)}
+                            activeOpacity={0.8}
+                        >
+                            <Animated.View style={{ transform: [{ scale: checkboxScale }] }}>
+                                {item.completed_today ? (
+                                    <LinearGradient
+                                        colors={[habitColor, habitColor + 'AA']}
+                                        style={styles.premiumCheckboxActive}
+                                        start={{ x: 0, y: 0 }}
+                                        end={{ x: 1, y: 1 }}
+                                    >
+                                        <Icon name="checkmark" size={18} color="#FFFFFF" />
+                                    </LinearGradient>
+                                ) : (
+                                    <View style={[
+                                        styles.premiumCheckboxInactive,
+                                        {
+                                            borderColor: habitColor + '30',
+                                            backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.02)'
+                                        }
+                                    ]}>
+                                        <Icon name="add" size={16} color={habitColor + '60'} />
+                                    </View>
+                                )}
+                            </Animated.View>
+                        </TouchableOpacity>
+                    </View>
+
+                    {/* Decorative selection indicator */}
+                    <View style={[styles.habitColorIndicator, { backgroundColor: habitColor }]} />
                 </GlassCard>
             </TouchableOpacity>
         </Animated.View>
@@ -630,75 +631,98 @@ const styles = StyleSheet.create({
     },
     habitTouchable: {
         marginBottom: 16,
+        paddingHorizontal: 4,
     },
     habitCard: {
+        borderRadius: 24,
+        overflow: 'hidden',
+        position: 'relative',
+    },
+    habitCardInner: {
         flexDirection: 'row',
         alignItems: 'center',
+        justifyContent: 'space-between',
         padding: 16,
-        borderRadius: 24,
-        borderWidth: 1,
-        borderColor: 'rgba(150, 150, 150, 0.1)',
+        paddingLeft: 20,
     },
-    habitIconWrapper: {
-        marginRight: 16,
-    },
-    habitIconContainer: {
-        width: 48,
-        height: 48,
-        borderRadius: 16,
-        justifyContent: 'center',
+    habitLeftContent: {
+        flexDirection: 'row',
         alignItems: 'center',
-    },
-    habitContent: {
         flex: 1,
     },
-    habitHeader: {
-        marginBottom: 4,
+    habitIconWrapper: {
+        width: 52,
+        height: 52,
+        borderRadius: 18,
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginRight: 16,
     },
-    habitName: {
-        marginBottom: 8,
+    habitIconCircle: {
+        width: 42,
+        height: 42,
+        borderRadius: 15,
+        justifyContent: 'center',
+        alignItems: 'center',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
+        elevation: 2,
     },
-    tagsContainer: {
+    habitMainInfo: {
+        flex: 1,
+        justifyContent: 'center',
+    },
+    habitMetaRow: {
         flexDirection: 'row',
         alignItems: 'center',
         gap: 8,
+        marginTop: 4,
     },
-    categoryBadge: {
+    streakPill: {
         flexDirection: 'row',
         alignItems: 'center',
         paddingHorizontal: 8,
-        paddingVertical: 4,
+        paddingVertical: 2,
         borderRadius: 8,
     },
-    streakContainer: {
-        flexDirection: 'row',
-        alignItems: 'center',
+    categoryBadgeTiny: {
         paddingHorizontal: 8,
-        paddingVertical: 4,
+        paddingVertical: 2,
         borderRadius: 8,
     },
-    checkboxWrapper: {
+    checkboxWrapperPremium: {
         marginLeft: 12,
     },
-    completedCheckbox: {
-        width: 32,
-        height: 32,
-        borderRadius: 12,
+    premiumCheckboxActive: {
+        width: 36,
+        height: 36,
+        borderRadius: 14,
         justifyContent: 'center',
         alignItems: 'center',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.05,
+        shadowRadius: 4,
+        elevation: 1,
     },
-    pendingCheckbox: {
-        width: 32,
-        height: 32,
-        borderRadius: 12,
+    premiumCheckboxInactive: {
+        width: 36,
+        height: 36,
+        borderRadius: 14,
         borderWidth: 2,
         justifyContent: 'center',
         alignItems: 'center',
     },
-    innerDot: {
-        width: 8,
-        height: 8,
-        borderRadius: 4,
+    habitColorIndicator: {
+        position: 'absolute',
+        top: '25%',
+        right: 0,
+        width: 4,
+        height: '50%',
+        borderTopLeftRadius: 4,
+        borderBottomLeftRadius: 4,
     },
     emptyState: {
         flex: 1,

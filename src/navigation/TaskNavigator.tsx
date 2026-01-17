@@ -13,6 +13,7 @@ export const TaskNavigator = () => {
         <Stack.Navigator screenOptions={{ headerShown: false }}>
             <Stack.Screen name="TaskList" component={TaskListScreen} />
             <Stack.Screen name="AddTask" component={AddTaskScreen} options={{ presentation: 'modal' }} />
+            <Stack.Screen name="EditTask" component={AddTaskScreen} options={{ presentation: 'modal' }} />
             <Stack.Screen name="TaskDetail" component={TaskDetailScreen} />
             <Stack.Screen name="Calendar" component={CalendarScreen} />
         </Stack.Navigator>
